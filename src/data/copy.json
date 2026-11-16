@@ -1,23 +1,291 @@
 {
-	"meta": { "title": "Title TK", "description": "Description tk." },
-	"body": [
-		{
-			"section": "intro",
-			"content": [
-				{ "type": "h4", "value": "An h4 element with no attributes" },
-				{
-					"type": "text",
-					"value": "Some random text here, followed by an img tag."
-				},
-				{
-					"type": "img",
-					"value": { "src": "../assets/demo/test.jpg", "alt": "A cat" }
-				},
-				{
-					"type": "Test",
-					"value": { "label": "I’m a custom component!", "value": "50" }
-				}
-			]
-		}
-	]
+  "title": "Dear Santa",
+  "description": "An analysis of 52,109 letters to Santa.",
+  "url": "https://pudding.cool/2026/12/santa",
+  "keywords": "santa, dear, letter, present, usps, adopt, operation",
+  "body": [
+    {
+      "section": "intro",
+      "content": [
+        {
+          "type": "text",
+          "value": "You may have never written a letter to Santa. Maybe you were fortunate and presents just showed up. Maybe by the time you could write, you no longer believed. Or maybe it has just been a while."
+        },
+        {
+          "type": "text",
+          "value": "For over 100 years, <a href=https://www.uspsoperationsanta.com/ target=_blank rel=’noreferrer noopener’>USPS Operation Santa</a> has let strangers answer letters to Santa. Today, you can choose one online and send a gift."
+        },
+        {
+          "type": "text",
+          "value": "I never wrote one, so I read all 52,109 letters posted in 2025 to see what’s inside.<sup>*</sup>"
+        }
+      ]
+    },
+    {
+      "section": "story",
+      "content": [
+        {
+          "text": [
+            {
+              "type": "text",
+              "value": "About 9 in 10 letters started with the conventional “Dear Santa.” Most stuck to simple text, but there were occasionally some artistic flourishes."
+            }
+          ],
+          "view": "wall of dear santa clips"
+        },
+        {
+          "text": [
+            {
+              "type": "text",
+              "value": "Writers ranged from young children to adults. The median age was 5. While there was a sharp decline after the teenage years, people as old as 95 wrote in. [inline bar chart of age]"
+            }
+          ],
+          "view": "examples of ages written and/or full versions of different ages"
+        },
+        {
+          "text": [
+            {
+              "type": "text",
+              "value": "Some parents wrote on behalf of their kids, but many kids wrote their own."
+            }
+          ],
+          "view": "on behalf examples"
+        },
+        {
+          "text": [
+            {
+              "type": "text",
+              "value": "Misspellings came with the territory. I found hundreds of ways to misspell “Christmas.” [inline chart of misspellings]"
+            }
+          ],
+          "view": "crops of various misspellings"
+        },
+        {
+          "text": [
+            {
+              "type": "text",
+              "value": "After the basics were out of the way, people eased their way into the request for presents. A lot of people asked Santa questions. Some questions were funny or silly."
+            }
+          ],
+          "view": "images of funny questions"
+        },
+        {
+          "text": [
+            {
+              "type": "text",
+              "value": "Most stuck to small talk. [inline chart]"
+            }
+          ],
+          "view": "examples of common questions"
+        },
+        {
+          "text": [
+            {
+              "type": "text",
+              "value": "Many opened by making the case for a spot on the nice list. The evidence took many forms. [inline categorical chart]"
+            }
+          ],
+          "view": "examples"
+        },
+        {
+          "text": [
+            {
+              "type": "text",
+              "value": "Or conversely, some addressed their naughtiness directly."
+            }
+          ],
+          "view": "examples of naughty evidence"
+        },
+        {
+          "text": [
+            {
+              "type": "text",
+              "value": "These often came with an apology."
+            }
+          ],
+          "view": "sorry"
+        },
+        {
+          "text": [
+            {
+              "type": "text",
+              "value": "Disclosure of naughtiness was anticipated. Some pre-filled templates let writers rate themselves as a percentage nice or naughty."
+            }
+          ],
+          "view": "templates of % nice/naughty"
+        },
+        {
+          "text": [
+            {
+              "type": "text",
+              "value": "Slang and pop culture inevitably seeped in."
+            }
+          ],
+          "view": "67",
+          "notes": "67, crashout, skibidi, sigma"
+        },
+        {
+          "text": [
+            {
+              "type": "text",
+              "value": "A few letters became accidental poetry, with lines that rhymed and gave the writing a rhythm."
+            }
+          ],
+          "view": "rhymes"
+        },
+        {
+          "text": [
+            {
+              "type": "text",
+              "value": "I also found a few hidden haikus."
+            }
+          ],
+          "view": "haiku"
+        },
+        {
+          "text": [
+            {
+              "type": "text",
+              "value": "Then came the requests. Most letters asked for a lot. TK more beats."
+            }
+          ],
+          "view": "requests"
+        },
+        {
+          "text": [
+            {
+              "type": "text",
+              "value": "It was nice to see kids asking for stuff for other people."
+            }
+          ],
+          "view": "general others/examples"
+        },
+        {
+          "text": [
+            {
+              "type": "text",
+              "value": "Mom came up the most. Many of those requests weren’t for gifts, but essentials."
+            }
+          ],
+          "view": "mom, examples"
+        },
+        {
+          "text": [
+            {
+              "type": "text",
+              "value": "Some kids skipped toys and asked for the basics."
+            }
+          ],
+          "view": "clothes/age"
+        },
+        {
+          "text": [
+            {
+              "type": "text",
+              "value": "I observed a tonal shift with older kids. They lowered their expectations."
+            }
+          ],
+          "view": "hedging language"
+        },
+        {
+          "text": [
+            {
+              "type": "text",
+              "value": "So I returned to the openings. Many skipped the small talk and gave context for their situation. One in particular grabbed my attention."
+            }
+          ],
+          "view": "example"
+        },
+        {
+          "text": [
+            {
+              "type": "text",
+              "value": "I started searching for words like “rent.”"
+            }
+          ],
+          "view": "hard circumstances, backstory"
+        },
+        {
+          "text": [
+            {
+              "type": "text",
+              "value": "And “bills.”"
+            }
+          ],
+          "view": "more"
+        },
+        {
+          "text": [
+            {
+              "type": "text",
+              "value": "And “sick.”"
+            }
+          ],
+          "view": "more"
+        },
+        {
+          "text": [
+            {
+              "type": "text",
+              "value": "And “funeral.”"
+            }
+          ],
+          "view": "more"
+        },
+        {
+          "text": [
+            {
+              "type": "text",
+              "value": "No request was off the table. Some asked for the impossible."
+            }
+          ],
+          "view": "impossible sad ones"
+        },
+        {
+          "text": [
+            {
+              "type": "text",
+              "value": "Others asked for things that seem like they should be possible, but aren’t."
+            }
+          ],
+          "view": "world peace"
+        },
+        {
+          "text": [
+            {
+              "type": "text",
+              "value": "Many told Santa they still believed in him, even if they “weren’t supposed to” anymore."
+            }
+          ],
+          "view": "belief"
+        },
+        {
+          "text": [
+            {
+              "type": "text",
+              "value": "Most signed off with some form of love."
+            }
+          ],
+          "view": "I love you"
+        },
+        {
+          "text": [
+            {
+              "type": "text",
+              "value": "Oh, and doodles."
+            }
+          ],
+          "view": "tk"
+        },
+        {
+          "text": [
+            {
+              "type": "text",
+              "value": "Part 2 - Then and Now?[]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

@@ -91,3 +91,7 @@ svg {
 	width: 100%;
 	height: auto;
 }
+
+main {
+	font-size: var(--24px);
+}
