@@ -1,7 +1,6 @@
 <script>
 	import { getContext } from "svelte";
 	import CMS from "$components/helpers/CMS.svelte";
-	import Intro from "$components/Intro.svelte";
 	import TextView from "$components/TextView.svelte";
 	import Footer from "$components/Footer.svelte";
 
@@ -12,9 +11,6 @@
 	// const data = getContext("data");
 </script>
 
-<section id="intro">
-	<Intro content={introContent} />
-</section>
 <section id="story">
 	<TextView {content} />
 </section>

@@ -1,35 +1,375 @@
 <script>
+	import hedSvg from "$svg/dearsanta.svg";
+	import Age from "$components/charts/Age.svelte";
+	import Christmas from "$components/charts/Christmas.svelte";
+	import Switch from "$components/ui/Switch.svelte";
+	import { getContext } from "svelte";
+	import { group } from "d3";
+	import arrangeCrops from "$actions/arrangeCrops.js";
+
 	const { content } = $props();
+
+	// joined + parsed at build time in src/routes/+page.server.js
+	const { letterData } = getContext("data");
+
+	const charts = { Age, Christmas };
+
+	// only letters with a crop get drawn; grouped once so each section can look up its own
+	const lettersBySection = group(
+		letterData.filter((d) => d.crop),
+		(d) => d.section
+	);
+
+	// @HUMAN: [Design] crops render at this fraction of their natural pixel width
+	// (capped at 90% of the view's width so they never overflow on mobile / zoom).
+	const CROP_SCALE = 0.5;
+
+	// @HUMAN: [Copy] move these to the Google Doc / copy.json once wording is final.
+	const TOGGLE_LABEL = "Show transcriptions";
+	const TRANSCRIPTS_SUMMARY = "Read transcriptions examples";
+
+	// one shared toggle for every section's on-image captions. Visual only: screen
+	// readers get the transcriptions from the <details> list in the text panel.
+	// @HUMAN: [Design] on by default since kids' handwriting is hard for many readers; flip if it's too busy.
+	let showTranscripts = $state(true);
+
+	// position/rotation/size of a letter in the view, plus its aspect ratio so the
+	// box has the right height before (or without) the image loading
+	function letterStyle({ x, y, r, s, letterW, letterH }) {
+		return `--x: ${x}%; --y: ${y}%; --r: ${r}deg; --s: ${s}%; --aspect: ${letterW} / ${letterH};`;
+	}
 </script>
 
-<div class="c">
-	{#each content as { text, view }}
-		<div class="item">
-			<div class="text">
-				{#each text as { value }}
-					<p>{@html value}</p>
+<!--
+	each section's letters are drawn as two stacked layers:
+	1) blurred full letters
+	2) crops with on-image transcription captions
+	the whole stage is aria-hidden: the same transcriptions live in a linear
+	<details> list in the text panel, so screen readers get them once, in order.
+	.letter's transform makes it a stacking context, so z-index can't lift a crop
+	above *other* letters' blurred images — the layer order does. Both layers
+	share the same --x/--y/--aspect boxes so the crops line up with their letters.
+-->
+{#snippet letters(sectionLetters)}
+	<!-- showTranscripts is passed so toggling (which changes crop heights) re-runs the layout -->
+	<!-- the global Switch must stay OUTSIDE this aria-hidden box (focusable controls can't be aria-hidden) -->
+	<div
+		class="stage"
+		aria-hidden="true"
+		use:arrangeCrops={{ selector: ".crop", showTranscripts }}
+	>
+		<div class="layer">
+			<div class="layer-inner">
+				{#each sectionLetters as letter (letter.id)}
+					<div class="letter" style={letterStyle(letter)}>
+						<img
+							class="blurred"
+							src="assets/faves-images/blurred/{letter.id}.jpg"
+							alt=""
+							width={letter.letterW}
+							height={letter.letterH}
+							loading="lazy"
+							decoding="async"
+						/>
+					</div>
 				{/each}
 			</div>
-
-			{#if view}
-				<div class="view">
-					<mark>{view}</mark>
-				</div>
-			{/if}
 		</div>
+
+		<!-- plain divs, not ul/li: this whole stage is aria-hidden, so list semantics
+		     would do nothing (the <details> list in the text panel is the accessible version) -->
+		<div class="layer">
+			<div class="layer-inner">
+				{#each sectionLetters as letter (letter.id)}
+					{@const { id, r, nx, ny, cx, cy, cw, ch, cropW, cropH, text } =
+						letter}
+					{@const cropCenter = `--cx: ${cx + cw / 2}%; --cy: ${cy + ch / 2}%;`}
+					<div class="letter" style={letterStyle(letter)}>
+						<div class="leader" style={cropCenter}></div>
+						<figure
+							class="crop"
+							style="{cropCenter} --crop-w: {cropW * CROP_SCALE}px;"
+							data-r={r}
+							data-nx={nx}
+							data-ny={ny}
+						>
+							<img
+								src="assets/faves-images/cropped/{id}.jpg"
+								alt=""
+								width={cropW}
+								height={cropH}
+								loading="lazy"
+								decoding="async"
+							/>
+							{#if showTranscripts}
+								<figcaption>{text}</figcaption>
+							{/if}
+						</figure>
+					</div>
+				{/each}
+			</div>
+		</div>
+	</div>
+{/snippet}
+
+<div class="c">
+	<!-- one global toggle; sticky so it's reachable from every section -->
+	<div class="controls">
+		<Switch
+			bind:checked={showTranscripts}
+			labelText={TOGGLE_LABEL}
+			labelPosition="left"
+			size="sm"
+		/>
+	</div>
+
+	{#each content as { text, view, id }}
+		{@const sectionLetters = lettersBySection.get(id)}
+		<section {id}>
+			<div class="text">
+				{#each text as item}
+					{@const Chart = item.type === "chart" ? charts[item.value] : null}
+					{#if item.type === "text"}
+						<p>{@html item.value}</p>
+					{:else if Chart}
+						<Chart></Chart>
+					{:else if item.type === "h1"}
+						<!-- real text for screen readers / search; the lettering SVG is decorative -->
+						<h1>
+							<span class="sr-only">{item.value}</span>
+							<span aria-hidden="true">{@html hedSvg}</span>
+						</h1>
+						<div class="byline">
+							<!-- @HUMAN: [Copy] date + authors are hardcoded; move to copy.json if they may change. -->
+							<p>December 2026</p>
+							<p>
+								By <a
+									href="https://pudding.cool/author/russell-samora"
+									target="_blank"
+									rel="noreferrer noopener"
+									>Russell Samora<span class="sr-only">
+										(opens in new tab)</span
+									></a
+								>
+								and
+								<a
+									href="https://pudding.cool/author/shelly-tan"
+									target="_blank"
+									rel="noreferrer noopener"
+									>Shelly Tan<span class="sr-only"> (opens in new tab)</span></a
+								>
+							</p>
+						</div>
+					{/if}
+				{/each}
+
+				<!-- linear, text-only version of this section's letters (the accessible source of truth) -->
+				{#if sectionLetters}
+					<details class="transcripts">
+						<summary>{TRANSCRIPTS_SUMMARY}</summary>
+						<ul>
+							{#each sectionLetters as letter (letter.id)}
+								<!-- @HUMAN: [Copy] consider adding the writer's age (letter.age) here and on the caption. -->
+								<li><blockquote>{letter.text}</blockquote></li>
+							{/each}
+						</ul>
+					</details>
+				{/if}
+			</div>
+
+			<div class="view">
+				{#if sectionLetters}
+					{@render letters(sectionLetters)}
+				{:else}
+					<mark>{view}</mark>
+				{/if}
+			</div>
+		</section>
 	{/each}
 </div>
 
 <style>
+	h1 {
+		line-height: 1;
+		margin: 4rem auto;
+		max-width: 30rem;
+		padding: 0 1rem;
+	}
+
+	.byline p {
+		font-family: var(--font-form);
+		font-size: var(--14px);
+	}
+
+	.controls {
+		position: fixed;
+		top: 0;
+		right: 0;
+		padding: 0.5rem 1rem;
+		display: flex;
+		justify-content: flex-end;
+		z-index: var(--z-overlay);
+	}
+
+	/* @HUMAN: [Design] first-pass styling for the transcript list */
+	.transcripts {
+		margin: 2rem 1rem;
+		font-family: var(--font-form);
+		font-size: var(--14px);
+	}
+
+	.transcripts summary {
+		cursor: pointer;
+		/* comfortable hit area (WCAG 2.5.8) */
+		padding: 0.5rem 0;
+	}
+
+	/* reset.css only styles focus on buttons/links/inputs */
+	.transcripts summary:focus-visible {
+		outline: 2px solid var(--color-focus);
+		outline-offset: 2px;
+	}
+
+	.transcripts ul {
+		list-style: none;
+		padding: 0;
+		margin: 0.5rem 0 0;
+	}
+
+	.transcripts li + li {
+		margin-top: 1rem;
+	}
+
+	.transcripts blockquote {
+		margin: 0;
+		padding-left: 1rem;
+		border-left: 0.25rem solid var(--color-primary);
+	}
+
+	.stage {
+		overflow: hidden;
+		position: relative;
+		/* @HUMAN: [Mobile] height is 150% of width so letter y% (also width-based) fits;
+		   revisit once the full letter list per section is set. */
+		padding-bottom: 200%;
+		/* lets crops size against this box with cqw units */
+		container-type: inline-size;
+		/* @HUMAN: [Perf] browser skips rendering off-screen sections. Height comes from
+		   padding, so nothing collapses. Remove if crops ever look misplaced on first scroll. */
+		content-visibility: auto;
+	}
+
+	/* both layers fill the stage, so letter % positions match the old single-layer layout */
+	.layer {
+		/* position: absolute; */
+		/* inset: 0; */
+		padding-top: 1rem;
+	}
+
+	.layer-inner {
+		max-width: 1600px;
+		position: absolute;
+		width: 100%;
+		height: 100%;
+		left: 50%;
+		transform: translateX(-50%);
+	}
+
+	.letter {
+		/* explicit width so margin-left can't shrink it (auto width = container − margins) */
+		/* @HUMAN: [Mobile] --s (from letters.csv) is halved here; may need a larger factor on narrow screens. */
+		width: calc(var(--s) * 0.5);
+		/* reserves the letter's height before its image loads (sizes read at build time) */
+		aspect-ratio: var(--aspect);
+		position: absolute;
+		transform: rotate(var(--r)) translateX(-50%);
+		transform-origin: 50% 50%;
+		margin-top: var(--y);
+		margin-left: var(--x);
+	}
+
+	.blurred {
+		width: 100%;
+		height: 100%;
+		/* @HUMAN: [Perf] testing drop-shadow vs. the old box-shadow: 0 0 1rem rgba(0, 0, 0, 0.5) */
+		filter: drop-shadow(0 0 0.375rem rgba(0, 0, 0, 0.33));
+	}
+
+	/* line from the crop's original spot on the letter to where arrangeCrops moved it.
+	   --dx/--dy live on .letter (local, rotated space) so no rotation math is needed */
+	.leader {
+		--line: 0.125rem;
+		--dot: 0.5rem;
+		position: absolute;
+		top: var(--cy);
+		left: var(--cx);
+		width: hypot(var(--dx, 0px), var(--dy, 0px));
+		height: var(--line);
+		background: var(--color-primary);
+		transform-origin: 0 50%;
+		transform: translateY(-50%) rotate(atan2(var(--dy, 0px), var(--dx, 0px)));
+		pointer-events: none;
+	}
+
+	.leader::before {
+		content: "";
+		position: absolute;
+		/* centered on the line's start */
+		left: calc(var(--dot) / -2);
+		top: calc((var(--line) - var(--dot)) / 2);
+		width: var(--dot);
+		height: var(--dot);
+		border-radius: 50%;
+		background: inherit;
+	}
+
+	.crop {
+		position: absolute;
+		top: var(--cy);
+		left: var(--cx);
+		/* natural size × CROP_SCALE, but never wider than the view (reflow at 320px / 400% zoom) */
+		width: min(var(--crop-w), 90cqw);
+		margin: 0;
+		overflow: hidden;
+		background: var(--color-bg);
+		border: 0.25rem solid var(--color-primary);
+		border-radius: var(--radius-sm);
+		/* @HUMAN: [Perf] testing drop-shadow vs. the old box-shadow: 0 0 1rem rgba(0, 0, 0, 0.5) */
+		filter: drop-shadow(0 0 0.5rem rgba(0, 0, 0, 0.5));
+		/* --dx/--dy set by arrangeCrops (keeps crops on screen + not overlapping) */
+		transform: translate(-50%, -50%) translate(var(--dx, 0px), var(--dy, 0px));
+	}
+
+	.crop img {
+		width: 100%;
+	}
+
+	/* @HUMAN: [Design] caption type is a first pass — overrides the global uppercase figcaption. */
+	.crop figcaption {
+		margin: 0;
+		padding: 0.25rem 0.5rem;
+		font-family: var(--font-form);
+		font-size: var(--14px);
+		line-height: 1.4;
+		text-transform: none;
+		color: var(--color-fg);
+		border-top: 1px solid var(--color-primary);
+	}
+
 	@media screen and (min-width: 1024px) {
-		.item {
+		section {
 			display: flex;
-			margin-bottom: 2rem;
 		}
+
 		.text {
 			width: 35%;
-			max-width: 40rem;
-			padding: 0 1rem;
+			max-width: 35rem;
+			padding: 0 2rem;
+			/* sticks while the (taller) .view scrolls by. align-self stops the flex row
+			   from stretching .text to the view's full height, which leaves it no room to stick */
+			position: sticky;
+			top: 1.5rem;
+			align-self: flex-start;
 		}
 
 		.text p {
@@ -38,8 +378,11 @@
 
 		.view {
 			flex: 1;
+			border-left: 16px solid red;
+		}
+
+		.stage {
 			min-height: 100svh;
-			background: pink;
 		}
 	}
 </style>

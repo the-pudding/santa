@@ -6,10 +6,16 @@
 
 /* colors defined in variables.css */
 :root {
+	--color-cream: #FFFCF4;
+	--color-xmas-green: #597d74;
+	--color-xmas-red: #d5514c;
+	--color-xmas-cream: #f8f1df;
+
 	/* font */
 	--font-sans: "Atlas Grotesk", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
 	--font-serif: "Tiempos Text", Iowan Old Style, Times New Roman, Times, serif;
 	--font-mono: Menlo, Consolas, Monaco, monospace;
+
 
 	/* z-index */
 	--z-bottom: -1;
@@ -20,17 +26,19 @@
 
 	/* presets (used in reset.css) */
 	--font-body: var(--font-serif);
-	--font-form: var(--font-sans);
+	--font-form: var(--font-mono);
 
 	--radius-xs: 0.125rem;
 	--radius-sm: 0.25rem;
 	--radius-md: 0.5rem;
 	--radius-lg: 1rem;
 	
-	--color-bg: var(--color-white);
-	--color-fg: var(--color-gray-900);
-	--color-fg-light: var(--color-gray-500);
-	--color-primary: var(--color-black);
+	--color-bg: var(--color-cream);
+	--color-fg: var(--color-gray-1000);
+	--color-fg-light: var(--color-gray-600);
+	--color-primary: var(--color-xmas-red);
+	--color-secondary: var(--color-xmas-green);
+	--color-tertiary: var(--color-xmas-cream);
 	--color-link: var(--color-black);
 	--color-link-hover: var(--color-black);
 	--color-focus: var(--color-gray-500);
@@ -92,6 +100,38 @@ svg {
 	height: auto;
 }
 
-main {
-	font-size: var(--24px);
+figure {
+	font-family: var(--font-form);
+}
+
+figcaption {
+	font-family: var(--font-form);
+	font-size: var(--16px);
+	text-transform: uppercase;
+	margin-bottom: 1rem;
+}
+
+main p {
+	font-size: var(--16px);
+	margin: 0 auto 1em auto;
+}
+
+.live {
+	display: block;
+	border-left: 4px solid var(--color-primary);
+	color: var(--color-primary);
+	line-height: 1.125;
+	padding-left: 0.5em;
+}
+
+@media screen and (min-width: 1024px) {
+	main p {
+		font-size: var(--20px);
+	}
+}
+
+@media screen and (min-width: 1400px) {
+	main p {
+		font-size: var(--22px);
+	}
 }

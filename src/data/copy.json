@@ -5,75 +5,91 @@
   "keywords": "santa, dear, letter, present, usps, adopt, operation",
   "body": [
     {
-      "section": "intro",
-      "content": [
-        {
-          "type": "text",
-          "value": "You may have never written a letter to Santa. Maybe you were fortunate and presents just showed up. Maybe by the time you could write, you no longer believed. Or maybe it has just been a while."
-        },
-        {
-          "type": "text",
-          "value": "For over 100 years, <a href=https://www.uspsoperationsanta.com/ target=_blank rel=’noreferrer noopener’>USPS Operation Santa</a> has let strangers answer letters to Santa. Today, you can choose one online and send a gift."
-        },
-        {
-          "type": "text",
-          "value": "I never wrote one, so I read all 52,109 letters posted in 2025 to see what’s inside.<sup>*</sup>"
-        }
-      ]
-    },
-    {
       "section": "story",
       "content": [
         {
           "text": [
             {
+              "type": "h1",
+              "value": "Dear Santa"
+            },
+            {
               "type": "text",
-              "value": "About 9 in 10 letters started with the conventional “Dear Santa.” Most stuck to simple text, but there were occasionally some artistic flourishes."
+              "value": "For over 100 years, <a href=https://www.uspsoperationsanta.com/ target=_blank rel=’noreferrer noopener’>USPS Operation Santa</a> has connected strangers through letters to the North Pole. Today, anyone can go online and adopt a letter and fulfill a wish list."
+            },
+            {
+              "type": "text",
+              "value": "<span class=live><small>This year’s program runs through December 12, so there’s still time to <a href=https://www.uspsoperationsanta.com/ target=_blank rel=’noreferrer noopener’>get involved!</a></small></span>"
+            },
+            {
+              "type": "text",
+              "value": "I read all <strong>52,109</strong> letters posted in 2025 to see what was inside.<sup>*</sup>"
             }
           ],
-          "view": "wall of dear santa clips"
+          "view": "hero"
         },
         {
           "text": [
             {
               "type": "text",
-              "value": "Writers ranged from young children to adults. The median age was 5. While there was a sharp decline after the teenage years, people as old as 95 wrote in. [inline bar chart of age]"
+              "value": "About 9 in 10 letters started with the conventional “Dear Santa.” Most people used basic text. Occasionally there were some artistic flourishes."
             }
           ],
-          "view": "examples of ages written and/or full versions of different ages"
+          "view": "wall of dear santas"
         },
         {
           "text": [
             {
               "type": "text",
-              "value": "Some parents wrote on behalf of their kids, but many kids wrote their own."
+              "value": "Writers ranged from young children to adults. The median age was 5. While there was a sharp decline after the teenage years, people as old as 95 wrote in."
+            },
+            {
+              "type": "chart",
+              "value": "Age"
             }
           ],
-          "view": "on behalf examples"
+          "id": "age"
         },
         {
           "text": [
             {
               "type": "text",
-              "value": "Misspellings came with the territory. I found hundreds of ways to misspell “Christmas.” [inline chart of misspellings]"
+              "value": "Some parents wrote on behalf of their kids, especially those with younger children. About one-third of the kids, however, wrote their own letters."
             }
           ],
-          "view": "crops of various misspellings"
+          "id": "behalf"
         },
         {
           "text": [
             {
               "type": "text",
-              "value": "After the basics were out of the way, people eased their way into the request for presents. A lot of people asked Santa questions. Some questions were funny or silly."
+              "value": "Naturally, misspellings came with the territory. I found 132 ways to misspell “Christmas.”"
+            },
+            {
+              "type": "chart",
+              "value": "Christmas"
+            }
+          ],
+          "view": "wall of various misspellings"
+        },
+        {
+          "text": [
+            {
+              "type": "text",
+              "value": "After introductions, people didn’t always jump straight into asking for presents. Instead, many started by asking Santa questions, some of which were funny or silly."
             }
           ],
           "view": "images of funny questions"
         },
         {
+          "text": [],
+          "view": "more"
+        },
+        {
           "text": [
             {
               "type": "text",
-              "value": "Most stuck to small talk. [inline chart]"
+              "value": "But most questions were stock Christmas inquiries or small talk."
             }
           ],
           "view": "examples of common questions"
@@ -82,7 +98,15 @@
           "text": [
             {
               "type": "text",
-              "value": "Many opened by making the case for a spot on the nice list. The evidence took many forms. [inline categorical chart]"
+              "value": "Many letters opened with a case for a spot on the nice list. The evidence fell into several categories:"
+            },
+            {
+              "type": "text",
+              "value": "[bar chart]"
+            },
+            {
+              "type": "text",
+              "value": "The most cited evidence was success or effort in school, closely followed by helping family at home or with siblings."
             }
           ],
           "view": "examples"
@@ -91,16 +115,15 @@
           "text": [
             {
               "type": "text",
-              "value": "Or conversely, some addressed their naughtiness directly."
+              "value": "The smallest category was demonstrations of faith. A few outliers were uncategorizable, and often funny. Of course, eating veggies had to make an appearance."
             }
-          ],
-          "view": "examples of naughty evidence"
+          ]
         },
         {
           "text": [
             {
               "type": "text",
-              "value": "These often came with an apology."
+              "value": "Conversely, some addressed their naughtiness directly. These often came with an apology."
             }
           ],
           "view": "sorry"
@@ -112,7 +135,7 @@
               "value": "Disclosure of naughtiness was anticipated. Some pre-filled templates let writers rate themselves as a percentage nice or naughty."
             }
           ],
-          "view": "templates of % nice/naughty"
+          "view": "possible wall? templates of % nice/naughty"
         },
         {
           "text": [
@@ -185,7 +208,7 @@
               "value": "I observed a tonal shift with older kids. They lowered their expectations."
             }
           ],
-          "view": "hedging language"
+          "view": "possible wall? hedging language"
         },
         {
           "text": [
@@ -236,7 +259,7 @@
           "text": [
             {
               "type": "text",
-              "value": "No request was off the table. Some asked for the impossible."
+              "value": "No request was off the table. Some asked for things money can’t buy, or were impossible."
             }
           ],
           "view": "impossible sad ones"
@@ -272,7 +295,7 @@
           "text": [
             {
               "type": "text",
-              "value": "Oh, and doodles."
+              "value": "Oh, and doodles. Lots and lots of doodles."
             }
           ],
           "view": "tk"
@@ -281,9 +304,35 @@
           "text": [
             {
               "type": "text",
+              "value": "These letters reflect the world we’ve built for our kids. Plenty are purely transactional&mdash;just kids asking for stuff as capitalism has trained them to do. Some are heartwarming; others are heartbreaking."
+            },
+            {
+              "type": "text",
+              "value": "But many of these kids have already figured out that life isn’t fair. Good behavior doesn’t equal more gifts, and bad things happen for reasons out of their control."
+            },
+            {
+              "type": "text",
+              "value": "When they write to Santa, they just want a bit of help, a little relief, or dare I say, some Christmas magic."
+            }
+          ]
+        },
+        {
+          "text": [
+            {
+              "type": "text",
               "value": "Part 2 - Then and Now?[]"
             }
           ]
+        }
+      ],
+      "method": [
+        {
+          "type": "text",
+          "value": "<sup>*</sup>I didn’t read them all, but probably a couple thousand."
+        },
+        {
+          "type": "text",
+          "value": "52,109 letters might not represent every one that was posted in 2025."
         }
       ]
     }

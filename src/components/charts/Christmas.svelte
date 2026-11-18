@@ -1,0 +1,54 @@
+<script>
+	import { max, ascending, scaleLinear } from "d3";
+	import rawData from "$data/christmas.csv";
+
+	const data = rawData.map((d) => ({ label: d.id, count: +d.letters }));
+
+	// data.sort((a, b) => ascending(a.label, b.label));
+	const maxCount = max(data, (d) => d.count);
+	const fontSizes = [12, 36];
+	// const scale = scaleLinear().domain([1, maxCount]).range(fontSizes);
+
+	function getFontSize(count) {
+		if (count > 100) return 36;
+		if (count > 50) return 24;
+		if (count > 20) return 18;
+		if (count > 10) return 14;
+		return 12;
+	}
+</script>
+
+<figure>
+	<figcaption>
+		{data.length} ways to misspell “Christmas”
+	</figcaption>
+	<div class="chart">
+		{#each data as { label, count }}
+			{@const fs = getFontSize(count)}
+			<div class="item">
+				<span class="label" style="font-size: {fs}px;">{label}</span>
+			</div>
+		{/each}
+	</div>
+</figure>
+
+<style>
+	.chart {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+	}
+
+	.item {
+		margin-right: 0.5rem;
+		margin-bottom: 0.25rem;
+		/* width: calc(25% */
+	}
+
+	.label {
+		display: inline-block;
+		line-height: 1;
+		background: #eee;
+		padding: 0.25rem;
+	}
+</style>
