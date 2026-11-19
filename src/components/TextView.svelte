@@ -439,6 +439,7 @@
 			min-height: 100svh;
 			/* border-left: 16px solid red; */
 			background: var(--color-bg-green);
+			overflow: hidden;
 		}
 
 		.stage {
