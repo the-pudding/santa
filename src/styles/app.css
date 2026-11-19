@@ -10,6 +10,9 @@
 	--color-xmas-green: #597d74;
 	--color-xmas-red: #d5514c;
 	--color-xmas-cream: #f8f1df;
+	--color-xmas-red-light: #ffd9c7;
+	--color-xmas-green-light: #c7d7c9;
+	--max-view-width: 1600px;
 
 	/* font */
 	--font-sans: "Atlas Grotesk", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
@@ -34,6 +37,8 @@
 	--radius-lg: 1rem;
 	
 	--color-bg: var(--color-cream);
+	--color-bg-red: var(--color-xmas-red-light);
+	--color-bg-green: var(--color-xmas-green-light);
 	--color-fg: var(--color-gray-1000);
 	--color-fg-light: var(--color-gray-600);
 	--color-primary: var(--color-xmas-red);

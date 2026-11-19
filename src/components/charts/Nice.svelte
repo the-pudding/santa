@@ -1,0 +1,151 @@
+<script>
+	import { max, format, descending } from "d3";
+	import rawData from "$data/nicenaughty.csv";
+
+	// @HUMAN: [Copy] chart labels are hardcoded (like Age.svelte); move to copy.json if they need editing.
+	const CAPTION = `self-reported nice vs. naughty breakdowns from ${rawData.length} letters`;
+	const NICE_LABEL = "Nice";
+	const NAUGHTY_LABEL = "Naughty";
+
+	const data = rawData.map((d) => ({ nice: +d.nice, naughty: +d.naughty }));
+	data.sort((a, b) => descending(a.nice, b.nice));
+
+	// Bars are scaled to the largest nice + naughty total rather than to 100,
+	// because a few writers' numbers add up to more than 100 (e.g. 85 + 25).
+	// @HUMAN: [Data] if you'd rather normalize every row to 100%, divide by (nice + naughty) instead.
+	const maxTotal = max(data, (d) => d.nice + d.naughty);
+	const toPercent = format(".2%");
+	const formatValue = format(",~");
+</script>
+
+<figure>
+	<figcaption>{CAPTION}</figcaption>
+
+	<!-- column headers double as the color legend (text + position, not color alone) -->
+	<div class="legend" aria-hidden="true">
+		<span class="nice">{NICE_LABEL}</span>
+		<span class="naughty">{NAUGHTY_LABEL}</span>
+	</div>
+
+	<!-- one list item per letter; screen readers hear e.g. "90 nice, 10 naughty" -->
+	<ol
+		class="chart"
+		aria-label="{CAPTION}, one row per letter, sorted most nice first"
+	>
+		{#each data as row, i}
+			{@const suffix = i === 0 ? "%" : ""}
+			<li class="row">
+				<span class="value">
+					{formatValue(row.nice)}{suffix}<span class="sr-only">
+						{NICE_LABEL.toLowerCase()},</span
+					>
+				</span>
+				<span class="bar" aria-hidden="true">
+					<span
+						class="segment nice"
+						style:width={toPercent(row.nice / maxTotal)}
+					></span>
+					<span
+						class="segment naughty"
+						style:width={toPercent(row.naughty / maxTotal)}
+					></span>
+				</span>
+				<span class="value">
+					{formatValue(row.naughty)}{suffix}<span class="sr-only">
+						{NAUGHTY_LABEL.toLowerCase()}</span
+					>
+				</span>
+			</li>
+		{/each}
+	</ol>
+</figure>
+
+<style>
+	figure {
+		/* @HUMAN: [Design] swap these if the palette changes; both pass 3:1 on the cream background */
+		--nice-color: var(--color-secondary);
+		--naughty-color: var(--color-primary);
+		font-size: var(--14px);
+	}
+
+	.legend {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		margin: 0.5rem 0 0.25rem;
+		font-weight: bold;
+		/* indent to line up with the bar column */
+		padding: 0 4ch;
+	}
+
+	.legend .naughty {
+		text-align: right;
+	}
+
+	.legend .nice {
+		color: var(--nice-color);
+	}
+
+	.legend .naughty {
+		color: var(--naughty-color);
+	}
+
+	.chart {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+	}
+
+	/* nice value | stacked bar | naughty value */
+	.row {
+		display: grid;
+		grid-template-columns: 5ch 1fr 5ch;
+		align-items: center;
+		height: 1rem;
+		margin-bottom: 2px;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.value:first-child {
+		text-align: right;
+		padding-right: 0.5rem;
+	}
+
+	.value:last-child {
+		padding-left: 0.5rem;
+	}
+
+	.bar {
+		display: flex;
+		height: 100%;
+		/* 1px seam between the two segments so they stay distinct */
+		gap: 1px;
+	}
+
+	.segment {
+		display: block;
+		height: 100%;
+	}
+
+	.segment.nice {
+		background: var(--nice-color);
+	}
+
+	.segment.naughty {
+		background: var(--naughty-color);
+	}
+
+	/* keep the bars visible in Windows High Contrast / forced-colors mode */
+	@media (forced-colors: active) {
+		.segment.nice {
+			background: CanvasText;
+		}
+		.segment.naughty {
+			background: Canvas;
+			outline: 1px solid CanvasText;
+			outline-offset: -1px;
+		}
+	}
+</style>

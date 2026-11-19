@@ -1,6 +1,6 @@
 <script>
 	import { hierarchy, partition, format } from "d3";
-	import rawData from "$data/christmas.csv";
+	import rawData from "$data/christmas-spellings.csv";
 
 	const CORRECT = "christmas";
 	const HEIGHT = 6000;

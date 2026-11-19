@@ -1,23 +1,44 @@
 <script>
 	import hedSvg from "$svg/dearsanta.svg";
 	import Age from "$components/charts/Age.svelte";
+	import Evidence from "$components/charts/Evidence.svelte";
 	import Christmas from "$components/charts/Christmas.svelte";
+	import Nice from "$components/charts/Nice.svelte";
+	import Wall from "$components/Wall.svelte";
+	// import Checkbox from "$components/charts/Checkbox.svelte";
 	import Switch from "$components/ui/Switch.svelte";
 	import { getContext } from "svelte";
 	import { group } from "d3";
 	import arrangeCrops from "$actions/arrangeCrops.js";
+	import getStageRatio from "$utils/getStageRatio.js";
 
 	const { content } = $props();
 
 	// joined + parsed at build time in src/routes/+page.server.js
 	const { letterData } = getContext("data");
 
-	const charts = { Age, Christmas };
+	const charts = { Age, Christmas, Evidence, Nice };
+	const views = { Wall };
 
 	// only letters with a crop get drawn; grouped once so each section can look up its own
 	const lettersBySection = group(
 		letterData.filter((d) => d.crop),
 		(d) => d.section
+	);
+
+	// @HUMAN: [Design] letters render at this fraction of their --s (letters.csv) width.
+	// Lives in JS (passed to CSS as --letter-scale) so the stage-height math can't drift from the CSS.
+	// @HUMAN: [Mobile] if letters need to be larger on narrow screens, add a second scale here
+	// and compute a second ratio for that breakpoint.
+	const LETTER_SCALE = 0.5;
+
+	// each section's stage height as a fraction of its width, sized to fit its lowest letter
+	// (see $utils/getStageRatio.js for the geometry)
+	const stageRatioBySection = new Map(
+		[...lettersBySection].map(([section, sectionLetters]) => [
+			section,
+			getStageRatio(sectionLetters, LETTER_SCALE)
+		])
 	);
 
 	// @HUMAN: [Design] crops render at this fraction of their natural pixel width
@@ -26,7 +47,7 @@
 
 	// @HUMAN: [Copy] move these to the Google Doc / copy.json once wording is final.
 	const TOGGLE_LABEL = "Show transcriptions";
-	const TRANSCRIPTS_SUMMARY = "Read transcriptions examples";
+	const TRANSCRIPTS_SUMMARY = "Read transcriptions";
 
 	// one shared toggle for every section's on-image captions. Visual only: screen
 	// readers get the transcriptions from the <details> list in the text panel.
@@ -55,16 +76,19 @@
 	<!-- the global Switch must stay OUTSIDE this aria-hidden box (focusable controls can't be aria-hidden) -->
 	<div
 		class="stage"
+		style="--stage-ratio: {stageRatioBySection.get(
+			sectionLetters[0].section
+		)}; --letter-scale: {LETTER_SCALE};"
 		aria-hidden="true"
 		use:arrangeCrops={{ selector: ".crop", showTranscripts }}
 	>
 		<div class="layer">
 			<div class="layer-inner">
 				{#each sectionLetters as letter (letter.id)}
-					<div class="letter" style={letterStyle(letter)}>
+					<div class="letter tinted" style={letterStyle(letter)}>
 						<img
 							class="blurred"
-							src="assets/faves-images/blurred/{letter.id}.jpg"
+							src="assets/images/faves/blurred/{letter.id}.jpg"
 							alt=""
 							width={letter.letterW}
 							height={letter.letterH}
@@ -94,7 +118,7 @@
 							data-ny={ny}
 						>
 							<img
-								src="assets/faves-images/cropped/{id}.jpg"
+								src="assets/images/faves/cropped/{id}.jpg"
 								alt=""
 								width={cropW}
 								height={cropH}
@@ -102,7 +126,7 @@
 								decoding="async"
 							/>
 							{#if showTranscripts}
-								<figcaption>{text}</figcaption>
+								<figcaption>{@html text}</figcaption>
 							{/if}
 						</figure>
 					</div>
@@ -125,6 +149,7 @@
 
 	{#each content as { text, view, id }}
 		{@const sectionLetters = lettersBySection.get(id)}
+		{@const sectionWall = view === "Wall"}
 		<section {id}>
 			<div class="text">
 				{#each text as item}
@@ -132,7 +157,7 @@
 					{#if item.type === "text"}
 						<p>{@html item.value}</p>
 					{:else if Chart}
-						<Chart></Chart>
+						<Chart {id}></Chart>
 					{:else if item.type === "h1"}
 						<!-- real text for screen readers / search; the lettering SVG is decorative -->
 						<h1>
@@ -165,21 +190,25 @@
 
 				<!-- linear, text-only version of this section's letters (the accessible source of truth) -->
 				{#if sectionLetters}
-					<details class="transcripts">
-						<summary>{TRANSCRIPTS_SUMMARY}</summary>
-						<ul>
-							{#each sectionLetters as letter (letter.id)}
-								<!-- @HUMAN: [Copy] consider adding the writer's age (letter.age) here and on the caption. -->
-								<li><blockquote>{letter.text}</blockquote></li>
-							{/each}
-						</ul>
-					</details>
+					<div class="transcripts">
+						<details>
+							<summary>{TRANSCRIPTS_SUMMARY}</summary>
+							<ul>
+								{#each sectionLetters as letter (letter.id)}
+									<!-- @HUMAN: [Copy] consider adding the writer's age (letter.age) here and on the caption. -->
+									<li><blockquote>{@html letter.text}</blockquote></li>
+								{/each}
+							</ul>
+						</details>
+					</div>
 				{/if}
 			</div>
 
 			<div class="view">
 				{#if sectionLetters}
 					{@render letters(sectionLetters)}
+				{:else if sectionWall}
+					<Wall {id}></Wall>
 				{:else}
 					<mark>{view}</mark>
 				{/if}
@@ -213,34 +242,39 @@
 
 	/* @HUMAN: [Design] first-pass styling for the transcript list */
 	.transcripts {
-		margin: 2rem 1rem;
-		font-family: var(--font-form);
-		font-size: var(--14px);
+		flex: 1;
+		margin: 2rem 0;
 	}
 
-	.transcripts summary {
+	details {
+		font-family: var(--font-form);
+		font-size: var(--14px);
+		overflow-y: auto;
+	}
+
+	details summary {
 		cursor: pointer;
 		/* comfortable hit area (WCAG 2.5.8) */
 		padding: 0.5rem 0;
 	}
 
 	/* reset.css only styles focus on buttons/links/inputs */
-	.transcripts summary:focus-visible {
+	details summary:focus-visible {
 		outline: 2px solid var(--color-focus);
 		outline-offset: 2px;
 	}
 
-	.transcripts ul {
+	details ul {
 		list-style: none;
 		padding: 0;
 		margin: 0.5rem 0 0;
 	}
 
-	.transcripts li + li {
+	details li + li {
 		margin-top: 1rem;
 	}
 
-	.transcripts blockquote {
+	details blockquote {
 		margin: 0;
 		padding-left: 1rem;
 		border-left: 0.25rem solid var(--color-primary);
@@ -249,9 +283,17 @@
 	.stage {
 		overflow: hidden;
 		position: relative;
-		/* @HUMAN: [Mobile] height is 150% of width so letter y% (also width-based) fits;
-		   revisit once the full letter list per section is set. */
-		padding-bottom: 200%;
+		/* top offset of the letter layers (see .layer-inner) */
+		--stage-top: 2rem;
+		/* @HUMAN: [Design] extra room below the lowest letter for crops + captions,
+		   which are fixed px (not width-based) so they can't be part of --stage-ratio. */
+		--stage-buffer: 4rem;
+		/* --stage-ratio is computed per section from letters.csv (getStageRatio.js).
+		   min(100%, var(--max-view-width)) mirrors .layer-inner's max-width, since letters size against that. */
+		padding-bottom: calc(
+			min(100%, var(--max-view-width)) * var(--stage-ratio, 2) +
+				var(--stage-top) + var(--stage-buffer)
+		);
 		/* lets crops size against this box with cqw units */
 		container-type: inline-size;
 		/* @HUMAN: [Perf] browser skips rendering off-screen sections. Height comes from
@@ -259,26 +301,22 @@
 		content-visibility: auto;
 	}
 
-	/* both layers fill the stage, so letter % positions match the old single-layer layout */
-	.layer {
-		/* position: absolute; */
-		/* inset: 0; */
-		padding-top: 1rem;
-	}
-
+	/* both layers' inners are positioned against .stage with the same top offset,
+	   so the crops layer lines up exactly with the blurred layer below it */
 	.layer-inner {
-		max-width: 1600px;
+		max-width: var(--max-view-width);
 		position: absolute;
 		width: 100%;
-		height: 100%;
+		top: var(--stage-top);
+		bottom: 0;
 		left: 50%;
 		transform: translateX(-50%);
 	}
 
 	.letter {
 		/* explicit width so margin-left can't shrink it (auto width = container − margins) */
-		/* @HUMAN: [Mobile] --s (from letters.csv) is halved here; may need a larger factor on narrow screens. */
-		width: calc(var(--s) * 0.5);
+		/* --letter-scale comes from LETTER_SCALE in the script (shared with the stage-height math) */
+		width: calc(var(--s) * var(--letter-scale));
 		/* reserves the letter's height before its image loads (sizes read at build time) */
 		aspect-ratio: var(--aspect);
 		position: absolute;
@@ -291,8 +329,27 @@
 	.blurred {
 		width: 100%;
 		height: 100%;
+		/* paper-colored placeholder: fills the letter's exact box (via .letter's aspect-ratio)
+		   and casts the drop-shadow before the image loads, then the image paints over it */
+		/* @HUMAN: [Design] placeholder color; pick something close to the average paper tone */
+		background: var(--color-gray-50);
 		/* @HUMAN: [Perf] testing drop-shadow vs. the old box-shadow: 0 0 1rem rgba(0, 0, 0, 0.5) */
-		filter: drop-shadow(0 0 0.375rem rgba(0, 0, 0, 0.33));
+		filter: drop-shadow(0.25rem 0.25rem 0.375rem rgba(0, 0, 0, 0.25));
+	}
+
+	/* red tint over the blurred letter: a brand-red layer multiplied onto the image,
+	   so whites become light red and the ink stays dark. .letter's transform makes it
+	   its own stacking context, so the blend only touches this letter (not the page). */
+	.letter.tinted::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		/* @HUMAN: [Design] tint color + strength; raise opacity for a stronger red */
+		background: var(--color-xmas-red-light);
+		opacity: 0.75;
+		mix-blend-mode: multiply;
+		pointer-events: none;
+		display: none;
 	}
 
 	/* line from the crop's original spot on the letter to where arrangeCrops moved it.
@@ -350,7 +407,7 @@
 		padding: 0.25rem 0.5rem;
 		font-family: var(--font-form);
 		font-size: var(--14px);
-		line-height: 1.4;
+		line-height: 1.125;
 		text-transform: none;
 		color: var(--color-fg);
 		border-top: 1px solid var(--color-primary);
@@ -362,14 +419,15 @@
 		}
 
 		.text {
+			display: flex;
+			flex-direction: column;
 			width: 35%;
 			max-width: 35rem;
-			padding: 0 2rem;
-			/* sticks while the (taller) .view scrolls by. align-self stops the flex row
-			   from stretching .text to the view's full height, which leaves it no room to stick */
+			padding: 2rem;
 			position: sticky;
-			top: 1.5rem;
+			top: 0;
 			align-self: flex-start;
+			height: 100svh;
 		}
 
 		.text p {
@@ -378,7 +436,9 @@
 
 		.view {
 			flex: 1;
-			border-left: 16px solid red;
+			min-height: 100svh;
+			/* border-left: 16px solid red; */
+			background: var(--color-bg-green);
 		}
 
 		.stage {

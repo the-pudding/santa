@@ -1,6 +1,6 @@
 <script>
 	import { max, ascending, scaleLinear } from "d3";
-	import rawData from "$data/christmas.csv";
+	import rawData from "$data/christmas-spellings.csv";
 
 	const data = rawData.map((d) => ({ label: d.id, count: +d.letters }));
 

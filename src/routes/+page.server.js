@@ -1,8 +1,18 @@
+import dearSantaRaw from "$data/dear-santa.csv";
+import spellingRaw from "$data/spelling.csv";
+import percentRaw from "$data/percent.csv";
+import christmasSpellingRaw from "$data/christmas-spellings.csv";
 import letterMetaRaw from "$data/letters.csv";
 import letterCropsRaw from "$data/faves.csv";
 import getJpegSize from "$utils/getJpegSize.js";
+import { shuffler, randomLcg, sort, descending, ascending } from "d3";
 
-const IMAGE_DIR = "static/assets/faves-images";
+// Shuffles the Dear Santa rows with a seeded random generator, so the order
+// looks random but is identical on every build. Change the seed for a new order.
+// @HUMAN: [Design] Try other seeds if you want a different opening sequence.
+const SHUFFLE_SEED = 0.42;
+
+const IMAGE_DIR = "static/assets/images/faves";
 
 // Joins each letter's hand-set layout (letters.csv: position, rotation, scale,
 // nudge) with its crop metadata (faves.csv: crop box as % of the letter image).
@@ -54,8 +64,33 @@ function getImageSizes(id) {
 	};
 }
 
+// Attaches to each letter's misspelling the number of letters that used that same
+// spelling (christmas-spellings.csv), then sorts most-common first.
+// Some letters list alternates ("chrismis|chrismes"); those take the most common one.
+// @HUMAN: [Data] alternates use the MAX count of their spellings; switch to sum if preferred.
+function getSpellingData() {
+	const countBySpelling = new Map(
+		christmasSpellingRaw.map((d) => [d.id.trim().toLowerCase(), +d.letters])
+	);
+
+	const spellingWithCounts = spellingRaw.map((d) => {
+		const spellings = d.spelling.split("|").map((s) => s.trim().toLowerCase());
+		const counts = spellings.map((s) => countBySpelling.get(s) ?? 0);
+		return { ...d, count: Math.max(...counts) };
+	});
+
+	// most common first; ties broken alphabetically
+	return sort(
+		spellingWithCounts,
+		(a, b) => descending(a.count, b.count) || ascending(a.spelling, b.spelling)
+	);
+}
+
 export async function load() {
 	return {
-		letterData: getLetterData()
+		letterData: getLetterData(),
+		dearSantaData: shuffler(randomLcg(SHUFFLE_SEED))([...dearSantaRaw]),
+		spellingData: getSpellingData(),
+		percentData: shuffler(randomLcg(SHUFFLE_SEED))([...percentRaw])
 	};
 }

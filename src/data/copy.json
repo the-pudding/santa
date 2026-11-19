@@ -32,10 +32,11 @@
           "text": [
             {
               "type": "text",
-              "value": "About 9 in 10 letters started with the conventional “Dear Santa.” Most people used basic text. Occasionally there were some artistic flourishes."
+              "value": "About 9 in 10 letters started with the conventional “Dear Santa.” Most writers used basic text. Occasionally there were some artistic flourishes."
             }
           ],
-          "view": "wall of dear santas"
+          "id": "dear-santa",
+          "view": "Wall"
         },
         {
           "text": [
@@ -70,54 +71,47 @@
               "value": "Christmas"
             }
           ],
-          "view": "wall of various misspellings"
+          "id": "spelling",
+          "view": "Wall"
         },
         {
           "text": [
             {
               "type": "text",
-              "value": "After introductions, people didn’t always jump straight into asking for presents. Instead, many started by asking Santa questions, some of which were funny or silly."
+              "value": "After introductions, writers didn’t always jump straight into asking for presents. Instead, many started by asking Santa questions. While most were stock questions and small talk, some captured the innocent humor of childhood."
             }
           ],
-          "view": "images of funny questions"
-        },
-        {
-          "text": [],
-          "view": "more"
+          "id": "funny"
         },
         {
           "text": [
             {
               "type": "text",
-              "value": "But most questions were stock Christmas inquiries or small talk."
+              "value": "Others were more philosophical or logistical in nature."
             }
           ],
-          "view": "examples of common questions"
+          "id": "philosophy"
         },
         {
           "text": [
             {
               "type": "text",
-              "value": "Many letters opened with a case for a spot on the nice list. The evidence fell into several categories:"
+              "value": "Many writers opened by justifying their spot on the “nice list.” The evidence fell into several categories:"
+            },
+            {
+              "type": "chart",
+              "value": "Evidence"
             },
             {
               "type": "text",
-              "value": "[bar chart]"
+              "value": "(todo maybe by age table instead of agg. bars?)"
             },
             {
               "type": "text",
-              "value": "The most cited evidence was success or effort in school, closely followed by helping family at home or with siblings."
+              "value": "Effort in school led the way, closely followed by helping family. Demonstrations of faith made up the smallest category, and some reasons didn’t fit any at all."
             }
           ],
-          "view": "examples"
-        },
-        {
-          "text": [
-            {
-              "type": "text",
-              "value": "The smallest category was demonstrations of faith. A few outliers were uncategorizable, and often funny. Of course, eating veggies had to make an appearance."
-            }
-          ]
+          "id": "evidence"
         },
         {
           "text": [
@@ -126,50 +120,49 @@
               "value": "Conversely, some addressed their naughtiness directly. These often came with an apology."
             }
           ],
-          "view": "sorry"
+          "id": "sorry"
         },
         {
           "text": [
             {
               "type": "text",
-              "value": "Disclosure of naughtiness was anticipated. Some pre-filled templates let writers rate themselves as a percentage nice or naughty."
+              "value": "Disclosure of naughtiness was expected. Some pre-filled templates had checkboxes for naughty or nice self-review. Across 2,180 letters, 87% (1,888) checked <strong>nice</strong>, 6% (133) checked <strong>naughty</strong>, and 7% (159) checked a bit of both."
+            },
+            {
+              "type": "text",
+              "value": "Other writers chose to quantify the nuanced question."
+            },
+            {
+              "type": "chart",
+              "value": "Nice"
             }
           ],
-          "view": "possible wall? templates of % nice/naughty"
+          "id": "percent",
+          "view": "Wall"
         },
         {
           "text": [
             {
               "type": "text",
-              "value": "Slang and pop culture inevitably seeped in."
+              "value": "A little bit of slang managed to sneak into the letters."
             }
           ],
-          "view": "67",
-          "notes": "67, crashout, skibidi, sigma"
+          "id": "slang"
         },
         {
           "text": [
             {
               "type": "text",
-              "value": "A few letters became accidental poetry, with lines that rhymed and gave the writing a rhythm."
+              "value": "A few letters became accidental poetry, with lines that rhymed and gave the writing a rhythm. I also found a few hidden haikus."
             }
           ],
-          "view": "rhymes"
+          "id": "art"
         },
         {
           "text": [
             {
               "type": "text",
-              "value": "I also found a few hidden haikus."
-            }
-          ],
-          "view": "haiku"
-        },
-        {
-          "text": [
-            {
-              "type": "text",
-              "value": "Then came the requests. Most letters asked for a lot. TK more beats."
+              "value": "Then came the requests. Across all age groups, kids asked for about five or six items on average."
             }
           ],
           "view": "requests"
