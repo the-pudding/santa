@@ -9,10 +9,19 @@
 		"Intangible Wishes",
 		"Infant/Toddler/Preschool",
 		"Other / Unclear",
-		"Pets"
+		"Pets",
+		"Other (from Clothing)"
 	];
 	const merge = { "Youth Electronics": "Tech & Devices" };
-	const rename = { "Explorative & Other Toys": "Miscellaneous Toys" };
+	const rename = {
+		"Explorative & Other Toys": "Miscellaneous Toys",
+		"Action Figures & Accessories": "Action Figures"
+	};
+
+	// Years per age column. 1 = every age gets its own column; 2, 3, 4… groups ages into
+	// bins starting from the youngest age. Leftover ages that don't fill a whole bin get
+	// folded into the last full one (e.g. 3 → 6–8, 9–11, 12–14, 15–18).
+	const ageBinSize = 1;
 
 	// @HUMAN: [Copy] caption + description are hardcoded; move to copy.json if they need editing.
 	const caption = "What kids ask Santa for, by age";
@@ -20,6 +29,27 @@
 	// @HUMAN: [Data] Assumes no kid wrote more than one letter; swap in a deduped count if that's not true.
 	const totalKids = sum(lettersByAgeRaw, (d) => +d.letters);
 	const description = `Share of letters at each age that asked for at least one item in each category, from ${format(",")(totalKids)} kids ages 6–18. A letter can ask for several, so columns add up to more than 100%.`;
+
+	// Maps an age to the first age of its bin, counting up from the youngest age in the data.
+	// Bin index is capped at the last full bin so straggler ages join it instead of
+	// making a tiny column of their own.
+	const youngestAge = Math.min(...rawData.map((d) => +d.age));
+	const oldestAge = Math.max(...rawData.map((d) => +d.age));
+	const fullBinCount = Math.floor((oldestAge - youngestAge + 1) / ageBinSize);
+	const lastBinIndex = Math.max(fullBinCount - 1, 0);
+	const toAgeBin = (age) => {
+		const binIndex = Math.min(
+			Math.floor((age - youngestAge) / ageBinSize),
+			lastBinIndex
+		);
+		return youngestAge + binIndex * ageBinSize;
+	};
+
+	// toy / non_toy for each category. Merged rows take the group of the category they merge
+	// INTO (so Youth Electronics, a toy, lands with Tech & Devices under non-toys).
+	const groupByCategory = new Map(
+		rawData.map((d) => [d.category_label, d.category_group])
+	);
 
 	// Applies the exclude / merge / rename lists above, then tags each row with the label it
 	// will display under. Merged categories end up sharing a label so they can be summed below.
@@ -29,32 +59,52 @@
 			const mergedLabel = merge[d.category_label] ?? d.category_label;
 			return {
 				age: +d.age,
+				ageBin: toAgeBin(+d.age),
 				label: rename[mergedLabel] ?? mergedLabel,
+				group: groupByCategory.get(mergedLabel),
 				letters: +d.letters
 			};
 		});
 
-	// Total letters written at each age, used as the denominator.
-	const totalLettersByAge = new Map(
-		lettersByAgeRaw.map((d) => [+d.age, +d.letters])
+	// Total letters written in each age bin, used as the denominator.
+	// (Each letter has one age, so summing across ages in a bin doesn't double count.)
+	const totalLettersByAgeBin = rollup(
+		lettersByAgeRaw,
+		(rows) => sum(rows, (d) => +d.letters),
+		(d) => toAgeBin(+d.age)
 	);
 
-	// Columns: every age in the data, ascending.
+	// Columns: one per age bin, ascending, labeled "6" or "6–8" (using the oldest age
+	// actually in that bin, so the last bin shows any stragglers, e.g. "15–18").
 	// @HUMAN: [Data] The 18 column is 18-year-olds only, not 18+. (Its item count per letter
 	// only makes sense with the age-18 total, not with all letters from 18 and up.)
-	const ages = [...new Set(data.map((d) => d.age))].sort((a, b) => a - b);
-	const columns = ages.map((age) => ({ key: age, label: `${age}` }));
+	const oldestAgeByBin = rollup(
+		data,
+		(rows) => Math.max(...rows.map((d) => d.age)),
+		(d) => d.ageBin
+	);
+	const ageBins = [...oldestAgeByBin.keys()].sort((a, b) => a - b);
+	const columns = ageBins.map((binStart) => {
+		const binEnd = oldestAgeByBin.get(binStart);
+		return {
+			key: binStart,
+			label: binEnd === binStart ? `${binStart}` : `${binStart}–${binEnd}`
+		};
+	});
 
-	// Letters per age + display label. Merged categories are summed here.
+	// Letters per age bin + display label. Merged categories are summed here.
 	// @HUMAN: [Data] Summing slightly overcounts merged rows: a letter asking for both
 	// Youth Electronics and Tech & Devices is counted twice. Exact numbers need a recount
 	// from the raw letters.
-	const lettersByAgeAndLabel = rollup(
+	const lettersByAgeBinAndLabel = rollup(
 		data,
 		(rows) => sum(rows, (d) => d.letters),
-		(d) => d.age,
+		(d) => d.ageBin,
 		(d) => d.label
 	);
+
+	// One display label → its toy / non_toy group (after merges).
+	const groupByLabel = new Map(data.map((d) => [d.label, d.group]));
 
 	// Rows: categories ordered by total letters asking for them (most requested on top).
 	const totalLettersByLabel = rollup(
@@ -66,17 +116,25 @@
 		(a, b) => totalLettersByLabel.get(b) - totalLettersByLabel.get(a)
 	);
 
-	// Percent = letters at that age asking for the category / all letters at that age.
+	// Percent = letters in that age bin asking for the category / all letters in that age bin.
 	// Missing age/category combos (a few at 16–18) count as 0%.
 	const rows = labels.map((label) => ({
 		label,
-		values: ages.map(
-			(age) =>
-				((lettersByAgeAndLabel.get(age)?.get(label) ?? 0) /
-					totalLettersByAge.get(age)) *
+		group: groupByLabel.get(label),
+		values: ageBins.map(
+			(ageBin) =>
+				((lettersByAgeBinAndLabel.get(ageBin)?.get(label) ?? 0) /
+					totalLettersByAgeBin.get(ageBin)) *
 				100
 		)
 	}));
+
+	// Two sections in one figure: toys, then everything else. Rows keep their overall rank order.
+	// @HUMAN: [Copy] section titles are hardcoded.
+	const groups = [
+		{ title: "Toys", rows: rows.filter((row) => row.group === "toy") },
+		{ title: "Not toys", rows: rows.filter((row) => row.group === "non_toy") }
+	];
 </script>
 
-<HeatmapTable {caption} {description} columnName="Age" {columns} {rows} />
+<HeatmapTable {caption} {description} columnName="Age" {columns} {groups} />

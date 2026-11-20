@@ -14,6 +14,9 @@
 		columns={[{ key: 6, label: "6" }, ...]}
 		rows={[{ label: "Dolls", values: [12.3, 10.1, ...] }, ...]}  // values = percents, same order as columns
 	/>
+
+	Or split rows into titled sections (same columns + one shared color scale, so shades compare across groups):
+		groups={[{ title: "Toys", rows: [...] }, { title: "Non-toys", rows: [...] }]}
 	*/
 	import { max, scaleSequential, interpolateGreys } from "d3";
 
@@ -23,7 +26,8 @@
 		columnName,
 		rowName = "Category",
 		columns,
-		rows
+		rows = [],
+		groups = [{ title: "", rows }]
 	} = $props();
 
 	// unique per instance so several heatmaps can share a page
@@ -31,7 +35,9 @@
 
 	// Grayscale: 0% is near-white, the single largest value is near-black.
 	// interpolateGreys tops out short of pure black, which keeps white text readable.
-	const maxValue = $derived(max(rows, (row) => max(row.values)));
+	// Shared across every group so a shade means the same percent in each section.
+	const allRows = $derived(groups.flatMap((group) => group.rows));
+	const maxValue = $derived(max(allRows, (row) => max(row.values)));
 	const colorScale = $derived(
 		scaleSequential(interpolateGreys).domain([0, maxValue])
 	);
@@ -65,21 +71,30 @@
 					{/each}
 				</tr>
 			</thead>
-			<tbody>
-				{#each rows as row (row.label)}
-					<tr>
-						<th scope="row" class="row">{row.label}</th>
-						{#each row.values as value}
-							<td
-								style:background-color={colorScale(value)}
-								class:light-text={needsLightText(value)}
-							>
-								{Math.round(value)}<span class="sr-only">%</span>
-							</td>
-						{/each}
-					</tr>
-				{/each}
-			</tbody>
+			{#each groups as group (group.title)}
+				<tbody>
+					{#if group.title}
+						<tr>
+							<th scope="rowgroup" colspan={columns.length + 1} class="group">
+								{group.title}
+							</th>
+						</tr>
+					{/if}
+					{#each group.rows as row (row.label)}
+						<tr>
+							<th scope="row" class="row">{row.label}</th>
+							{#each row.values as value}
+								<td
+									style:background-color={colorScale(value)}
+									class:light-text={needsLightText(value)}
+								>
+									{Math.round(value)}<span class="sr-only">%</span>
+								</td>
+							{/each}
+						</tr>
+					{/each}
+				</tbody>
+			{/each}
 		</table>
 	</div>
 </figure>
@@ -130,6 +145,7 @@
 		text-align: center;
 		font-weight: normal;
 		line-height: 1;
+		vertical-align: middle;
 	}
 
 	/* @HUMAN: [Design] header sizes; bump again if they still feel small next to body copy */
@@ -156,6 +172,18 @@
 		background: var(--color-bg, var(--color-white));
 	}
 
+	/* section title row (e.g. "Toys") */
+	.group {
+		text-align: left;
+		font-weight: bold;
+		padding-top: 1.5rem;
+		padding-bottom: 0.5rem;
+	}
+
+	tbody:first-of-type .group {
+		padding-top: 0.5rem;
+	}
+
 	td {
 		/* keeps cells at least ~2 digits wide so labels never collide */
 		min-width: 2.5ch;
@@ -177,13 +205,13 @@
 
 	@media (min-width: 600px) {
 		td {
-			font-size: var(--14px);
+			font-size: var(--12px);
 		}
 
 		.column,
 		.corner,
 		.row {
-			font-size: var(--14px);
+			font-size: var(--12px);
 		}
 	}
 </style>

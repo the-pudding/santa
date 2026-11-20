@@ -8,10 +8,14 @@
 		"Intangible Wishes",
 		"Infant/Toddler/Preschool",
 		"Other / Unclear",
-		"Pets"
+		"Pets",
+		"Other (from Clothing)"
 	];
 	const merge = { "Youth Electronics": "Tech & Devices" };
-	const rename = { "Explorative & Other Toys": "Miscellaneous Toys" };
+	const rename = {
+		"Explorative & Other Toys": "Miscellaneous Toys",
+		"Action Figures & Accesories": "Action Figures"
+	};
 
 	// @HUMAN: [Copy] caption + description are hardcoded; move to copy.json if they need editing.
 	const caption = "What kids ask Santa for, by gender";
