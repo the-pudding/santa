@@ -20,7 +20,7 @@
 
 <figure>
 	<figcaption>
-		{data.length} ways to misspell “Christmas”
+		{data.length} ways to misspell “Christmas” in order of frequency
 	</figcaption>
 	<div class="chart">
 		{#each data as { label, count }}

@@ -281,7 +281,7 @@
 	/* plain unblurred letter ("regular" in letters.csv), centered in its view */
 	.view.centered {
 		display: flex;
-		align-items: center;
+		/* align-items: center; */
 		justify-content: center;
 		padding: 2rem 1rem;
 	}
