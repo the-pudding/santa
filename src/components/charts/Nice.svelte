@@ -4,8 +4,8 @@
 
 	// @HUMAN: [Copy] chart labels are hardcoded (like Age.svelte); move to copy.json if they need editing.
 	const CAPTION = `self-reported nice vs. naughty breakdowns from ${rawData.length} letters`;
-	const NICE_LABEL = "Nice";
-	const NAUGHTY_LABEL = "Naughty";
+	const NICE_LABEL = "Nice %";
+	const NAUGHTY_LABEL = "Naughty %";
 
 	const data = rawData.map((d) => ({ nice: +d.nice, naughty: +d.naughty }));
 	data.sort((a, b) => descending(a.nice, b.nice));
@@ -33,10 +33,9 @@
 		aria-label="{CAPTION}, one row per letter, sorted most nice first"
 	>
 		{#each data as row, i}
-			{@const suffix = i === 0 ? "%" : ""}
 			<li class="row">
 				<span class="value">
-					{formatValue(row.nice)}{suffix}<span class="sr-only">
+					{formatValue(row.nice)}<span class="sr-only">
 						{NICE_LABEL.toLowerCase()},</span
 					>
 				</span>
@@ -51,7 +50,7 @@
 					></span>
 				</span>
 				<span class="value">
-					{formatValue(row.naughty)}{suffix}<span class="sr-only">
+					{formatValue(row.naughty)}<span class="sr-only">
 						{NAUGHTY_LABEL.toLowerCase()}</span
 					>
 				</span>
@@ -74,7 +73,7 @@
 		margin: 0.5rem 0 0.25rem;
 		font-weight: bold;
 		/* indent to line up with the bar column */
-		padding: 0 4ch;
+		padding: 0;
 	}
 
 	.legend .naughty {

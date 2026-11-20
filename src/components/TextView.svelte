@@ -6,7 +6,8 @@
 	import Christmas from "$components/charts/Christmas.svelte";
 	import Nice from "$components/charts/Nice.svelte";
 	import Wall from "$components/Wall.svelte";
-	// import Checkbox from "$components/charts/Checkbox.svelte";
+	import ItemsByAge from "$components/charts/ItemsByAge.svelte";
+	import ItemsByGender from "$components/charts/ItemsByGender.svelte";
 	import Switch from "$components/ui/Switch.svelte";
 	import { getContext } from "svelte";
 	import { group } from "d3";
@@ -19,7 +20,7 @@
 	// joined + parsed at build time in src/routes/+page.server.js
 	const { letterData } = getContext("data");
 
-	const charts = { Age, Christmas, Evidence, Nice };
+	const charts = { Age, Christmas, Evidence, Nice, ItemsByGender, ItemsByAge };
 	const views = { Wall };
 
 	// only letters with a crop get drawn; grouped once so each section can look up its own
@@ -70,6 +71,10 @@
 	// readers get the transcriptions from the <details> list in the text panel.
 	// @HUMAN: [Design] on by default since kids' handwriting is hard for many readers; flip if it's too busy.
 	let showTranscripts = $state(true);
+
+	// measured height of each section's text panel (by section index); fed to CSS as
+	// --text-h so a panel taller than the viewport sticks by its bottom edge instead of its top
+	let textHeights = $state([]);
 
 	// position/rotation/size of a letter in the view, plus its aspect ratio so the
 	// box has the right height before (or without) the image loading
@@ -164,7 +169,7 @@
 		/>
 	</div>
 
-	{#each content as { text, view, id }}
+	{#each content as { text, view, id }, sectionIndex}
 		{@const sectionLetters = lettersBySection.get(id)}
 		{@const sectionWall = view === "Wall"}
 		{@const regularLetter = regularLetterBySection.get(id)}
@@ -173,7 +178,12 @@
 		{@const transcriptLetters =
 			sectionLetters ?? (regularLetter?.text ? [regularLetter] : null)}
 		<section {id}>
-			<div class="text">
+			<div
+				class="text"
+				class:sticky={textHeights[sectionIndex] > 0}
+				bind:clientHeight={textHeights[sectionIndex]}
+				style="--text-h: {textHeights[sectionIndex] ?? 0}px;"
+			>
 				{#each text as item}
 					{@const Chart = item.type === "chart" ? charts[item.value] : null}
 					{#if item.type === "text"}
@@ -430,6 +440,36 @@
 	}
 
 	@media screen and (min-width: 1024px) {
+		/* Shared layout numbers: the text column's width/padding also position the stripe below. */
+		/* @HUMAN: [Design] Tweak --stripe-size (band thickness) / --stripe-width (border width). */
+		.c {
+			--text-w: min(35%, 35rem);
+			--text-pad: 2rem;
+			--stripe-width: 1rem;
+			--stripe-size: 1rem;
+			position: relative;
+		}
+
+		/* Candy-cane stripe: drawn ONCE down the whole page (not per section) so the pattern
+		   stays continuous across section boundaries. It sits in the gap left by each
+		   .view's transparent left border. 225deg starts the pattern at the top with cream. */
+		.c::after {
+			content: "";
+			position: absolute;
+			top: 0;
+			bottom: 0;
+			left: var(--text-w);
+			width: var(--stripe-width);
+			background: repeating-linear-gradient(
+				225deg,
+				var(--color-xmas-cream) 0 var(--stripe-size),
+				var(--color-xmas-green) var(--stripe-size) calc(var(--stripe-size) * 2),
+				var(--color-xmas-red) calc(var(--stripe-size) * 2)
+					calc(var(--stripe-size) * 3)
+			);
+			pointer-events: none;
+		}
+
 		section {
 			display: flex;
 		}
@@ -437,13 +477,19 @@
 		.text {
 			display: flex;
 			flex-direction: column;
-			width: 35%;
-			max-width: 35rem;
-			padding: 2rem;
-			position: sticky;
-			top: 0;
+			width: var(--text-w);
+			padding: var(--text-pad);
 			align-self: flex-start;
-			height: 100svh;
+			min-height: 100svh;
+		}
+
+		/* Only sticky once JS has measured the panel (no JS = plain scrolling, all text readable).
+		   Short panels stick at the top as usual. Taller-than-viewport panels get a
+		   negative top (by the overflow amount), so they scroll normally until their
+		   bottom edge reaches the viewport bottom, then stick there — all text stays reachable. */
+		.text.sticky {
+			position: sticky;
+			top: min(0px, calc(100svh - var(--text-h)));
 		}
 
 		.text p {
@@ -453,8 +499,9 @@
 		.view {
 			flex: 1;
 			min-height: 100svh;
-			/* border-left: 16px solid red; */
-			background: var(--color-bg-green);
+			/* transparent gap that the page-long stripe (.c::before) shows through */
+			border-left: var(--stripe-width) solid transparent;
+			background: var(--color-bg-green) padding-box;
 			overflow: hidden;
 		}
 

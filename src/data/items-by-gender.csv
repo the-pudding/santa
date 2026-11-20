@@ -1,0 +1,64 @@
+gender,category_id,category_label,category_group,items,letters,share_of_letters
+girl,clothing_accessories,Clothing & Accessories,non_toy,5769,1810,0.7802
+girl,dolls,Dolls,toy,1581,936,0.4034
+girl,arts_crafts,Arts & Crafts,toy,1530,961,0.4142
+girl,explorative_other,Explorative & Other Toys,toy,1335,824,0.3552
+girl,plush,Plush,toy,681,557,0.2401
+girl,basic_needs,Basic Needs,non_toy,477,324,0.1397
+girl,books,Books,non_toy,357,290,0.1250
+girl,outdoor_sports,Outdoor & Sports Toys,toy,314,259,0.1116
+girl,youth_electronics,Youth Electronics,toy,301,262,0.1129
+girl,other_unclear,Other / Unclear,other,300,236,0.1017
+girl,money_giftcards,Money & Gift Cards,non_toy,275,215,0.0927
+girl,building_sets,Building Sets,toy,268,235,0.1013
+girl,tech_devices,Tech & Devices,non_toy,192,170,0.0733
+girl,video_games,Video Games & Consoles,non_toy,191,181,0.0780
+girl,games_puzzles,Games/Puzzles,toy,189,170,0.0733
+girl,infant_preschool,Infant/Toddler/Preschool,toy,137,109,0.0470
+girl,action_figures,Action Figures & Accessories,toy,92,84,0.0362
+girl,vehicles,Vehicles,toy,87,81,0.0349
+girl,pets,Pets,non_toy,76,58,0.0250
+girl,intangible,Intangible Wishes,non_toy,46,42,0.0181
+girl,experiences,Experiences,non_toy,16,15,0.0065
+boy,clothing_accessories,Clothing & Accessories,non_toy,3851,1572,0.6732
+boy,explorative_other,Explorative & Other Toys,toy,1334,856,0.3666
+boy,outdoor_sports,Outdoor & Sports Toys,toy,921,635,0.2719
+boy,vehicles,Vehicles,toy,844,576,0.2467
+boy,building_sets,Building Sets,toy,816,669,0.2865
+boy,action_figures,Action Figures & Accessories,toy,779,521,0.2231
+boy,video_games,Video Games & Consoles,non_toy,728,558,0.2390
+boy,games_puzzles,Games/Puzzles,toy,491,385,0.1649
+boy,arts_crafts,Arts & Crafts,toy,466,350,0.1499
+boy,basic_needs,Basic Needs,non_toy,451,338,0.1448
+boy,books,Books,non_toy,331,262,0.1122
+boy,plush,Plush,toy,319,264,0.1131
+boy,money_giftcards,Money & Gift Cards,non_toy,289,225,0.0964
+boy,youth_electronics,Youth Electronics,toy,237,201,0.0861
+boy,tech_devices,Tech & Devices,non_toy,235,199,0.0852
+boy,other_unclear,Other / Unclear,other,216,179,0.0767
+boy,intangible,Intangible Wishes,non_toy,54,52,0.0223
+boy,infant_preschool,Infant/Toddler/Preschool,toy,48,40,0.0171
+boy,pets,Pets,non_toy,31,29,0.0124
+boy,dolls,Dolls,toy,30,26,0.0111
+boy,experiences,Experiences,non_toy,14,14,0.0060
+unknown,clothing_accessories,Clothing & Accessories,non_toy,23161,8258,0.6639
+unknown,explorative_other,Explorative & Other Toys,toy,6355,4131,0.3321
+unknown,arts_crafts,Arts & Crafts,toy,5414,3454,0.2777
+unknown,dolls,Dolls,toy,3785,2303,0.1851
+unknown,outdoor_sports,Outdoor & Sports Toys,toy,2809,2130,0.1712
+unknown,building_sets,Building Sets,toy,2749,2261,0.1818
+unknown,plush,Plush,toy,2697,2206,0.1773
+unknown,video_games,Video Games & Consoles,non_toy,2433,1950,0.1568
+unknown,basic_needs,Basic Needs,non_toy,2296,1732,0.1392
+unknown,money_giftcards,Money & Gift Cards,non_toy,2041,1493,0.1200
+unknown,action_figures,Action Figures & Accessories,toy,2027,1403,0.1128
+unknown,vehicles,Vehicles,toy,1778,1320,0.1061
+unknown,books,Books,non_toy,1733,1390,0.1117
+unknown,games_puzzles,Games/Puzzles,toy,1564,1280,0.1029
+unknown,youth_electronics,Youth Electronics,toy,1270,1091,0.0877
+unknown,tech_devices,Tech & Devices,non_toy,1252,1079,0.0867
+unknown,other_unclear,Other / Unclear,other,1151,929,0.0747
+unknown,infant_preschool,Infant/Toddler/Preschool,toy,445,353,0.0284
+unknown,intangible,Intangible Wishes,non_toy,354,315,0.0253
+unknown,pets,Pets,non_toy,293,255,0.0205
+unknown,experiences,Experiences,non_toy,107,96,0.0077

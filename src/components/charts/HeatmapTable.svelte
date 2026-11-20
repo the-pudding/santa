@@ -1,0 +1,189 @@
+<script>
+	/*
+	Heatmap drawn as a real <table>: one row per category, one column per group,
+	each cell shaded by its percent and labeled with the rounded number.
+	Screen readers get row/column headers for every cell, so the table doubles as
+	the chart's data-table alternative.
+
+	usage:
+	<HeatmapTable
+		caption="What kids ask for, by age"
+		description="Optional subtitle under the caption"
+		columnName="Age"        // visible in the corner ("Age →") + read before each column header
+		rowName="Category"      // screen-reader-only name for the row headers
+		columns={[{ key: 6, label: "6" }, ...]}
+		rows={[{ label: "Dolls", values: [12.3, 10.1, ...] }, ...]}  // values = percents, same order as columns
+	/>
+	*/
+	import { max, scaleSequential, interpolateGreys } from "d3";
+
+	const {
+		caption,
+		description = "",
+		columnName,
+		rowName = "Category",
+		columns,
+		rows
+	} = $props();
+
+	// unique per instance so several heatmaps can share a page
+	const captionId = $props.id();
+
+	// Grayscale: 0% is near-white, the single largest value is near-black.
+	// interpolateGreys tops out short of pure black, which keeps white text readable.
+	const maxValue = $derived(max(rows, (row) => max(row.values)));
+	const colorScale = $derived(
+		scaleSequential(interpolateGreys).domain([0, maxValue])
+	);
+
+	// Flip label text to white once the cell is dark enough that black text would fail contrast.
+	// @HUMAN: [Design] nudge this cutoff if the color scale changes.
+	const needsLightText = (value) => value / maxValue > 0.5;
+</script>
+
+<figure>
+	<figcaption id={captionId}>
+		<span class="caption">{caption}</span>
+		{#if description}<span class="description">{description}</span>{/if}
+	</figcaption>
+
+	<!-- tabindex makes the scroll area keyboard-scrollable on narrow screens -->
+	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+	<div class="scroll" tabindex="0" role="region" aria-labelledby={captionId}>
+		<table>
+			<thead>
+				<tr>
+					<th scope="col" class="corner">
+						<span class="sr-only">{rowName}</span>
+						<span aria-hidden="true">{columnName} →</span>
+					</th>
+					{#each columns as column (column.key)}
+						<th scope="col" class="column">
+							<span class="sr-only">{columnName}</span>
+							{column.label}
+						</th>
+					{/each}
+				</tr>
+			</thead>
+			<tbody>
+				{#each rows as row (row.label)}
+					<tr>
+						<th scope="row" class="row">{row.label}</th>
+						{#each row.values as value}
+							<td
+								style:background-color={colorScale(value)}
+								class:light-text={needsLightText(value)}
+							>
+								{Math.round(value)}<span class="sr-only">%</span>
+							</td>
+						{/each}
+					</tr>
+				{/each}
+			</tbody>
+		</table>
+	</div>
+</figure>
+
+<style>
+	figure {
+		margin: 0;
+		font-size: var(--14px);
+	}
+
+	figcaption {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		margin-bottom: 0.75rem;
+	}
+
+	/* @HUMAN: [Design] description styling matches BarChart's */
+	.description {
+		font-size: var(--12px);
+		opacity: 0.8;
+	}
+
+	/* on narrow screens the grid scrolls sideways instead of shrinking cells below a readable size */
+	.scroll {
+		overflow-x: auto;
+	}
+
+	.scroll:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 2px;
+	}
+
+	table {
+		width: 100%;
+		/* reset.css sets fixed layout (equal-width columns), which squeezes the row names;
+		auto lets the label column size to its longest category */
+		table-layout: auto;
+		border-collapse: separate;
+		/* 1px gap between cells so neighbours with similar shades stay distinguishable */
+		border-spacing: 1px;
+		font-variant-numeric: tabular-nums;
+	}
+
+	th,
+	td {
+		padding: 0.25rem;
+		text-align: center;
+		font-weight: normal;
+		line-height: 1;
+	}
+
+	/* @HUMAN: [Design] header sizes; bump again if they still feel small next to body copy */
+	.column,
+	.corner,
+	.row {
+		font-size: var(--14px);
+		vertical-align: middle;
+	}
+
+	.corner {
+		text-align: left;
+		white-space: nowrap;
+	}
+
+	/* row names stay pinned while the cells scroll on mobile */
+	.row {
+		position: sticky;
+		left: 0;
+		text-align: left;
+		white-space: nowrap;
+		padding-right: 0.5rem;
+		/* @HUMAN: [Design] match this to the page background so scrolled cells hide behind it */
+		background: var(--color-bg, var(--color-white));
+	}
+
+	td {
+		/* keeps cells at least ~2 digits wide so labels never collide */
+		min-width: 2.5ch;
+		height: 2rem;
+		color: var(--color-black);
+		font-size: var(--12px);
+	}
+
+	td.light-text {
+		color: var(--color-white);
+	}
+
+	/* forced-colors drops the inline backgrounds; borders keep the grid readable */
+	@media (forced-colors: active) {
+		td {
+			border: 1px solid CanvasText;
+		}
+	}
+
+	@media (min-width: 600px) {
+		td {
+			font-size: var(--14px);
+		}
+
+		.column,
+		.corner,
+		.row {
+			font-size: var(--14px);
+		}
+	}
+</style>

@@ -23,7 +23,7 @@
             },
             {
               "type": "text",
-              "value": "I read all <strong>52,109</strong> letters posted in 2025 to see what was inside.<sup>*</sup>"
+              "value": "I explored all <strong>52,109</strong> letters posted in 2025 to see what was inside.<sup>*</sup>"
             }
           ],
           "view": "hero"
@@ -32,7 +32,7 @@
           "text": [
             {
               "type": "text",
-              "value": "Here’s one of the first letters I read. Most follow a similar structure. I’ll walk you through the highlighting the trends and curiosities I found."
+              "value": "Here’s one of the first letters I read. Most follow a similar structure. I’ll walk you through my findings, highlighting trends and curiosities along the way."
             }
           ],
           "id": "anatomy"
@@ -167,10 +167,27 @@
           "text": [
             {
               "type": "text",
-              "value": "Then came the requests. Across all age groups, kids asked for about five or six items on average."
+              "value": "Then came the requests. Across all age groups, kids asked for about five items on average."
+            },
+            {
+              "type": "chart",
+              "value": "ItemsByAge"
             }
           ],
-          "view": "requests"
+          "view": "items"
+        },
+        {
+          "text": [
+            {
+              "type": "text",
+              "value": "Gender."
+            },
+            {
+              "type": "chart",
+              "value": "ItemsByGender"
+            }
+          ],
+          "view": "gender"
         },
         {
           "text": [
