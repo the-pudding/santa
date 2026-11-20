@@ -32,6 +32,15 @@
           "text": [
             {
               "type": "text",
+              "value": "Here’s one of the first letters I read. Most follow a similar structure. I’ll walk you through the highlighting the trends and curiosities I found."
+            }
+          ],
+          "id": "anatomy"
+        },
+        {
+          "text": [
+            {
+              "type": "text",
               "value": "About 9 in 10 letters started with the conventional “Dear Santa.” Most writers used basic text. Occasionally there were some artistic flourishes."
             }
           ],
@@ -104,11 +113,7 @@
             },
             {
               "type": "text",
-              "value": "(todo maybe by age table instead of agg. bars?)"
-            },
-            {
-              "type": "text",
-              "value": "Effort in school led the way, closely followed by helping family. Demonstrations of faith made up the smallest category, and some reasons didn’t fit any at all."
+              "value": "Aside from the generic “I’ve been good” claims, effort in school led the way, closely followed by helping family. Demonstrations of faith made up the smallest category, and some reasons didn’t fit a category at all."
             }
           ],
           "id": "evidence"

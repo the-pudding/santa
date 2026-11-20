@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 /**
  * Reads a JPEG's pixel width/height from its header (server/build-time only).
@@ -12,6 +12,8 @@ import { readFileSync } from "node:fs";
  * `image-size` npm package (same idea, more formats).
  */
 export default function getJpegSize(path) {
+	// not every letter has every image variant (e.g. "regular" letters have no crop)
+	if (!existsSync(path)) return null;
 	const bytes = readFileSync(path);
 	let offset = 2; // skip the FFD8 "start of image" marker
 

@@ -1,5 +1,6 @@
 <script>
-	import hedSvg from "$svg/dearsanta.svg";
+	import Hero from "$components/Hero.svelte";
+	import Animation from "$components/Animation.svelte";
 	import Age from "$components/charts/Age.svelte";
 	import Evidence from "$components/charts/Evidence.svelte";
 	import Christmas from "$components/charts/Christmas.svelte";
@@ -11,6 +12,7 @@
 	import { group } from "d3";
 	import arrangeCrops from "$actions/arrangeCrops.js";
 	import getStageRatio from "$utils/getStageRatio.js";
+	import useWindowDimensions from "$runes/useWindowDimensions.svelte.js";
 
 	const { content } = $props();
 
@@ -26,24 +28,39 @@
 		(d) => d.section
 	);
 
-	// @HUMAN: [Design] letters render at this fraction of their --s (letters.csv) width.
-	// Lives in JS (passed to CSS as --letter-scale) so the stage-height math can't drift from the CSS.
-	// @HUMAN: [Mobile] if letters need to be larger on narrow screens, add a second scale here
-	// and compute a second ratio for that breakpoint.
+	// sections that show one plain, unblurred letter instead of the crop stage
+	// ("regular" column in letters.csv); first flagged letter per section wins
+	const regularLetterBySection = new Map(
+		letterData
+			.filter((d) => d.regular)
+			.toReversed()
+			.map((d) => [d.section, d])
+	);
+
+	const windowDimensions = new useWindowDimensions();
+
 	const LETTER_SCALE = 0.5;
 
 	// each section's stage height as a fraction of its width, sized to fit its lowest letter
-	// (see $utils/getStageRatio.js for the geometry)
-	const stageRatioBySection = new Map(
-		[...lettersBySection].map(([section, sectionLetters]) => [
-			section,
-			getStageRatio(sectionLetters, LETTER_SCALE)
-		])
+	// (see $utils/getStageRatio.js for the geometry); recomputed when letterScale changes
+	const stageRatioBySection = $derived(
+		new Map(
+			[...lettersBySection].map(([section, sectionLetters]) => [
+				section,
+				getStageRatio(sectionLetters, LETTER_SCALE)
+			])
+		)
 	);
 
 	// @HUMAN: [Design] crops render at this fraction of their natural pixel width
 	// (capped at 90% of the view's width so they never overflow on mobile / zoom).
-	const CROP_SCALE = 0.5;
+	let cropScale = $derived.by(() => {
+		if (windowDimensions.width >= 2000) return 0.45;
+		if (windowDimensions.width >= 1800) return 0.4;
+		if (windowDimensions.width >= 1600) return 0.35;
+		if (windowDimensions.width >= 1200) return 0.3;
+		return 0.25;
+	});
 
 	// @HUMAN: [Copy] move these to the Google Doc / copy.json once wording is final.
 	const TOGGLE_LABEL = "Show transcriptions";
@@ -112,7 +129,7 @@
 						<div class="leader" style={cropCenter}></div>
 						<figure
 							class="crop"
-							style="{cropCenter} --crop-w: {cropW * CROP_SCALE}px;"
+							style="{cropCenter} --crop-w: {cropW * cropScale}px;"
 							data-r={r}
 							data-nx={nx}
 							data-ny={ny}
@@ -150,6 +167,11 @@
 	{#each content as { text, view, id }}
 		{@const sectionLetters = lettersBySection.get(id)}
 		{@const sectionWall = view === "Wall"}
+		{@const regularLetter = regularLetterBySection.get(id)}
+		<!-- letters listed in the text panel's transcript: the crop letters, or the
+		     single "regular" letter if it has a transcription -->
+		{@const transcriptLetters =
+			sectionLetters ?? (regularLetter?.text ? [regularLetter] : null)}
 		<section {id}>
 			<div class="text">
 				{#each text as item}
@@ -159,42 +181,17 @@
 					{:else if Chart}
 						<Chart {id}></Chart>
 					{:else if item.type === "h1"}
-						<!-- real text for screen readers / search; the lettering SVG is decorative -->
-						<h1>
-							<span class="sr-only">{item.value}</span>
-							<span aria-hidden="true">{@html hedSvg}</span>
-						</h1>
-						<div class="byline">
-							<!-- @HUMAN: [Copy] date + authors are hardcoded; move to copy.json if they may change. -->
-							<p>December 2026</p>
-							<p>
-								By <a
-									href="https://pudding.cool/author/russell-samora"
-									target="_blank"
-									rel="noreferrer noopener"
-									>Russell Samora<span class="sr-only">
-										(opens in new tab)</span
-									></a
-								>
-								and
-								<a
-									href="https://pudding.cool/author/shelly-tan"
-									target="_blank"
-									rel="noreferrer noopener"
-									>Shelly Tan<span class="sr-only"> (opens in new tab)</span></a
-								>
-							</p>
-						</div>
+						<Hero></Hero>
 					{/if}
 				{/each}
 
 				<!-- linear, text-only version of this section's letters (the accessible source of truth) -->
-				{#if sectionLetters}
+				{#if transcriptLetters}
 					<div class="transcripts">
 						<details>
 							<summary>{TRANSCRIPTS_SUMMARY}</summary>
 							<ul>
-								{#each sectionLetters as letter (letter.id)}
+								{#each transcriptLetters as letter (letter.id)}
 									<!-- @HUMAN: [Copy] consider adding the writer's age (letter.age) here and on the caption. -->
 									<li><blockquote>{@html letter.text}</blockquote></li>
 								{/each}
@@ -204,11 +201,24 @@
 				{/if}
 			</div>
 
-			<div class="view">
+			<div class="view" class:centered={regularLetter}>
 				{#if sectionLetters}
 					{@render letters(sectionLetters)}
+				{:else if regularLetter}
+					<img
+						class="regular"
+						src="assets/images/faves/regular/{regularLetter.id}.jpg"
+						alt="A handwritten letter to Santa"
+						width={regularLetter.regularW}
+						height={regularLetter.regularH}
+						style:rotate="{regularLetter.r}deg"
+						loading="lazy"
+						decoding="async"
+					/>
 				{:else if sectionWall}
 					<Wall {id}></Wall>
+				{:else if text[0].type === "h1"}
+					<Animation></Animation>
 				{:else}
 					<mark>{view}</mark>
 				{/if}
@@ -218,18 +228,6 @@
 </div>
 
 <style>
-	h1 {
-		line-height: 1;
-		margin: 4rem auto;
-		max-width: 30rem;
-		padding: 0 1rem;
-	}
-
-	.byline p {
-		font-family: var(--font-form);
-		font-size: var(--14px);
-	}
-
 	.controls {
 		position: fixed;
 		top: 0;
@@ -278,6 +276,24 @@
 		margin: 0;
 		padding-left: 1rem;
 		border-left: 0.25rem solid var(--color-primary);
+	}
+
+	/* plain unblurred letter ("regular" in letters.csv), centered in its view */
+	.view.centered {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 2rem 1rem;
+	}
+
+	/* @HUMAN: [Design] size cap for the plain letter; tweak to taste */
+	.regular {
+		display: block;
+		width: auto;
+		height: auto;
+		max-width: min(100%, 40rem);
+		max-height: 80svh;
+		filter: drop-shadow(0.25rem 0.25rem 0.375rem rgba(0, 0, 0, 0.25));
 	}
 
 	.stage {
@@ -384,7 +400,7 @@
 		position: absolute;
 		top: var(--cy);
 		left: var(--cx);
-		/* natural size × CROP_SCALE, but never wider than the view (reflow at 320px / 400% zoom) */
+		/* natural size × cropScale, but never wider than the view (reflow at 320px / 400% zoom) */
 		width: min(var(--crop-w), 90cqw);
 		margin: 0;
 		overflow: hidden;

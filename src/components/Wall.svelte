@@ -67,7 +67,7 @@
 		}
 	}
 
-	@media screen and (min-width: 1024px) {
+	@media screen and (min-width: 1600px) {
 		.c {
 			column-count: var(--columns);
 		}

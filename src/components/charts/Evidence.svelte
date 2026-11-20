@@ -1,28 +1,36 @@
 <script>
-	import { sum, max, format } from "d3";
-	import rawData from "$data/age.csv";
+	import { sum, format } from "d3";
+	import BarChart from "$components/charts/BarChart.svelte";
+	import rawData from "$data/evidence.csv";
 
-	const threshold = 18;
-	const maxHeight = 200;
-	const data = rawData.map((d) => ({ age: +d.age, count: +d.count }));
+	const countCol = "quotes";
+	const data = rawData.map((d) => ({
+		category: d.category,
+		count: +d[countCol]
+	}));
 	const total = sum(data, (d) => d.count);
 
-	// combine anyone over threshold and sum their counts
-	const overThreshold = sum(
-		data.filter((d) => d.age > threshold),
-		(d) => d.count
-	);
-	const underThreshold = data.filter((d) => d.age < threshold);
-	const joined = [
-		...underThreshold,
-		{ age: `${threshold}+`, count: overThreshold }
-	];
+	// "helping_family" -> "Helping family"
+	// @HUMAN: [Copy] swap in hand-written category names if these read awkwardly.
+	const categoryLabel = (category) => {
+		const words = category.replaceAll("_", " ");
+		return words[0].toUpperCase() + words.slice(1);
+	};
 
-	const maxCount = max(joined, (d) => d.count);
+	// One bar per category, most common on top.
+	const bars = data
+		.toSorted((a, b) => b.count - a.count)
+		.map((d) => ({ label: categoryLabel(d.category), value: d.count }));
+
+	// @HUMAN: [Data] confirm whether counts are letters or mentions (a letter may cite several categories).
+	const caption = `Categories of “Nice List” evidence across ${format(",")(total)} mentions`;
+	const description = "From letters written by kids ages 6-18";
 </script>
 
-<figure>
-	<figcaption>
-		Categories of “Nice List” evidence in letters that included an age
-	</figcaption>
-</figure>
+<BarChart
+	{caption}
+	{bars}
+	{description}
+	ariaLabel="Number of mentions by category of “Nice List” evidence"
+	unit="mentions"
+/>

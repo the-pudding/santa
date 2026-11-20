@@ -1,6 +1,7 @@
 /* SWITCH */
 .bits-switch {
   font-family: var(--font-form);
+	font-size: var(--14px);
 }
 
 .bits-switch [data-switch-root] {
@@ -19,7 +20,7 @@
 }
 
 .bits-switch[data-size="sm"] [data-switch-root] {
-	--height: 1.25rem;
+	--height: 1rem;
 }
 
 .bits-switch [data-switch-root][data-state="checked"] {

@@ -26,7 +26,7 @@
 		{#each data as { label, count }}
 			{@const fs = getFontSize(count)}
 			<div class="item">
-				<span class="label" style="font-size: {fs}px;">{label}</span>
+				<span class="label" style="--fs: {fs}px;">{label}</span>
 			</div>
 		{/each}
 	</div>
@@ -40,15 +40,33 @@
 	}
 
 	.item {
-		margin-right: 0.5rem;
-		margin-bottom: 0.25rem;
+		margin-right: 0.25rem;
 		/* width: calc(25% */
+	}
+
+	/* small dot separating each misspelling from the next */
+	/* @HUMAN: [Design] tweak dot size / color / spacing to taste */
+	.item::after {
+		content: "";
+		display: inline-block;
+		width: 0.25rem;
+		height: 0.25rem;
+		margin-left: 0.25rem;
+		border-radius: 50%;
+		background: #aaa;
+		vertical-align: middle;
+	}
+
+	/* no trailing dot after the last item */
+	.item:last-child::after {
+		display: none;
 	}
 
 	.label {
 		display: inline-block;
 		line-height: 1;
-		background: #eee;
-		padding: 0.25rem;
+		/* background: #eee; */
+		/* padding: 0.25rem; */
+		font-size: var(--12px);
 	}
 </style>

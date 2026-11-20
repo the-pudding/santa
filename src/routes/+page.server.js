@@ -44,23 +44,30 @@ function getLetterData() {
 			nx: d.nudge_x ? +d.nudge_x : 0,
 			ny: d.nudge_y ? +d.nudge_y : 0,
 			crop: d.crop === "TRUE",
+			regular: d.regular === "TRUE",
 			text: d.text || "",
 			...cropsById.get(d.id),
-			...getImageSizes(d.id)
+			...getImageSizes(d.id, d.regular === "TRUE")
 		}));
 }
 
 // Pixel sizes of the blurred letter + its crop, read from the files at build time.
 // The page uses these to reserve space before images load (no layout jumps, and
 // arrangeCrops can lay out crops without waiting for every image).
-function getImageSizes(id) {
+function getImageSizes(id, hasRegular) {
 	const blurred = getJpegSize(`${IMAGE_DIR}/blurred/${id}.jpg`);
 	const cropped = getJpegSize(`${IMAGE_DIR}/cropped/${id}.jpg`);
+	// unblurred full letter, only present for rows flagged "regular" in letters.csv
+	const regular = hasRegular
+		? getJpegSize(`${IMAGE_DIR}/regular/${id}.jpg`)
+		: null;
 	return {
 		letterW: blurred?.width ?? 1,
 		letterH: blurred?.height ?? 1,
 		cropW: cropped?.width ?? 0,
-		cropH: cropped?.height ?? 0
+		cropH: cropped?.height ?? 0,
+		regularW: regular?.width ?? 0,
+		regularH: regular?.height ?? 0
 	};
 }
 
