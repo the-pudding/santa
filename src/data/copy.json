@@ -180,7 +180,16 @@
           "text": [
             {
               "type": "text",
-              "value": "Gender."
+              "value": "Among specific items, Legos dominate the toys, and Jordan sneakers top the non-toys."
+            }
+          ],
+          "view": "brands"
+        },
+        {
+          "text": [
+            {
+              "type": "text",
+              "value": "The gender gaps between categories look much like the ones in studies we found from the 1980s. (todo link?)"
             },
             {
               "type": "chart",
@@ -193,7 +202,7 @@
           "text": [
             {
               "type": "text",
-              "value": "It was nice to see kids asking for stuff for other people."
+              "value": "About one in 20 kids ages 6 to 18 asked for something for someone else. Moms were by far the most common, named in about 42% of those letters&mdash;five times as often as dads. Many of those requests weren’t for gifts, but essentials."
             }
           ],
           "view": "general others/examples"
@@ -202,16 +211,7 @@
           "text": [
             {
               "type": "text",
-              "value": "Mom came up the most. Many of those requests weren’t for gifts, but essentials."
-            }
-          ],
-          "view": "mom, examples"
-        },
-        {
-          "text": [
-            {
-              "type": "text",
-              "value": "Some kids skipped toys and asked for the basics."
+              "value": "Even kids asking for themselves sometimes wanted essentials."
             }
           ],
           "view": "clothes/age"

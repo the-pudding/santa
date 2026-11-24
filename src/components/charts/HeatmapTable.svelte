@@ -17,8 +17,22 @@
 
 	Or split rows into titled sections (same columns + one shared color scale, so shades compare across groups):
 		groups={[{ title: "Toys", rows: [...] }, { title: "Non-toys", rows: [...] }]}
+
+	Per-column options (all optional):
+		color:  "sequential" (default, white → END_COLOR), "diverging" (negative → white → positive,
+		        centered on 0), or "none" (plain number, no fill)
+		format: (value) => string for the cell label (default: rounded number)
+		unit:   screen-reader-only text after each value (default "%")
+	e.g. { key: "gap", label: "Gap", color: "diverging", format: (d) => ..., unit: " points" }
 	*/
-	import { max, scaleSequential, interpolateLab, lab } from "d3";
+	import {
+		max,
+		scaleSequential,
+		scaleDiverging,
+		interpolateLab,
+		piecewise,
+		lab
+	} from "d3";
 	import variables from "$data/variables.json";
 
 	const {
@@ -34,20 +48,58 @@
 	// unique per instance so several heatmaps can share a page
 	const captionId = $props.id();
 
+	// @HUMAN: [Design] swap any of these for other tokens in properties/color.json.
+	const END_COLOR = variables.color["xmas-green"];
+	const DIVERGING_NEGATIVE_COLOR = variables.color["xmas-red"];
+	const DIVERGING_POSITIVE_COLOR = variables.color["xmas-green"];
+
+	const colorModeOf = (column) => column.color ?? "sequential";
+	const allRows = $derived(groups.flatMap((group) => group.rows));
+
+	// Every value in columns of the given color mode, across all groups, so each scale's
+	// domain only covers the columns it actually colors.
+	const valuesForMode = (mode) =>
+		allRows.flatMap((row) =>
+			row.values.filter((_, i) => colorModeOf(columns[i]) === mode)
+		);
+
 	// Single-hue scale: 0% is white, the single largest value is the full end color.
 	// Interpolated in Lab so the steps look perceptually even.
 	// Shared across every group so a shade means the same percent in each section.
-	// @HUMAN: [Design] swap END_COLOR for any other token in properties/color.json.
-	const END_COLOR = variables.color["xmas-green"];
-	const allRows = $derived(groups.flatMap((group) => group.rows));
-	const maxValue = $derived(max(allRows, (row) => max(row.values)));
-	const colorScale = $derived(
-		scaleSequential(interpolateLab("white", END_COLOR)).domain([0, maxValue])
+	const maxSequentialValue = $derived(max(valuesForMode("sequential")));
+	const sequentialScale = $derived(
+		scaleSequential(interpolateLab("white", END_COLOR)).domain([
+			0,
+			maxSequentialValue
+		])
 	);
 
-	// Flip label text to white on dark cells. Lab lightness 50 is roughly where white text
-	// starts out-contrasting black, so this holds even if END_COLOR changes.
-	const needsLightText = (value) => lab(colorScale(value)).l < 50;
+	// Diverging scale centered on 0, symmetric so equal distances from 0 get equal intensity
+	// on either side (the biggest gap in either direction gets full color).
+	const maxDivergingMagnitude = $derived(
+		max(valuesForMode("diverging"), (value) => Math.abs(value))
+	);
+	const divergingScale = $derived(
+		scaleDiverging(
+			piecewise(interpolateLab, [
+				DIVERGING_NEGATIVE_COLOR,
+				"white",
+				DIVERGING_POSITIVE_COLOR
+			])
+		).domain([-maxDivergingMagnitude, 0, maxDivergingMagnitude])
+	);
+
+	// Fill for one cell based on its column's color mode (null = no fill).
+	const cellColor = (value, column) => {
+		const mode = colorModeOf(column);
+		if (mode === "sequential") return sequentialScale(value);
+		if (mode === "diverging") return divergingScale(value);
+		return null;
+	};
+
+	// Flip label text to white on dark fills. Lab lightness 50 is roughly where white text
+	// starts out-contrasting black, so this holds even if the colors change.
+	const needsLightText = (fill) => fill !== null && lab(fill).l < 50;
 </script>
 
 <figure>
@@ -94,12 +146,16 @@
 					{#each group.rows as row (row.label)}
 						<tr>
 							<th scope="row" class="row">{row.label}</th>
-							{#each row.values as value}
+							{#each row.values as value, i}
+								{@const column = columns[i]}
+								{@const fill = cellColor(value, column)}
 								<td
-									style:background-color={colorScale(value)}
-									class:light-text={needsLightText(value)}
+									style:background-color={fill}
+									class:light-text={needsLightText(fill)}
 								>
-									{Math.round(value)}<span class="sr-only">%</span>
+									{column.format ? column.format(value) : Math.round(value)}<span
+										class="sr-only">{column.unit ?? "%"}</span
+									>
 								</td>
 							{/each}
 						</tr>

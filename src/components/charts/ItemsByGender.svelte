@@ -33,11 +33,28 @@
 			};
 		});
 
-	// Columns in a fixed order, with display labels.
-	// @HUMAN: [Copy] "Unknown" = writer's gender couldn't be determined; rename or drop the column.
+	// Gap = boy % minus girl %, in percentage points. Shown signed so direction isn't
+	// carried by color alone: "−12" leans girl, "+12" leans boy.
+	// The sign is explained at the end of the description below.
+	const formatGap = (gap) => {
+		const rounded = Math.round(gap);
+		if (rounded > 0) return `+${rounded}`;
+		if (rounded < 0) return `−${Math.abs(rounded)}`;
+		return "0";
+	};
+
+	// Columns in a fixed order. Girl / Boy are plain numbers; only Gap is colored,
+	// on a diverging scale (red = girl-leaning, white = even, green = boy-leaning).
 	const columns = [
-		{ key: "girl", label: "Girl" },
-		{ key: "boy", label: "Boy" }
+		{ key: "girl", label: "Girl", color: "none" },
+		{ key: "boy", label: "Boy", color: "none" },
+		{
+			key: "gap",
+			label: "Gap",
+			color: "diverging",
+			format: formatGap,
+			unit: " percentage points"
+		}
 	];
 
 	// Total letters per gender isn't in the CSV, so back it out from each row
@@ -49,7 +66,7 @@
 		(d) => d.gender
 	);
 	const formatCount = format(",");
-	const description = `Percent of letters that asked for each category, from ${formatCount(totalLettersByGender.get("girl"))} girls and ${formatCount(totalLettersByGender.get("boy"))} boys.`;
+	const description = `Percent of letters that asked for each category, from ${formatCount(totalLettersByGender.get("girl"))} girls and ${formatCount(totalLettersByGender.get("boy"))} boys. Gap: + more boys, − more girls.`;
 
 	// Share of letters per gender + display label. Merged categories are summed here
 	// (fine because every share in a gender has the same denominator).
@@ -63,23 +80,21 @@
 		(d) => d.label
 	);
 
-	// Rows: categories ordered by total letters asking for them (most requested on top).
-	const totalLettersByLabel = rollup(
-		data,
-		(rows) => sum(rows, (d) => d.letters),
-		(d) => d.label
-	);
-	const labels = [...totalLettersByLabel.keys()].sort(
-		(a, b) => totalLettersByLabel.get(b) - totalLettersByLabel.get(a)
-	);
-
 	// Percent = letters in that gender asking for the category / all letters in that gender, as 0–100.
-	const rows = labels.map((label) => ({
-		label,
-		values: columns.map(
-			(column) => (shareByGenderAndLabel.get(column.key)?.get(label) ?? 0) * 100
-		)
-	}));
+	const percentFor = (gender, label) =>
+		(shareByGenderAndLabel.get(gender)?.get(label) ?? 0) * 100;
+
+	// One row per category: girl %, boy %, and the gap between them (same order as columns).
+	// Sorted by gap ascending, so the most girl-leaning categories sit on top and the most
+	// boy-leaning at the bottom.
+	const labels = [...new Set(data.map((d) => d.label))];
+	const rows = labels
+		.map((label) => {
+			const girl = percentFor("girl", label);
+			const boy = percentFor("boy", label);
+			return { label, values: [girl, boy, boy - girl] };
+		})
+		.sort((a, b) => a.values[2] - b.values[2]);
 </script>
 
 <HeatmapTable {caption} {description} columnName="Gender" {columns} {rows} />
