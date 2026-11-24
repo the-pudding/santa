@@ -55,12 +55,19 @@
 
 	// @HUMAN: [Design] crops render at this fraction of their natural pixel width
 	// (capped at 90% of the view's width so they never overflow on mobile / zoom).
+	// Scales crops fluidly with viewport width: 0.25× at ≤1200px up to 0.45× at ≥2000px,
+	// linear in between (matches the old 1600/1800 breakpoints exactly, minus the jumps).
+	// @HUMAN: [Design] Tweak the min/max scale or width range to taste.
+	const CROP_SCALE_MIN = 0.25;
+	const CROP_SCALE_MAX = 0.5;
+	const CROP_WIDTH_MIN = 1200;
+	const CROP_WIDTH_MAX = 2000;
 	let cropScale = $derived.by(() => {
-		if (windowDimensions.width >= 2000) return 0.45;
-		if (windowDimensions.width >= 1800) return 0.4;
-		if (windowDimensions.width >= 1600) return 0.35;
-		if (windowDimensions.width >= 1200) return 0.3;
-		return 0.25;
+		const progress =
+			(windowDimensions.width - CROP_WIDTH_MIN) /
+			(CROP_WIDTH_MAX - CROP_WIDTH_MIN);
+		const clampedProgress = Math.min(1, Math.max(0, progress));
+		return CROP_SCALE_MIN + clampedProgress * (CROP_SCALE_MAX - CROP_SCALE_MIN);
 	});
 
 	// @HUMAN: [Copy] move these to the Google Doc / copy.json once wording is final.
@@ -417,8 +424,16 @@
 		background: var(--color-bg);
 		border: 0.25rem solid var(--color-primary);
 		border-radius: var(--radius-sm);
-		/* @HUMAN: [Perf] testing drop-shadow vs. the old box-shadow: 0 0 1rem rgba(0, 0, 0, 0.5) */
-		filter: drop-shadow(0 0 0.5rem rgba(0, 0, 0, 0.5));
+		/* box-shadow, not filter: drop-shadow — a filter on a transformed, overflow:hidden box
+		   rasterizes it as one layer that browsers (esp. Safari) don't always repaint when the
+		   caption text changes, leaving captions clipped or blank. The box is a plain rectangle,
+		   so box-shadow looks the same. */
+		box-shadow: 0 0 1rem rgba(0, 0, 0, 0.5);
+		/* gives each crop its own GPU layer (the perf win the filter was providing as a
+		   side effect), so the blurred shadow isn't repainted on every scroll/re-arrange.
+		   @HUMAN: [Perf] check with DevTools → Rendering → Paint flashing; if captions look
+		   soft/blurry in Safari, remove this line. */
+		will-change: transform;
 		/* --dx/--dy set by arrangeCrops (keeps crops on screen + not overlapping) */
 		transform: translate(-50%, -50%) translate(var(--dx, 0px), var(--dy, 0px));
 	}

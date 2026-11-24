@@ -6,12 +6,6 @@
 
 /* colors defined in variables.css */
 :root {
-	--color-cream: #FFFCF4;
-	--color-xmas-green: #567c73;
-	--color-xmas-red: #d1413a;
-	--color-xmas-cream: #f8f1df;
-	--color-xmas-red-light: #ffd9c7;
-	--color-xmas-green-light: #c7d7c9;
 	--max-view-width: 1600px;
 
 	/* font */
@@ -129,13 +123,19 @@ main p {
 	padding-left: 0.5em;
 }
 
-@media screen and (min-width: 1024px) {
+@media screen and (min-width: 1000px) {
+	main p {
+		font-size: var(--18px);
+	}
+}
+
+@media screen and (min-width: 1400px) {
 	main p {
 		font-size: var(--20px);
 	}
 }
 
-@media screen and (min-width: 1400px) {
+@media screen and (min-width: 1600px) {
 	main p {
 		font-size: var(--22px);
 	}

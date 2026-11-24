@@ -65,14 +65,20 @@
 <style>
 	figure {
 		/* @HUMAN: [Design] bar color; passes 3:1 on the cream background */
+		margin: 2rem auto;
 		--bar-color: var(--color-secondary);
-		font-size: var(--14px);
 	}
 
 	figcaption {
 		display: flex;
 		flex-direction: column;
 		gap: 0.25rem;
+		font-size: var(--14px);
+		line-height: 1.125;
+	}
+
+	.caption {
+		font-weight: bold;
 	}
 
 	/* @HUMAN: [Design] description styling is a starting point */
@@ -98,7 +104,7 @@
 		display: grid;
 		grid-template-columns: subgrid;
 		align-items: center;
-		height: 1rem;
+		height: 0.85rem;
 		/* keeps the text line box (and so the bar) inside the 1rem row; the inherited
 		   1.4 line-height made bars ~20px tall and they swallowed the row gap */
 		line-height: 1;
@@ -107,6 +113,7 @@
 
 	.label {
 		text-align: right;
+		font-size: var(--12px);
 	}
 
 	/* bar widths are % of the track; the right margin reserves room so the
@@ -127,6 +134,7 @@
 
 	.count {
 		white-space: nowrap;
+		font-size: var(--12px);
 	}
 
 	@media (forced-colors: active) {

@@ -53,6 +53,24 @@
 		},
 		"yellow": {
 			"value": "oklch(0.8897 0.1781 108.83)"
+		},
+		"cream": {
+			"value": "#FFFCF4"
+		},
+		"xmas-green": {
+			"value": "#567c73"
+		},
+		"xmas-red": {
+			"value": "#d1413a"
+		},
+		"xmas-cream": {
+			"value": "#f8f1df"
+		},
+		"xmas-red-light": {
+			"value": "#ffd9c7"
+		},
+		"xmas-green-light": {
+			"value": "#c7d7c9"
 		}
 	}
 }

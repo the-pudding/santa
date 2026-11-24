@@ -18,7 +18,8 @@
 	Or split rows into titled sections (same columns + one shared color scale, so shades compare across groups):
 		groups={[{ title: "Toys", rows: [...] }, { title: "Non-toys", rows: [...] }]}
 	*/
-	import { max, scaleSequential, interpolateGreys } from "d3";
+	import { max, scaleSequential, interpolateLab, lab } from "d3";
+	import variables from "$data/variables.json";
 
 	const {
 		caption,
@@ -33,18 +34,20 @@
 	// unique per instance so several heatmaps can share a page
 	const captionId = $props.id();
 
-	// Grayscale: 0% is near-white, the single largest value is near-black.
-	// interpolateGreys tops out short of pure black, which keeps white text readable.
+	// Single-hue scale: 0% is white, the single largest value is the full end color.
+	// Interpolated in Lab so the steps look perceptually even.
 	// Shared across every group so a shade means the same percent in each section.
+	// @HUMAN: [Design] swap END_COLOR for any other token in properties/color.json.
+	const END_COLOR = variables.color["xmas-green"];
 	const allRows = $derived(groups.flatMap((group) => group.rows));
 	const maxValue = $derived(max(allRows, (row) => max(row.values)));
 	const colorScale = $derived(
-		scaleSequential(interpolateGreys).domain([0, maxValue])
+		scaleSequential(interpolateLab("white", END_COLOR)).domain([0, maxValue])
 	);
 
-	// Flip label text to white once the cell is dark enough that black text would fail contrast.
-	// @HUMAN: [Design] nudge this cutoff if the color scale changes.
-	const needsLightText = (value) => value / maxValue > 0.5;
+	// Flip label text to white on dark cells. Lab lightness 50 is roughly where white text
+	// starts out-contrasting black, so this holds even if END_COLOR changes.
+	const needsLightText = (value) => lab(colorScale(value)).l < 50;
 </script>
 
 <figure>
@@ -57,6 +60,14 @@
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 	<div class="scroll" tabindex="0" role="region" aria-labelledby={captionId}>
 		<table>
+			<!-- equal percent widths on the data columns: in an auto-layout table they split the
+			     space evenly, and the label column (no width) shrinks to fit its nowrap text -->
+			<colgroup>
+				<col />
+				{#each columns as column (column.key)}
+					<col style:width="{100 / columns.length}%" />
+				{/each}
+			</colgroup>
 			<thead>
 				<tr>
 					<th scope="col" class="corner">
@@ -101,15 +112,20 @@
 
 <style>
 	figure {
-		margin: 0;
-		font-size: var(--14px);
+		margin: 2rem auto;
 	}
 
 	figcaption {
 		display: flex;
 		flex-direction: column;
 		gap: 0.25rem;
-		margin-bottom: 0.75rem;
+		margin-bottom: 0.5rem;
+		font-size: var(--14px);
+		line-height: 1.125;
+	}
+
+	.caption {
+		font-weight: bold;
 	}
 
 	/* @HUMAN: [Design] description styling matches BarChart's */
@@ -148,11 +164,11 @@
 		vertical-align: middle;
 	}
 
-	/* @HUMAN: [Design] header sizes; bump again if they still feel small next to body copy */
+	/* @HUMAN: [Design] header sizes match BarChart's 12px labels */
 	.column,
 	.corner,
 	.row {
-		font-size: var(--14px);
+		font-size: var(--12px);
 		vertical-align: middle;
 	}
 
@@ -187,7 +203,7 @@
 	td {
 		/* keeps cells at least ~2 digits wide so labels never collide */
 		min-width: 2.5ch;
-		height: 2rem;
+		height: 1.5rem;
 		color: var(--color-black);
 		font-size: var(--12px);
 	}
@@ -200,18 +216,6 @@
 	@media (forced-colors: active) {
 		td {
 			border: 1px solid CanvasText;
-		}
-	}
-
-	@media (min-width: 600px) {
-		td {
-			font-size: var(--12px);
-		}
-
-		.column,
-		.corner,
-		.row {
-			font-size: var(--12px);
 		}
 	}
 </style>

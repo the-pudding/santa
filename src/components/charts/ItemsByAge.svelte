@@ -4,6 +4,9 @@
 	import rawData from "$data/items-by-age.csv";
 	import lettersByAgeRaw from "$data/items-letters-by-age.csv";
 
+	// groupByToy: split rows into "Toys" / "Not toys" sections instead of one ranked list
+	const { groupByToy = false } = $props();
+
 	const exclude = [
 		"Experiences",
 		"Intangible Wishes",
@@ -21,14 +24,14 @@
 	// Years per age column. 1 = every age gets its own column; 2, 3, 4… groups ages into
 	// bins starting from the youngest age. Leftover ages that don't fill a whole bin get
 	// folded into the last full one (e.g. 3 → 6–8, 9–11, 12–14, 15–18).
-	const ageBinSize = 1;
+	const ageBinSize = 2;
 
 	// @HUMAN: [Copy] caption + description are hardcoded; move to copy.json if they need editing.
 	const caption = "What kids ask Santa for, by age";
 	// Total kids across every age column (one letter = one kid).
 	// @HUMAN: [Data] Assumes no kid wrote more than one letter; swap in a deduped count if that's not true.
 	const totalKids = sum(lettersByAgeRaw, (d) => +d.letters);
-	const description = `Share of letters at each age that asked for at least one item in each category, from ${format(",")(totalKids)} kids ages 6–18. A letter can ask for several, so columns add up to more than 100%.`;
+	const description = `Percent of letters that asked for each category, from ${format(",")(totalKids)} kids ages 6–18.`;
 
 	// Maps an age to the first age of its bin, counting up from the youngest age in the data.
 	// Bin index is capped at the last full bin so straggler ages join it instead of
@@ -129,12 +132,20 @@
 		)
 	}));
 
-	// Two sections in one figure: toys, then everything else. Rows keep their overall rank order.
+	// When grouped: two sections in one figure, toys then everything else. Rows keep their
+	// overall rank order. When not grouped: one untitled section with every row.
 	// @HUMAN: [Copy] section titles are hardcoded.
-	const groups = [
-		{ title: "Toys", rows: rows.filter((row) => row.group === "toy") },
-		{ title: "Not toys", rows: rows.filter((row) => row.group === "non_toy") }
-	];
+	const groups = $derived(
+		groupByToy
+			? [
+					{ title: "Toys", rows: rows.filter((row) => row.group === "toy") },
+					{
+						title: "Not toys",
+						rows: rows.filter((row) => row.group === "non_toy")
+					}
+				]
+			: [{ title: "", rows }]
+	);
 </script>
 
 <HeatmapTable {caption} {description} columnName="Age" {columns} {groups} />

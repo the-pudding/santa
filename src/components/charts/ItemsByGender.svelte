@@ -49,7 +49,7 @@
 		(d) => d.gender
 	);
 	const formatCount = format(",");
-	const description = `Share of letters that asked for at least one item in each category, from ${formatCount(totalLettersByGender.get("girl"))} girls and ${formatCount(totalLettersByGender.get("boy"))} boys. A letter can ask for several, so columns add up to more than 100%.`;
+	const description = `Percent of letters that asked for each category, from ${formatCount(totalLettersByGender.get("girl"))} girls and ${formatCount(totalLettersByGender.get("boy"))} boys.`;
 
 	// Share of letters per gender + display label. Merged categories are summed here
 	// (fine because every share in a gender has the same denominator).

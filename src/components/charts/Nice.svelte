@@ -3,7 +3,7 @@
 	import rawData from "$data/nicenaughty.csv";
 
 	// @HUMAN: [Copy] chart labels are hardcoded (like Age.svelte); move to copy.json if they need editing.
-	const CAPTION = `self-reported nice vs. naughty breakdowns from ${rawData.length} letters`;
+	const CAPTION = `Self-reported nice vs. naughty data from ${rawData.length} letters`;
 	const NICE_LABEL = "Nice %";
 	const NAUGHTY_LABEL = "Naughty %";
 
@@ -64,13 +64,21 @@
 		/* @HUMAN: [Design] swap these if the palette changes; both pass 3:1 on the cream background */
 		--nice-color: var(--color-secondary);
 		--naughty-color: var(--color-primary);
+		margin: 2rem auto;
+		width: 100%;
+	}
+
+	figcaption {
 		font-size: var(--14px);
+		font-weight: bold;
+		line-height: 1.125;
 	}
 
 	.legend {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
 		margin: 0.5rem 0 0.25rem;
+		font-size: var(--12px);
 		font-weight: bold;
 		/* indent to line up with the bar column */
 		padding: 0;
@@ -102,9 +110,14 @@
 		display: grid;
 		grid-template-columns: 5ch 1fr 5ch;
 		align-items: center;
-		height: 1rem;
-		margin-bottom: 2px;
+		height: 0.85rem;
+		/* keeps the text line box (and so the bar) inside the row, matching BarChart */
+		line-height: 1;
 		font-variant-numeric: tabular-nums;
+	}
+
+	.value {
+		font-size: var(--12px);
 	}
 
 	.value:first-child {
