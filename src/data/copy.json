@@ -174,92 +174,88 @@
               "value": "ItemsByAge"
             }
           ],
-          "view": "items"
+          "id": "requests"
         },
         {
           "text": [
             {
               "type": "text",
-              "value": "Among specific items, Legos dominate the toys, and Jordan sneakers top the non-toys."
+              "value": "Among specific brands, Legos dominate the toy requests, appearing in nearly 6% of all letters. For non-toy items, Crocs edge out Nike/Air Jordan footwear for the top spot."
             }
           ],
-          "view": "brands"
+          "id": "brands"
         },
         {
           "text": [
             {
               "type": "text",
-              "value": "The gender gaps between categories look much like the ones in studies we found from the 1980s. (todo link?)"
+              "value": "The gender gap across categories remains unchanged from <a href=https://www.jstor.org/stable/1128986 target=_blank rel=’noreferrer noopener’>a study</a> I found from the 1980s."
             },
             {
               "type": "chart",
               "value": "ItemsByGender"
             }
           ],
-          "view": "gender"
+          "id": "gender"
         },
         {
           "text": [
             {
               "type": "text",
-              "value": "About one in 20 kids ages 6 to 18 asked for something for someone else. Moms were by far the most common, named in about 42% of those letters&mdash;five times as often as dads. Many of those requests weren’t for gifts, but essentials."
+              "value": "I observed a tonal shift with older kids. They lowered their expectations more. Teens were more likely to be “happy with anything” or reassure Santa they were “not asking for much.”"
+            },
+            {
+              "type": "chart",
+              "value": "HedgesByAge"
             }
           ],
-          "view": "general others/examples"
+          "view": "one of each category (~8)"
         },
         {
           "text": [
             {
               "type": "text",
-              "value": "Even kids asking for themselves sometimes wanted essentials."
+              "value": "About one in 20 kids ages 6 to 18 asked for something for someone else. Moms were by far the most common, named in about 42% of those letters&mdash;five times as often as dads. Sometimes requests weren’t for gifts, but essentials."
             }
           ],
-          "view": "clothes/age"
+          "id": "others",
+          "view": "Wall"
         },
         {
           "text": [
             {
               "type": "text",
-              "value": "I observed a tonal shift with older kids. They lowered their expectations."
+              "value": "Even many kids asking for themselves just wanted essentials, too."
             }
           ],
-          "view": "possible wall? hedging language"
+          "view": "ONE example or WALL"
         },
         {
           "text": [
             {
               "type": "text",
-              "value": "Many skipped the small talk and gave context for their situation. One in particular grabbed my attention."
+              "value": "One letter in particular grabbed my attention."
             }
           ],
-          "view": "example"
+          "view": "ONE example"
         },
         {
           "text": [
             {
               "type": "text",
-              "value": "I started searching for words like “rent.”"
+              "value": "I wondered how many other kids had written about something like this. I searched for “bills.”"
             }
           ],
-          "view": "hard circumstances, backstory"
+          "view": "WALL"
         },
         {
           "text": [
             {
               "type": "text",
-              "value": "And “bills.”"
+              "value": "And “hospital.”"
             }
           ],
-          "view": "more"
-        },
-        {
-          "text": [
-            {
-              "type": "text",
-              "value": "And “sick.”"
-            }
-          ],
-          "view": "more"
+          "view": "WALL"
         },
         {
           "text": [
@@ -268,16 +264,16 @@
               "value": "And “funeral.”"
             }
           ],
-          "view": "more"
+          "view": "WALL"
         },
         {
           "text": [
             {
               "type": "text",
-              "value": "No request was off the table. Some asked for things money can’t buy, or were impossible."
+              "value": "Many of these kids skipped the small talk and explained their situations. Unsurprisingly, money came up most often, but kids also wrote about everything from disabilities to illness to grief. When it came to requests, nothing was off the table. Some asked for things money can’t buy, or were impossible."
             }
           ],
-          "view": "impossible sad ones"
+          "view": "a few impossible sad ones"
         },
         {
           "text": [
@@ -286,34 +282,16 @@
               "value": "Others asked for things that seem like they should be possible, but aren’t."
             }
           ],
-          "view": "world peace"
+          "view": "a few"
         },
         {
           "text": [
             {
               "type": "text",
-              "value": "Many told Santa they still believed in him, even if they “weren’t supposed to” anymore."
+              "value": "That brought me to the end of the letters. Three-quarters of them ended with a standard sign-off (“love” or “thank you”). And despite everything, some kids told Santa they still believed in him, even if they were “not supposed to” anymore."
             }
           ],
-          "view": "belief"
-        },
-        {
-          "text": [
-            {
-              "type": "text",
-              "value": "Most signed off with some form of love."
-            }
-          ],
-          "view": "I love you"
-        },
-        {
-          "text": [
-            {
-              "type": "text",
-              "value": "Oh, and doodles. Lots and lots of doodles."
-            }
-          ],
-          "view": "tk"
+          "view": "one example or WALL"
         },
         {
           "text": [
@@ -329,15 +307,17 @@
               "type": "text",
               "value": "When they write to Santa, they just want a bit of help, a little relief, or dare I say, some Christmas magic."
             }
-          ]
+          ],
+          "id": "end"
         },
         {
           "text": [
             {
               "type": "text",
-              "value": "Part 2 - Then and Now?[]"
+              "value": "P.S. There were doodles. Lots and lots of doodles."
             }
-          ]
+          ],
+          "view": "MEGA WALL"
         }
       ],
       "method": [

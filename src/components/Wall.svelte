@@ -1,27 +1,27 @@
 <script>
 	import { getContext } from "svelte";
-	const { dearSantaData, spellingData, percentData } = getContext("data");
+	const { dearSantaData, spellingData, percentData, othersData } =
+		getContext("data");
 	let { id } = $props();
 
 	const dataMap = {
 		"dear-santa": dearSantaData,
 		spelling: spellingData,
-		percent: percentData
+		percent: percentData,
+		others: othersData
 	};
 
 	const NUDGE = 64;
 	let data = $derived(dataMap[id]);
-	let columns = $derived(id === "percent" ? 3 : 7);
-	let maxScale = $derived(id === "percent" ? 0.25 : 0.25);
+	let smaller = $derived(["percent", "others"]);
+	// let maxScale = $derived(["percent", "others"].includes(id) ? 0.25 : 0.25);
+
+	const maxScale = 0.25;
 </script>
 
 <!-- decorative: the same values are readable in the text column, so the whole
      wall is hidden from screen readers and each image gets an empty alt -->
-<div
-	class="c"
-	aria-hidden="true"
-	style="--columns: {columns}; --gap: {NUDGE}px;"
->
+<div class="c" class:smaller aria-hidden="true" style="--gap: {NUDGE}px;">
 	{#each data as item}
 		{@const src = `assets/images/${id}/${item.id}.jpg`}
 		<!-- 3 consts for random x,y,r nudging -->
@@ -52,6 +52,10 @@
 		margin: 0 auto;
 	}
 
+	.c.smaller {
+		column-count: 1;
+	}
+
 	img {
 		display: block;
 		width: 100%;
@@ -63,13 +67,21 @@
 
 	@media screen and (min-width: 600px) {
 		.c {
-			column-count: min(var(--columns), 5);
+			column-count: 5;
+		}
+
+		.c.smaller {
+			column-count: 2;
 		}
 	}
 
 	@media screen and (min-width: 1600px) {
 		.c {
-			column-count: var(--columns);
+			column-count: 7;
+		}
+
+		.c.smaller {
+			column-count: 3;
 		}
 	}
 </style>

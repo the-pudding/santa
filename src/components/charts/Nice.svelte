@@ -64,7 +64,7 @@
 		/* @HUMAN: [Design] swap these if the palette changes; both pass 3:1 on the cream background */
 		--nice-color: var(--color-secondary);
 		--naughty-color: var(--color-primary);
-		margin: 2rem auto;
+		margin: 2rem 0;
 		width: 100%;
 	}
 

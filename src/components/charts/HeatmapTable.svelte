@@ -168,7 +168,7 @@
 
 <style>
 	figure {
-		margin: 2rem auto;
+		margin: 2rem 0;
 	}
 
 	figcaption {

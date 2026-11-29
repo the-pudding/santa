@@ -20,7 +20,7 @@
 	{#each layerTrees as tree}
 		<img
 			class="tree"
-			src="assets/images/{tree.src}.png"
+			src="assets/custom/{tree.src}.png"
 			alt=""
 			style:left="{tree.left}%"
 			style:bottom="{tree.bottom}%"
@@ -42,14 +42,14 @@
 	<div
 		class="mountains"
 		aria-hidden="true"
-		style:background-image="url(assets/images/mountain.png)"
+		style:background-image="url(assets/custom/mountain.png)"
 	></div>
 	{@render treeLayer(backTrees)}
 
 	<div class="flight">
 		<img
 			class="sleigh"
-			src="assets/images/sleigh.png"
+			src="assets/custom/sleigh.png"
 			alt="Santa in a sleigh pulled by reindeer"
 		/>
 	</div>

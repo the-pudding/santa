@@ -8,6 +8,7 @@
 	import Wall from "$components/Wall.svelte";
 	import ItemsByAge from "$components/charts/ItemsByAge.svelte";
 	import ItemsByGender from "$components/charts/ItemsByGender.svelte";
+	import HedgesByAge from "$components/charts/HedgesByAge.svelte";
 	import Switch from "$components/ui/Switch.svelte";
 	import { getContext } from "svelte";
 	import { group } from "d3";
@@ -20,7 +21,15 @@
 	// joined + parsed at build time in src/routes/+page.server.js
 	const { letterData } = getContext("data");
 
-	const charts = { Age, Christmas, Evidence, Nice, ItemsByGender, ItemsByAge };
+	const charts = {
+		Age,
+		Christmas,
+		Evidence,
+		Nice,
+		ItemsByGender,
+		ItemsByAge,
+		HedgesByAge
+	};
 	const views = { Wall };
 
 	// only letters with a crop get drawn; grouped once so each section can look up its own

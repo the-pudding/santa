@@ -1,8 +1,8 @@
 <script>
 	/*
 	Horizontal bar chart: one row per bar, label on the left, bar + count on the right.
-	Only the longest bar shows its count on screen (as a scale reference); every count
-	is still read out to screen readers.
+	By default only the longest bar shows its count on screen (as a scale reference);
+	pass showAllValues to label every bar. Every count is read out to screen readers either way.
 
 	usage:
 	<BarChart
@@ -12,6 +12,8 @@
 		bars={[{ label: "4", value: 3921 }, ...]}
 		labelPrefix="Age"   // optional, screen-reader-only text before each label
 		unit="letters"      // optional, screen-reader-only text after each count
+		formatValue={(d) => `${Math.round(d)}%`}  // optional, defaults to "3,921"
+		showAllValues       // optional, label every bar on screen (default: longest bar only)
 	/>
 	*/
 	import { max, format } from "d3";
@@ -22,11 +24,12 @@
 		ariaLabel,
 		bars,
 		labelPrefix = "",
-		unit = ""
+		unit = "",
+		formatValue = format(","),
+		showAllValues = false
 	} = $props();
 
 	const maxValue = $derived(max(bars, (d) => d.value));
-	const formatCount = format(",");
 	const toPercent = format(".2%");
 </script>
 
@@ -51,8 +54,8 @@
 						aria-hidden="true"
 						style:width={toPercent(bar.value / maxValue)}
 					></span>
-					<span class="count" class:sr-only={bar.value !== maxValue}>
-						{formatCount(bar.value)}{#if unit}<span class="sr-only">
+					<span class="count" class:sr-only={!showAllValues && bar.value !== maxValue}>
+						{formatValue(bar.value)}{#if unit}<span class="sr-only">
 								{unit}</span
 							>{/if}
 					</span>
@@ -65,7 +68,7 @@
 <style>
 	figure {
 		/* @HUMAN: [Design] bar color; passes 3:1 on the cream background */
-		margin: 2rem auto;
+		margin: 2rem 0;
 		--bar-color: var(--color-secondary);
 	}
 

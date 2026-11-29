@@ -1,6 +1,7 @@
 import dearSantaRaw from "$data/dear-santa.csv";
 import spellingRaw from "$data/spelling.csv";
 import percentRaw from "$data/percent.csv";
+import othersRaw from "$data/others.csv";
 import christmasSpellingRaw from "$data/christmas-spellings.csv";
 import letterMetaRaw from "$data/letters.csv";
 import letterCropsRaw from "$data/faves.csv";
@@ -98,6 +99,7 @@ export async function load() {
 		letterData: getLetterData(),
 		dearSantaData: shuffler(randomLcg(SHUFFLE_SEED))([...dearSantaRaw]),
 		spellingData: getSpellingData(),
-		percentData: shuffler(randomLcg(SHUFFLE_SEED))([...percentRaw])
+		percentData: shuffler(randomLcg(SHUFFLE_SEED))([...percentRaw]),
+		othersData: shuffler(randomLcg(SHUFFLE_SEED))([...othersRaw])
 	};
 }

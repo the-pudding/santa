@@ -1,8 +1,8 @@
 <h1>
 	<span class="sr-only">Dear Santa</span>
-	<span aria-hidden="true"><img src="assets/images/hat.png" alt="" /></span>
+	<span aria-hidden="true"><img src="assets/custom/hat.png" alt="" /></span>
 	<span aria-hidden="true"
-		><img src="assets/images/dearsanta1.png" alt="" /></span
+		><img src="assets/custom/dearsanta1.png" alt="" /></span
 	>
 </h1>
 <div class="byline">
