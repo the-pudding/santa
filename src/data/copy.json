@@ -209,7 +209,7 @@
               "value": "HedgesByAge"
             }
           ],
-          "view": "one of each category (~8)"
+          "id": "lowered"
         },
         {
           "text": [
@@ -225,10 +225,10 @@
           "text": [
             {
               "type": "text",
-              "value": "Even many kids asking for themselves just wanted essentials, too."
+              "value": "Even kids asking for themselves just wanted essentials, too."
             }
           ],
-          "view": "ONE example or WALL"
+          "view": "a few examples"
         },
         {
           "text": [
