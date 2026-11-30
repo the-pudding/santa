@@ -228,52 +228,43 @@
               "value": "Even kids asking for themselves just wanted essentials, too."
             }
           ],
-          "view": "a few examples"
+          "id": "essentials"
         },
         {
           "text": [
             {
               "type": "text",
-              "value": "One letter in particular grabbed my attention."
+              "value": "One letter in particular grabbed my attention. Curious how common it was, I searched for words like “bills” and “groceries.” Over 1,000 kids wrote about money troubles."
             }
           ],
-          "view": "ONE example"
+          "id": "money"
         },
         {
           "text": [
             {
               "type": "text",
-              "value": "I wondered how many other kids had written about something like this. I searched for “bills.”"
+              "value": "Then I searched for health issues. Hundreds."
             }
           ],
-          "view": "WALL"
+          "id": "health"
         },
         {
           "text": [
             {
               "type": "text",
-              "value": "And “hospital.”"
+              "value": "And death."
             }
           ],
-          "view": "WALL"
+          "id": "grief"
         },
         {
           "text": [
             {
               "type": "text",
-              "value": "And “funeral.”"
+              "value": "Many of these kids skipped the small talk and explained their situations. While financial struggles came up most often, kids also wrote about everything from disabilities to bullying. When it came to requests, nothing was off the table. Some asked for things money can’t buy, or that were impossible."
             }
           ],
-          "view": "WALL"
-        },
-        {
-          "text": [
-            {
-              "type": "text",
-              "value": "Many of these kids skipped the small talk and explained their situations. Unsurprisingly, money came up most often, but kids also wrote about everything from disabilities to illness to grief. When it came to requests, nothing was off the table. Some asked for things money can’t buy, or were impossible."
-            }
-          ],
-          "view": "a few impossible sad ones"
+          "id": "impossible"
         },
         {
           "text": [
@@ -282,16 +273,17 @@
               "value": "Others asked for things that seem like they should be possible, but aren’t."
             }
           ],
-          "view": "a few"
+          "id": "possible"
         },
         {
           "text": [
             {
               "type": "text",
-              "value": "That brought me to the end of the letters. Three-quarters of them ended with a standard sign-off (“love” or “thank you”). And despite everything, some kids told Santa they still believed in him, even if they were “not supposed to” anymore."
+              "value": "That brought me to the end of the letters. Three-quarters of them ended with a standard sign-off (“love” or “thank you”). And despite everything, some kids (and adults) told Santa they still believed in him, even if they were “not supposed to” anymore."
             }
           ],
-          "view": "one example or WALL"
+          "id": "belief",
+          "view": "Wall"
         },
         {
           "text": [
@@ -302,13 +294,18 @@
             {
               "type": "text",
               "value": "But many of these kids have already figured out that life isn’t fair. Good behavior doesn’t equal more gifts, and bad things happen for reasons out of their control."
-            },
+            }
+          ],
+          "id": "nonbeliever"
+        },
+        {
+          "text": [
             {
               "type": "text",
               "value": "When they write to Santa, they just want a bit of help, a little relief, or dare I say, some Christmas magic."
             }
           ],
-          "id": "end"
+          "id": "believer"
         },
         {
           "text": [

@@ -72,8 +72,43 @@ lowered,RMDC_Letter-5RM126015027_Page_01,Thank you Santa. If you cant come I won
 lowered,RMDC_Letter-5RM124009029_Page_01,I am truly not picky just grateful to be thought about. Thank you Santa,75,110,1,,1,-3,TRUE,,
 lowered,RMDC_Letter-5XF026009013_Page_01,",or a Labubu. I'm ok if its a fake one.",30,130,1,,0.5,2,TRUE,,
 lowered,RMDC_Letter-5XF109010025_Page_01,I really hope you can get me these stuff. If not that's ok.,60,160,-1,,-1,-2,TRUE,,
-,,,,,,,,,,,
-end,RMDC_Letter-5RM107003037_Page_01,"Santa,
+essentials,RMDC_Letter-5XF104009020_Page_01,One thing that would really mean a lot to me is a gift card for food or groceries.,50,5,-3,,0,-2,TRUE,,
+essentials,RMDC_Letter-5XF022009032_Page_01,I really need underwear size med,30,35,1,,1,-2,TRUE,,
+essentials,RMDC_Letter-5RM122015014_Page_01,4) toothbrush<br> 5) Dove body soap (sensitive),70,40,2,,-0.5,2,TRUE,,
+money,RMDC_Letter-5RM123012011_Page_01,"Dear Santa, my name is [redacted] I'am 14 years old, I have a [redacted] Brother who loves sport and loves games I have [redacted] sister who is very girly and Love Dresses and barbies... I'm write you this letter because my mother been strugging this who year working part time and us being homeless living with family members that don't want us there.. the past 2 years my mother couldn't get my sister and brother anything for Christmas I dont want this year to be the same...<br>If you can take some of yeur [redacted] time to write this letter...<br>Thank you so much for your time.",,,,,,,,,TRUE
+money,RMDC_Letter-5RM122009019_Page_01,"Dear Santa my name is [redacted] and I am 8 years old and I go to school and help my mom I love her so much But she always crying because she dont have moneying to get me anything for chrismes and I jus need mom to be happy so I wish for chrismas is to get some toys [redacted]
+[redacted] Stitch blanket and some stitch house shoes a size 6 and 1/2<br>
+Thank you",,,,,,,,,TRUE
+health,RMDC_Letter-5RM134012027_Page_01,"Dear Santa,<br>
+My name is [redacted], and I am 11 years old. My mom has breast cancer, and my parents can't afford a present for me this year. For Christmas I would like:<br>
+1. Sleeves to put my Pokémon cards in.<br>
+2. Bead + String set.<br>
+3. A cheetah coloring book.<br>
+[redacted]<br>
+5. A giant art set, with paints.<br>
+I can't wait to see what you give me.<br>
+Signed by your believer,<br>
+[redacted]<br>",,,,,,,,,TRUE
+grief,RMDC_Letter-5XF027002027_Page_01,"Dear Santa,<br>
+my name is [redacted]. I'm 16 years old. I live with my cousin because my parents died last year. I'd like [redacted], any bath and body works, candles, Hey Dudes size 11.<br>
+That's all I really want.<br>
+God Bless you.<br>
+Merry Christmas<br>
+Love,<br> 
+[redacted]",,,,,,,,,TRUE
+impossible,RMDC_Letter-5RM152010017_Page_01,my daddy back from heaven,60,5,-1,,-1,-2,TRUE,,
+impossible,RMDC_Letter-5RM141016006_Page_01,another thing on my wish list is for my mom to get better she gets sick very often ,80,35,3,,1,-2,TRUE,,
+impossible,RMDC_Letter-5RM134002005_Page_01,Santa I also want a pizza party with elfs.,20,30,1,,0.5,-2,TRUE,,
+impossible,RMDC_Letter-5RM145013022_Page_01,A potion to make me run really fast.,50,60,-4,,1,1.5,TRUE,,
+impossible,RMDC_Letter-5XF024019009_Page_01,I want to see my dad.,20,80,2,,0,-1.5,TRUE,,
+impossible,RMDC_Letter-5XF105001028_Page_01,And the last one can you make me Spiderman.,80,90,-1,,0,-2,TRUE,,
+impossible,RMDC_Letter-5XF113007030_Page_01,"I really wish my dad was still here to celebrate with us, he loved seeing us open presents on Christmas morning. He is in heaven now. If heaven has a Santa can you ask him to give my dad a hug for me?",40,120,-3,,-0.5,-1.5,TRUE,,
+possible,RMDC_Letter-5RM149003031_Page_01,"My dad is in prison and I miss him a lot, sometimes it makes me sad. I wish you could bring him home.",70,5,2,,-1.5,0,TRUE,,
+possible,RMDC_Letter-5RM101003004_Page_01,Also if you could make the kids at school to stop bullying me would be nice. I dont have friends so i would like one of those to.,25,10,-1,,1,-1.5,TRUE,,
+possible,RMDC_Letter-5RM130001028_Page_01,I would like my allergies to dairy and eggs to go away,55,65,4,,-1.5,0.5,TRUE,,
+possible,RMDC_Letter-5RM149002024_Page_01,I also want world peace,30,90,2,,-0.5,2,TRUE,,
+possible,RMDC_Letter-5RM121017010_Page_01,I want a National title and Mariner's to win the Pennant for Christmas. Please.,70,100,-2,,0,-2,TRUE,,
+believer,RMDC_Letter-5RM107003037_Page_01,"Santa,
 <br><br>Hello, I am [redacted]. I am 11 years old. Some laugh and say I am too old to believe in you, but I say that's foolish. Life has been hard for my family, so this time of year gives me hope! I don't ask for much and I don't expect much. I could use clothes; I am a 14 slim in pants and 14/16 shirts. I also like WWE wrestlers and I enjoy watching movies and playing my Xbox one. If I am asking for too much, I am sorry, Santa.
 <br><br>
 If it's possible, do you think you can surprise my mom with something? She's so loving and works so hard to take care of us 4 boys. I do my best to help her when I can. She's the BEST!!
@@ -81,3 +116,4 @@ If it's possible, do you think you can surprise my mom with something? She's so 
 Merry Christmas, Santa
 <br><br>
 [redacted]",,,,,,,,,TRUE
+nonbeliever,RMDC_Letter-5RM126009008_Page_01,"Dear Santa or nice person because I know Santa isn't real because I am 12. I know there are good people though So I hope someone can see my letter. my name is Jackson. I am 12 but am writing for my brother Matthew. He is 17 but is always sick. He has seizures and things wrong with his muscles and stomach and legs. He is at the doctor and in the hospital a lot. [redacted] I would rather you buy my brother a [redacted] big lego set like the titanic. He can't drive because of his seizures so he has been sad lately. I don't like him being sad. Please help make his christmas awesome.<br>Thank you, [redacted]",,,,,,,,,TRUE

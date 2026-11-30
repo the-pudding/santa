@@ -81,7 +81,9 @@
 
 	// @HUMAN: [Copy] move these to the Google Doc / copy.json once wording is final.
 	const TOGGLE_LABEL = "Show transcriptions";
-	const TRANSCRIPTS_SUMMARY = "Read transcriptions";
+	// "Read transcription" for one letter, "Read transcriptions" for several
+	const transcriptsSummary = (count) =>
+		`Read transcription${count === 1 ? "" : "s"}`;
 
 	// one shared toggle for every section's on-image captions. Visual only: screen
 	// readers get the transcriptions from the <details> list in the text panel.
@@ -215,7 +217,7 @@
 				{#if transcriptLetters}
 					<div class="transcripts">
 						<details>
-							<summary>{TRANSCRIPTS_SUMMARY}</summary>
+							<summary>{transcriptsSummary(transcriptLetters.length)}</summary>
 							<ul>
 								{#each transcriptLetters as letter (letter.id)}
 									<!-- @HUMAN: [Copy] consider adding the writer's age (letter.age) here and on the caption. -->
@@ -516,8 +518,11 @@
 			top: min(0px, calc(100svh - var(--text-h)));
 		}
 
+		/* .text is a flex column, so the global `main p` auto side margins would shrink
+		   paragraphs to their content width; zero them so they fill the panel */
 		.text p {
 			margin-top: 0;
+			margin-inline: 0;
 		}
 
 		.view {

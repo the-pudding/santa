@@ -1,6 +1,6 @@
 <script>
 	import { getContext } from "svelte";
-	const { dearSantaData, spellingData, percentData, othersData } =
+	const { dearSantaData, spellingData, percentData, othersData, beliefData } =
 		getContext("data");
 	let { id } = $props();
 
@@ -8,12 +8,13 @@
 		"dear-santa": dearSantaData,
 		spelling: spellingData,
 		percent: percentData,
-		others: othersData
+		others: othersData,
+		belief: beliefData
 	};
 
 	const NUDGE = 64;
 	let data = $derived(dataMap[id]);
-	let smaller = $derived(["percent", "others"]);
+	let smaller = $derived(["percent", "others", "belief"].includes(id));
 	// let maxScale = $derived(["percent", "others"].includes(id) ? 0.25 : 0.25);
 
 	const maxScale = 0.25;
@@ -45,7 +46,7 @@
 	   Note: columns fill top-to-bottom, so source order reads DOWN column 1, then column 2… */
 	/* @HUMAN: [Mobile] 2 columns on phones, 3 on tablets, 5 on desktop; adjust breakpoints to taste. */
 	.c {
-		column-count: 3;
+		column-count: 2;
 		column-gap: var(--gap);
 		padding: 2rem var(--gap) 4rem;
 		max-width: var(--max-view-width);
@@ -67,11 +68,29 @@
 
 	@media screen and (min-width: 600px) {
 		.c {
-			column-count: 5;
+			column-count: 3;
 		}
 
 		.c.smaller {
 			column-count: 2;
+		}
+	}
+
+	@media screen and (min-width: 800px) {
+		.c {
+			column-count: 4;
+		}
+	}
+
+	@media screen and (min-width: 1000px) {
+		.c {
+			column-count: 5;
+		}
+	}
+
+	@media screen and (min-width: 1400px) {
+		.c {
+			column-count: 6;
 		}
 	}
 
