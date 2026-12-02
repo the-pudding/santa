@@ -6,6 +6,7 @@
 	import Christmas from "$components/charts/Christmas.svelte";
 	import Nice from "$components/charts/Nice.svelte";
 	import Wall from "$components/Wall.svelte";
+	import Doodles from "$components/Doodles.svelte";
 	import ItemsByAge from "$components/charts/ItemsByAge.svelte";
 	import ItemsByGender from "$components/charts/ItemsByGender.svelte";
 	import HedgesByAge from "$components/charts/HedgesByAge.svelte";
@@ -256,6 +257,8 @@
 					/>
 				{:else if sectionWall}
 					<Wall {id} alt={viewAlt}></Wall>
+				{:else if view === "Doodles"}
+					<Doodles alt={viewAlt}></Doodles>
 				{:else if text[0].type === "h1"}
 					<Animation></Animation>
 				{:else}
@@ -341,7 +344,12 @@
 		width: auto;
 		height: auto;
 		max-width: min(100%, 40rem);
-		max-height: 80svh;
+		max-height: 85svh;
+		/* flex items stretch to the row's height by default, which distorted the letter on
+		   tall screens; flex-start keeps height: auto, so the aspect ratio holds */
+		align-self: flex-start;
+		/* backstop: if both caps ever bind, letterbox instead of squishing */
+		object-fit: contain;
 		filter: drop-shadow(0.25rem 0.25rem 0.375rem rgba(0, 0, 0, 0.25));
 	}
 

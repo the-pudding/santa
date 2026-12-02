@@ -4,6 +4,7 @@ import percentRaw from "$data/percent.csv";
 import othersRaw from "$data/others.csv";
 import beliefRaw from "$data/belief.csv";
 import christmasSpellingRaw from "$data/christmas-spellings.csv";
+import christmasTreeRaw from "$data/christmas-tree.csv";
 import letterMetaRaw from "$data/letters.csv";
 import letterCropsRaw from "$data/faves.csv";
 import getJpegSize from "$utils/getJpegSize.js";
@@ -102,6 +103,7 @@ export async function load() {
 		spellingData: getSpellingData(),
 		percentData: shuffler(randomLcg(SHUFFLE_SEED))([...percentRaw]),
 		othersData: shuffler(randomLcg(SHUFFLE_SEED))([...othersRaw]),
-		beliefData: shuffler(randomLcg(SHUFFLE_SEED))([...beliefRaw])
+		beliefData: shuffler(randomLcg(SHUFFLE_SEED))([...beliefRaw]),
+		christmasTreeData: shuffler(randomLcg(SHUFFLE_SEED))([...christmasTreeRaw])
 	};
 }

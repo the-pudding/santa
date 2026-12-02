@@ -58,7 +58,7 @@ art,RMDC_Letter-5RM140003040_Page_01,I want sports team stuff<br>I want Denver B
 art,RMDC_Letter-5XF120015025_Page_01,"I am a good girl.<br>I just saw snow at my house!<br>It's Christmas time, soon!",75,110,2,,-1,2,TRUE,,
 art,RMDC_Letter-5XF122017008_Page_01,"I've tried to think about things that I wanted to wish for, but I'm not really into toys anymore.",,,,,,,TRUE,TRUE,
 art,RMDC_Letter-5RM112006015_Page_01,"Im not really picky, I love minnie + mickey",,,,,,,TRUE,TRUE,
-requests,RMDC_Letter-5RM127021010_Page_01,Dear. Santa I am 11 Years old and I want [redacted] more legos and also some new nike shoes and air jordons 3. and my shoe size is 11. And a gold chane and a nike hat and some clothes and my size is mens large and can I have some ear peds and and some Pokemon cards. [redacted],,,,,,,,,TRUE
+requests,RMDC_Letter-5RM127021010_Page_01,Dear. Santa I am 11 Years old and I want [redacted] more legos and also some new nike shoes and air jordons 3. and my shoe size is 11. And a gold chane and a nike hat and some clothes and my size is mens large and can I have some ear peds and and some Pokemon cards. [redacted],,,-1,,,,,,TRUE
 brands,RMDC_Letter-5RM116011021_Page_01,a Bluey Lego Set,50,5,1,,1,-2,TRUE,,
 brands,RMDC_Letter-5RM103008022_Page_01,crocs size 5,20,35,2,,0.5,-2,TRUE,,
 brands,RMDC_Letter-5RM119003007_Page_01,"1 Nike kids Air Jordan 1 retro High OG sneaker, yellow, size 6 big kid.",68,40,-1,,0,2,TRUE,,
@@ -75,10 +75,10 @@ lowered,RMDC_Letter-5XF109010025_Page_01,I really hope you can get me these stuf
 essentials,RMDC_Letter-5XF104009020_Page_01,One thing that would really mean a lot to me is a gift card for food or groceries.,50,5,-3,,0,-2,TRUE,,
 essentials,RMDC_Letter-5XF022009032_Page_01,I really need underwear size med,30,35,1,,1,-2,TRUE,,
 essentials,RMDC_Letter-5RM122015014_Page_01,4) toothbrush<br> 5) Dove body soap (sensitive),70,40,2,,-0.5,2,TRUE,,
-money,RMDC_Letter-5RM123012011_Page_01,"Dear Santa, my name is [redacted] I'am 14 years old, I have a [redacted] Brother who loves sport and loves games I have [redacted] sister who is very girly and Love Dresses and barbies... I'm write you this letter because my mother been strugging this who year working part time and us being homeless living with family members that don't want us there.. the past 2 years my mother couldn't get my sister and brother anything for Christmas I dont want this year to be the same...<br>If you can take some of yeur [redacted] time to write this letter...<br>Thank you so much for your time.",,,,,,,,,TRUE
+money,RMDC_Letter-5RM123012011_Page_01,"Dear Santa, my name is [redacted] I'am 14 years old, I have a [redacted] Brother who loves sport and loves games I have [redacted] sister who is very girly and Love Dresses and barbies... I'm write you this letter because my mother been strugging this who year working part time and us being homeless living with family members that don't want us there.. the past 2 years my mother couldn't get my sister and brother anything for Christmas I dont want this year to be the same...<br>If you can take some of yeur [redacted] time to write this letter...<br>Thank you so much for your time.",,,1,,,,,,TRUE
 money,RMDC_Letter-5RM122009019_Page_01,"Dear Santa my name is [redacted] and I am 8 years old and I go to school and help my mom I love her so much But she always crying because she dont have moneying to get me anything for chrismes and I jus need mom to be happy so I wish for chrismas is to get some toys [redacted]
 [redacted] Stitch blanket and some stitch house shoes a size 6 and 1/2<br>
-Thank you",,,,,,,,,TRUE
+Thank you",,,-1,,,,,,TRUE
 health,RMDC_Letter-5RM134012027_Page_01,"Dear Santa,<br>
 My name is [redacted], and I am 11 years old. My mom has breast cancer, and my parents can't afford a present for me this year. For Christmas I would like:<br>
 1. Sleeves to put my Pokémon cards in.<br>
@@ -88,14 +88,14 @@ My name is [redacted], and I am 11 years old. My mom has breast cancer, and my p
 5. A giant art set, with paints.<br>
 I can't wait to see what you give me.<br>
 Signed by your believer,<br>
-[redacted]<br>",,,,,,,,,TRUE
+[redacted]<br>",,,1,,,,,,TRUE
 grief,RMDC_Letter-5XF027002027_Page_01,"Dear Santa,<br>
 my name is [redacted]. I'm 16 years old. I live with my cousin because my parents died last year. I'd like [redacted], any bath and body works, candles, Hey Dudes size 11.<br>
 That's all I really want.<br>
 God Bless you.<br>
 Merry Christmas<br>
 Love,<br> 
-[redacted]",,,,,,,,,TRUE
+[redacted]",,,-1,,,,,,TRUE
 impossible,RMDC_Letter-5RM152010017_Page_01,my daddy back from heaven,60,5,-1,,-1,-2,TRUE,,
 impossible,RMDC_Letter-5RM141016006_Page_01,another thing on my wish list is for my mom to get better she gets sick very often ,80,35,3,,1,-2,TRUE,,
 impossible,RMDC_Letter-5RM134002005_Page_01,Santa I also want a pizza party with elfs.,20,30,1,,0.5,-2,TRUE,,
@@ -108,7 +108,7 @@ possible,RMDC_Letter-5RM101003004_Page_01,Also if you could make the kids at sch
 possible,RMDC_Letter-5RM130001028_Page_01,I would like my allergies to dairy and eggs to go away,55,65,4,,-1.5,0.5,TRUE,,
 possible,RMDC_Letter-5RM149002024_Page_01,I also want world peace,30,90,2,,-0.5,2,TRUE,,
 possible,RMDC_Letter-5RM121017010_Page_01,I want a National title and Mariner's to win the Pennant for Christmas. Please.,70,100,-2,,0,-2,TRUE,,
-nonbeliever,RMDC_Letter-5RM126009008_Page_01,"Dear Santa or nice person because I know Santa isn't real because I am 12. I know there are good people though So I hope someone can see my letter. my name is [redacted]. I am 12 but am writing for my brother [redacted]. He is 17 but is always sick. He has seizures and things wrong with his muscles and stomach and legs. He is at the doctor and in the hospital a lot. [redacted] I would rather you buy my brother a [redacted] big lego set like the titanic. He can't drive because of his seizures so he has been sad lately. I don't like him being sad. Please help make his christmas awesome.<br>Thank you, [redacted]",,,,,,,,,TRUE
+nonbeliever,RMDC_Letter-5RM126009008_Page_01,"Dear Santa or nice person because I know Santa isn't real because I am 12. I know there are good people though So I hope someone can see my letter. my name is [redacted]. I am 12 but am writing for my brother [redacted]. He is 17 but is always sick. He has seizures and things wrong with his muscles and stomach and legs. He is at the doctor and in the hospital a lot. [redacted] I would rather you buy my brother a [redacted] big lego set like the titanic. He can't drive because of his seizures so he has been sad lately. I don't like him being sad. Please help make his christmas awesome.<br>Thank you, [redacted]",,,1,,,,,,TRUE
 believer,RMDC_Letter-5RM107003037_Page_01,"Santa,
 <br><br>Hello, I am [redacted]. I am 11 years old. Some laugh and say I am too old to believe in you, but I say that's foolish. Life has been hard for my family, so this time of year gives me hope! I don't ask for much and I don't expect much. I could use clothes; I am a 14 slim in pants and 14/16 shirts. I also like WWE wrestlers and I enjoy watching movies and playing my Xbox one. If I am asking for too much, I am sorry, Santa.
 <br><br>
@@ -116,4 +116,4 @@ If it's possible, do you think you can surprise my mom with something? She's so 
 <br><br>
 Merry Christmas, Santa
 <br><br>
-[redacted]",,,,,,,,,TRUE
+[redacted]",,,-1,,,,,,TRUE
