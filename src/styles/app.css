@@ -78,7 +78,8 @@ h2 {
 }
 
 h3 {
-	font-size: var(--28px, 28px);
+	font-size: 1em;
+	font-weight: bold;
 }
 
 h4 {

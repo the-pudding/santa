@@ -46,7 +46,7 @@
           ],
           "id": "dear-santa",
           "view": "Wall",
-          "viewAlt": "A wall of a couple hundred clippings that say “dear santa.”"
+          "viewAlt": "A couple hundred clippings that say “dear santa.”"
         },
         {
           "text": [
@@ -83,7 +83,7 @@
           ],
           "id": "spelling",
           "view": "Wall",
-          "viewAlt": "A wall of clippings that say over 100 misspellings of “Christmas.”"
+          "viewAlt": "Clippings showing more than 100 different misspellings of “Christmas.”"
         },
         {
           "text": [
@@ -288,7 +288,7 @@
           ],
           "id": "belief",
           "view": "Wall",
-          "viewAlt": "A wall of clippings that show the people saying how they still believe in Santa."
+          "viewAlt": "A wall of clippings that show the people saying how they still believe in Santa. For example, “some of my friends told me you aren’t real, but I still believe.”"
         },
         {
           "text": [
@@ -320,16 +320,18 @@
             }
           ],
           "view": "MEGA WALL"
-        }
-      ],
-      "method": [
-        {
-          "type": "text",
-          "value": "<sup>*</sup>I didn’t read them all, but probably a couple thousand."
         },
         {
-          "type": "text",
-          "value": "52,109 letters might not represent every one that was posted in 2025."
+          "text": [
+            {
+              "type": "text",
+              "value": "<h3>Data and Methods</h3>"
+            },
+            {
+              "type": "text",
+              "value": "52,109 letters were captured, but might not represent every single one that was posted in 2025."
+            }
+          ]
         }
       ]
     }
