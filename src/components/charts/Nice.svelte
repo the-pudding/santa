@@ -61,7 +61,9 @@
 
 <style>
 	figure {
-		/* @HUMAN: [Design] swap these if the palette changes; both pass 3:1 on the cream background */
+		/* @HUMAN: [Design] swap these if the palette changes; both pass 3:1 on the cream background.
+		   xmas-red and xmas-green have the SAME luminance (1:1), so pick colors that also
+		   differ in lightness for grayscale / red-green colorblind readers. */
 		--nice-color: var(--color-secondary);
 		--naughty-color: var(--color-primary);
 		margin: 2rem 0;
@@ -106,11 +108,13 @@
 	}
 
 	/* nice value | stacked bar | naughty value */
+	/* min-height (not height) so rows grow instead of overlapping when readers
+	   increase line-height / letter-spacing (WCAG 1.4.12) */
 	.row {
 		display: grid;
 		grid-template-columns: 5ch 1fr 5ch;
 		align-items: center;
-		height: 0.85rem;
+		min-height: 0.85rem;
 		/* keeps the text line box (and so the bar) inside the row, matching BarChart */
 		line-height: 1;
 		font-variant-numeric: tabular-nums;
@@ -131,14 +135,14 @@
 
 	.bar {
 		display: flex;
-		height: 100%;
+		/* fills the row's height, whatever it grows to */
+		align-self: stretch;
 		/* 1px seam between the two segments so they stay distinct */
 		gap: 1px;
 	}
 
 	.segment {
 		display: block;
-		height: 100%;
 	}
 
 	.segment.nice {

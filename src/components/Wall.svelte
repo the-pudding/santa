@@ -2,7 +2,7 @@
 	import { getContext } from "svelte";
 	const { dearSantaData, spellingData, percentData, othersData, beliefData } =
 		getContext("data");
-	let { id } = $props();
+	let { id, alt } = $props();
 
 	const dataMap = {
 		"dear-santa": dearSantaData,
@@ -20,9 +20,20 @@
 	const maxScale = 0.25;
 </script>
 
-<!-- decorative: the same values are readable in the text column, so the whole
-     wall is hidden from screen readers and each image gets an empty alt -->
-<div class="c" class:smaller aria-hidden="true" style="--gap: {NUDGE}px;">
+<!-- The wall is announced as ONE image with a single summary (`alt`, from copy.json
+     "viewAlt") instead of hundreds of individual clippings, so screen reader users
+     get the gist without tabbing/arrowing through every item. role="img" makes the
+     children presentational; each <img> also keeps alt="" as a belt-and-braces.
+     If no alt is provided, the wall falls back to purely decorative (aria-hidden).
+     @HUMAN: [Copy] Edit the wall summaries in the Google Doc under each section's "viewAlt". -->
+<div
+	class="c"
+	class:smaller
+	role={alt ? "img" : undefined}
+	aria-label={alt || undefined}
+	aria-hidden={alt ? undefined : "true"}
+	style="--gap: {NUDGE}px;"
+>
 	{#each data as item}
 		{@const src = `assets/images/${id}/${item.id}.jpg`}
 		<!-- 3 consts for random x,y,r nudging -->
@@ -66,7 +77,7 @@
 		transform: rotate(var(--r)) translate(var(--nx), var(--ny));
 	}
 
-	@media screen and (min-width: 600px) {
+	@media screen and (min-width: 700px) {
 		.c {
 			column-count: 3;
 		}
@@ -76,31 +87,31 @@
 		}
 	}
 
-	@media screen and (min-width: 800px) {
+	@media screen and (min-width: 1000px) {
 		.c {
 			column-count: 4;
 		}
 	}
 
-	@media screen and (min-width: 1000px) {
+	@media screen and (min-width: 1300px) {
 		.c {
 			column-count: 5;
 		}
 	}
 
-	@media screen and (min-width: 1400px) {
-		.c {
-			column-count: 6;
-		}
-	}
-
 	@media screen and (min-width: 1600px) {
 		.c {
-			column-count: 7;
+			column-count: 6;
 		}
 
 		.c.smaller {
 			column-count: 3;
+		}
+	}
+
+	@media screen and (min-width: 1900px) {
+		.c {
+			column-count: 7;
 		}
 	}
 </style>

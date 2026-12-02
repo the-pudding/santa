@@ -1,4 +1,10 @@
 <script>
+	import Button from "$components/ui/Button.svelte";
+
+	// The sleigh loops forever, so readers need a way to stop it (WCAG 2.2.2 Pause, Stop, Hide).
+	// @HUMAN: [Copy] button labels are hardcoded; move to copy.json if they need editing.
+	let paused = $state(false);
+
 	// Hand-placed trees. Each is drawn in one of two layers so the sleigh passes
 	// between them: "back" trees sit higher up / smaller (farther away) and render
 	// before the sleigh; "front" trees sit at the bottom edge, larger, and render after it.
@@ -35,7 +41,15 @@
 	- .flight slides the full width of the view (linear, infinite)
 	- .sleigh rocks back and forth (rotate, ease-in-out)
 -->
-<div class="sky">
+<div class="sky" class:paused>
+	<!-- the label says what the button will do ("Pause animation" / "Play animation") -->
+	<!-- @HUMAN: [Design] button position + variant are a first pass -->
+	<div class="pause">
+		<Button variant="secondary" size="sm" onclick={() => (paused = !paused)}>
+			{paused ? "Play" : "Pause"}<span class="sr-only"> animation</span>
+		</Button>
+	</div>
+
 	<!-- scenery is decorative (empty alt); DOM order = stacking order:
 	     mountains, back trees, sleigh, front trees -->
 	<!-- inline so the relative path resolves against the page (works under any deploy base path) -->
@@ -111,6 +125,19 @@
 			alternate;
 	}
 
+	.paused .flight,
+	.paused .sleigh {
+		animation-play-state: paused;
+	}
+
+	/* above the front trees (later in the DOM) */
+	.pause {
+		position: absolute;
+		top: 1rem;
+		right: 1rem;
+		z-index: var(--z-top);
+	}
+
 	@keyframes fly {
 		from {
 			translate: 0 0;
@@ -130,13 +157,15 @@
 		}
 	}
 
-	/* no motion: park the sleigh, level, in the middle of the view */
-	/* @HUMAN: [A11y] WCAG 2.2.2 also wants a visible pause control for looping motion
-	   that sits next to other content; add one if this stays on screen while reading. */
+	/* no motion: park the sleigh, level, in the middle of the view (nothing to pause) */
 	@media (prefers-reduced-motion: reduce) {
 		.flight,
 		.sleigh {
 			animation: none;
+		}
+
+		.pause {
+			display: none;
 		}
 
 		.sleigh {

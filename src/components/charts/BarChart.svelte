@@ -102,12 +102,14 @@
 		row-gap: 0.25rem;
 	}
 
+	/* min-height (not height) so rows grow instead of overlapping when readers
+	   increase line-height / letter-spacing (WCAG 1.4.12) */
 	.row {
 		grid-column: 1 / -1;
 		display: grid;
 		grid-template-columns: subgrid;
 		align-items: center;
-		height: 0.85rem;
+		min-height: 0.85rem;
 		/* keeps the text line box (and so the bar) inside the 1rem row; the inherited
 		   1.4 line-height made bars ~20px tall and they swallowed the row gap */
 		line-height: 1;
@@ -125,13 +127,14 @@
 		display: flex;
 		align-items: center;
 		gap: 0.25rem;
-		height: 100%;
+		align-self: stretch;
 		margin-right: 6ch;
 	}
 
 	.bar {
 		flex-shrink: 0;
-		height: 100%;
+		/* fills the row's height, whatever it grows to */
+		align-self: stretch;
 		background: var(--bar-color);
 	}
 

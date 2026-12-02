@@ -16,7 +16,9 @@
   border-radius: 9999px;
   padding: var(--padding);
   transition: background 0.25s ease;
-  background: oklch(from var(--color-button-bg-primary) calc(l + 0.5) c h); /* unchecked */
+  /* unchecked: gray-500 keeps the track (and the white thumb on it) above 3:1 on light
+     backgrounds (WCAG 1.4.11); the old lightened gray-900 was ~2.5:1 */
+  background: var(--color-button-bg-secondary);
 }
 
 .bits-switch[data-size="sm"] [data-switch-root] {

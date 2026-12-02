@@ -30,7 +30,6 @@
 		ItemsByAge,
 		HedgesByAge
 	};
-	const views = { Wall };
 
 	// only letters with a crop get drawn; grouped once so each section can look up its own
 	const lettersBySection = group(
@@ -81,6 +80,8 @@
 
 	// @HUMAN: [Copy] move these to the Google Doc / copy.json once wording is final.
 	const TOGGLE_LABEL = "Show transcriptions";
+	const TOGGLE_NOTE =
+		"Shows captions on the letter images. The same text is in each section's Read transcriptions list.";
 	// "Read transcription" for one letter, "Read transcriptions" for several
 	const transcriptsSummary = (count) =>
 		`Read transcription${count === 1 ? "" : "s"}`;
@@ -176,18 +177,27 @@
 	</div>
 {/snippet}
 
-<div class="c">
-	<!-- one global toggle; sticky so it's reachable from every section -->
+{#snippet controls()}
+	<!-- one global toggle, rendered once right after the hero. Sticky (not fixed) inside .c,
+	     so it scrolls in with the story, then pins to the top for every section after.
+	     Zero height so it takes no space in the layout. Coming after the hero in the DOM
+	     also puts it after the hero (and its pause button) in Tab order. -->
 	<div class="controls">
+		<!-- the captions it toggles are aria-hidden, so tell screen reader users the
+		     switch is visual-only and where their version lives -->
 		<Switch
 			bind:checked={showTranscripts}
 			labelText={TOGGLE_LABEL}
 			labelPosition="left"
 			size="sm"
+			aria-describedby="transcripts-note"
 		/>
+		<span id="transcripts-note" class="sr-only">{TOGGLE_NOTE}</span>
 	</div>
+{/snippet}
 
-	{#each content as { text, view, id }, sectionIndex}
+<div class="c">
+	{#each content as { text, view, viewAlt, id }, sectionIndex}
 		{@const sectionLetters = lettersBySection.get(id)}
 		{@const sectionWall = view === "Wall"}
 		{@const regularLetter = regularLetterBySection.get(id)}
@@ -195,7 +205,8 @@
 		     single "regular" letter if it has a transcription -->
 		{@const transcriptLetters =
 			sectionLetters ?? (regularLetter?.text ? [regularLetter] : null)}
-		<section {id}>
+		<!-- div, not <section>: it's one continuous story, and these parts have no headings -->
+		<div class="section" {id}>
 			<div
 				class="text"
 				class:sticky={textHeights[sectionIndex] > 0}
@@ -244,26 +255,36 @@
 						decoding="async"
 					/>
 				{:else if sectionWall}
-					<Wall {id}></Wall>
+					<Wall {id} alt={viewAlt}></Wall>
 				{:else if text[0].type === "h1"}
 					<Animation></Animation>
 				{:else}
 					<mark>{view}</mark>
 				{/if}
 			</div>
-		</section>
+		</div>
+
+		<!-- @HUMAN: [Design] assumes the hero is the first section in copy.json -->
+		{#if sectionIndex === 0}
+			{@render controls()}
+		{/if}
 	{/each}
 </div>
 
 <style>
+	/* zero-height sticky strip: the switch hangs below it, pinned top-right */
 	.controls {
-		position: fixed;
+		position: sticky;
 		top: 0;
-		right: 0;
-		padding: 0.5rem 1rem;
+		height: 0;
 		display: flex;
 		justify-content: flex-end;
+		align-items: flex-start;
 		z-index: var(--z-overlay);
+	}
+
+	.controls :global(.bits-switch) {
+		padding: 0.5rem 1rem;
 	}
 
 	/* @HUMAN: [Design] first-pass styling for the transcript list */
@@ -496,7 +517,7 @@
 			pointer-events: none;
 		}
 
-		section {
+		.section {
 			display: flex;
 		}
 

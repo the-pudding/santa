@@ -45,7 +45,8 @@
             }
           ],
           "id": "dear-santa",
-          "view": "Wall"
+          "view": "Wall",
+          "viewAlt": "A wall of a couple hundred clippings that say “dear santa.”"
         },
         {
           "text": [
@@ -81,7 +82,8 @@
             }
           ],
           "id": "spelling",
-          "view": "Wall"
+          "view": "Wall",
+          "viewAlt": "A wall of clippings that say over 100 misspellings of “Christmas.”"
         },
         {
           "text": [
@@ -143,7 +145,8 @@
             }
           ],
           "id": "percent",
-          "view": "Wall"
+          "view": "Wall",
+          "viewAlt": "A wall of clippings that show the various ways people used percents describing their amount of naughty vs. nice."
         },
         {
           "text": [
@@ -219,7 +222,8 @@
             }
           ],
           "id": "others",
-          "view": "Wall"
+          "view": "Wall",
+          "viewAlt": "A wall of clippings that show the kids asking for things for their moms."
         },
         {
           "text": [
@@ -283,7 +287,8 @@
             }
           ],
           "id": "belief",
-          "view": "Wall"
+          "view": "Wall",
+          "viewAlt": "A wall of clippings that show the people saying how they still believe in Santa."
         },
         {
           "text": [

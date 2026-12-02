@@ -9,13 +9,13 @@
 	const fontSizes = [12, 36];
 	// const scale = scaleLinear().domain([1, maxCount]).range(fontSizes);
 
-	function getFontSize(count) {
-		if (count > 100) return 36;
-		if (count > 50) return 24;
-		if (count > 20) return 18;
-		if (count > 10) return 14;
-		return 12;
-	}
+	// function getFontSize(count) {
+	// 	if (count > 100) return 36;
+	// 	if (count > 50) return 24;
+	// 	if (count > 20) return 18;
+	// 	if (count > 10) return 14;
+	// 	return 12;
+	// }
 </script>
 
 <figure>
@@ -24,9 +24,9 @@
 	</figcaption>
 	<div class="chart">
 		{#each data as { label, count }}
-			{@const fs = getFontSize(count)}
+			<!-- {@const fs = getFontSize(count)} -->
 			<div class="item">
-				<span class="label" style="--fs: {fs}px;">{label}</span>
+				<span class="label">{label}</span>
 			</div>
 		{/each}
 	</div>

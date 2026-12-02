@@ -48,6 +48,13 @@
 	// unique per instance so several heatmaps can share a page
 	const captionId = $props.id();
 
+	// The scroll box only needs a Tab stop (so keyboard users can scroll it) when the
+	// table is actually wider than the box, i.e. on narrow screens. On desktop it'd be
+	// an extra, useless Tab stop.
+	let scrollBoxWidth = $state(0);
+	let tableWidth = $state(0);
+	const isScrollable = $derived(tableWidth > scrollBoxWidth);
+
 	// @HUMAN: [Design] swap any of these for other tokens in properties/color.json.
 	const END_COLOR = variables.color["xmas-green"];
 	const DIVERGING_NEGATIVE_COLOR = variables.color["xmas-red"];
@@ -108,10 +115,16 @@
 		{#if description}<span class="description">{description}</span>{/if}
 	</figcaption>
 
-	<!-- tabindex makes the scroll area keyboard-scrollable on narrow screens -->
+	<!-- tabindex makes the scroll area keyboard-scrollable, only when it actually scrolls -->
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-	<div class="scroll" tabindex="0" role="region" aria-labelledby={captionId}>
-		<table>
+	<div
+		class="scroll"
+		tabindex={isScrollable ? 0 : undefined}
+		role="region"
+		aria-labelledby={captionId}
+		bind:clientWidth={scrollBoxWidth}
+	>
+		<table bind:offsetWidth={tableWidth}>
 			<!-- equal percent widths on the data columns: in an auto-layout table they split the
 			     space evenly, and the label column (no width) shrinks to fit its nowrap text -->
 			<colgroup>
