@@ -164,13 +164,16 @@
 								{@const fill = cellColor(value, column)}
 								<!-- only the very first cell shows its unit visibly ("12%"), so readers
 								     learn the unit once without cluttering every cell -->
-								{@const showUnit = groupIndex === 0 && rowIndex === 0 && i === 0}
+								{@const showUnit =
+									groupIndex === 0 && rowIndex === 0 && i === 0}
 								<td
 									style:background-color={fill}
 									class:light-text={needsLightText(fill)}
 								>
-									{column.format ? column.format(value) : Math.round(value)}<span
-										class:sr-only={!showUnit}>{column.unit ?? "%"}</span
+									{column.format
+										? column.format(value)
+										: Math.round(value)}<span class:sr-only={!showUnit}
+										>{column.unit ?? "%"}</span
 									>
 								</td>
 							{/each}
@@ -241,7 +244,7 @@
 	.column,
 	.corner,
 	.row {
-		font-size: var(--12px);
+		font-size: 11px;
 		vertical-align: middle;
 	}
 
@@ -289,6 +292,14 @@
 	@media (forced-colors: active) {
 		td {
 			border: 1px solid CanvasText;
+		}
+	}
+
+	@media only screen and (min-width: 400px) {
+		.column,
+		.corner,
+		.row {
+			font-size: var(--12px);
 		}
 	}
 </style>

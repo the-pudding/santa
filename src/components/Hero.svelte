@@ -1,6 +1,8 @@
 <h1>
 	<span class="sr-only">Dear Santa</span>
-	<span aria-hidden="true"><img class="hat" src="assets/custom/hat.png" alt="" /></span>
+	<span aria-hidden="true"
+		><img class="hat" src="assets/custom/hat.png" alt="" /></span
+	>
 	<span aria-hidden="true"
 		><img src="assets/custom/dearsanta1.png" alt="" /></span
 	>
@@ -22,7 +24,6 @@
 		>
 	</p>
 	<p class="date">December 2026</p>
-
 </div>
 
 <style>
@@ -42,20 +43,21 @@
 		font-size: var(--14px);
 		text-align: center;
 	}
-	.byline p.author{
+	.byline p.author {
 		margin-bottom: 0.5rem;
 	}
-	.byline p.date{
+	.byline p.date {
 		margin-bottom: 1.5rem;
 	}
 
 	.hat {
-		display: inline-block; 
-		transform-origin: bottom center; 
+		display: inline-block;
+		transform-origin: bottom center;
 		animation: hat-rock 3.2s ease-in-out infinite;
 	}
-	@keyframes hat-rock{
-		0%, 100% {
+	@keyframes hat-rock {
+		0%,
+		100% {
 			transform: rotate(-4deg) translateY(0);
 		}
 		25% {
@@ -75,14 +77,13 @@
 		}
 	}
 
-	@media screen and (min-width: 1024px) {
-		h1{
+	@media screen and (min-width: 1000px) {
+		h1 {
 			margin-top: 3rem;
 			margin-bottom: 1.5rem;
 		}
-		.byline p.date{
+		.byline p.date {
 			margin-bottom: 3rem;
 		}
 	}
-
 </style>
