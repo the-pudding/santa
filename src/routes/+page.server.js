@@ -96,14 +96,37 @@ function getSpellingData() {
 	);
 }
 
+// Prepares one photo wall (Wall.svelte): seeded shuffle (optional), each clipping's
+// pixel size so the browser can reserve its space before the lazy image loads
+// (otherwise the CSS columns re-balance and the wall jumps as you scroll), and
+// seeded random jitter (0–1) that Wall.svelte scales into rotation / offset / size.
+// Doing the randomness here means server and browser agree, so nothing jumps on hydration.
+function getWallData(rows, folder, { shuffle = true } = {}) {
+	const random = randomLcg(SHUFFLE_SEED);
+	const ordered = shuffle ? shuffler(random)([...rows]) : rows;
+	return ordered.map((d) => {
+		const size = getJpegSize(`static/assets/images/${folder}/${d.id}.jpg`);
+		return {
+			...d,
+			w: size?.width ?? null,
+			h: size?.height ?? null,
+			jitterX: random(),
+			jitterY: random(),
+			jitterRotate: random(),
+			jitterScale: random()
+		};
+	});
+}
+
 export async function load() {
 	return {
 		letterData: getLetterData(),
-		dearSantaData: shuffler(randomLcg(SHUFFLE_SEED))([...dearSantaRaw]),
-		spellingData: getSpellingData(),
-		percentData: shuffler(randomLcg(SHUFFLE_SEED))([...percentRaw]),
-		othersData: shuffler(randomLcg(SHUFFLE_SEED))([...othersRaw]),
-		beliefData: shuffler(randomLcg(SHUFFLE_SEED))([...beliefRaw]),
+		dearSantaData: getWallData(dearSantaRaw, "dear-santa"),
+		// already sorted most-common first, so keep that order
+		spellingData: getWallData(getSpellingData(), "spelling", { shuffle: false }),
+		percentData: getWallData(percentRaw, "percent"),
+		othersData: getWallData(othersRaw, "others"),
+		beliefData: getWallData(beliefRaw, "belief"),
 		christmasTreeData: shuffler(randomLcg(SHUFFLE_SEED))([...christmasTreeRaw])
 	};
 }
