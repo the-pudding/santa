@@ -21,6 +21,7 @@
 		"autoprefixer": "^10.5.0",
 		"bits-ui": "^2.19.0",
 		"d3": "^7.9.0",
+		"embla-carousel-svelte": "^8.6.0",
 		"lodash.debounce": "^4.0.8",
 		"postcss": "^8.5.28",
 		"prettier": "^3.9.6",

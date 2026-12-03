@@ -57,8 +57,12 @@
 	color: var(--fg);
 }
 
-.bits-button[data-button-root][data-variant="default"]:hover {
-	background: oklch(from var(--bg) calc(l + 0.2) c h);
+/* hover colors only on devices that really hover: on touch screens a tap leaves the
+   button stuck in :hover (darkened) until you tap elsewhere */
+@media (hover: hover) {
+	.bits-button[data-button-root][data-variant="default"]:hover {
+		background: oklch(from var(--bg) calc(l + 0.2) c h);
+	}
 }
 
 .bits-button[data-button-root][data-variant="outline"] {
@@ -70,8 +74,11 @@
 	border: var(--border);
 }
 
-.bits-button[data-button-root][data-variant="outline"]:hover {
-	background: oklch(from var(--bg) calc(l - 0.2) c h);
+/* (hover: hover) — see note above */
+@media (hover: hover) {
+	.bits-button[data-button-root][data-variant="outline"]:hover {
+		background: oklch(from var(--bg) calc(l - 0.2) c h);
+	}
 }
 
 .bits-button[data-button-root][data-variant="secondary"] {
@@ -81,8 +88,11 @@
 	color: var(--fg);
 }
 
-.bits-button[data-button-root][data-variant="secondary"]:hover {
-	background: oklch(from var(--bg) calc(l - 0.2) c h);
+/* (hover: hover) — see note above */
+@media (hover: hover) {
+	.bits-button[data-button-root][data-variant="secondary"]:hover {
+		background: oklch(from var(--bg) calc(l - 0.2) c h);
+	}
 }
 
 .bits-button[data-button-root][data-variant="ghost"] {
