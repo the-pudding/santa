@@ -46,7 +46,16 @@
 	<!-- @HUMAN: [Design] button position + variant are a first pass -->
 	<div class="pause">
 		<Button variant="secondary" size="sm" onclick={() => (paused = !paused)}>
-			{paused ? "Play" : "Pause"}<span class="sr-only"> animation</span>
+			{#if paused}
+				<svg viewBox="0 0 24 24" width="25" height="25" fill="currentColor" aria-hidden="true">
+					<path d="M8 5v14l11-7z" />
+				</svg>
+			{:else}
+				<svg viewBox="0 0 24 24" width="25" height="25" fill="currentColor" aria-hidden="true">
+					<path d="M7 5h3v14H7zM14 5h3v14h-3z" />
+				</svg>
+			{/if}
+			<span class="sr-only">{paused ? "Play" : "Pause"} animation</span>
 		</Button>
 	</div>
 
@@ -133,8 +142,8 @@
 	/* above the front trees (later in the DOM) */
 	.pause {
 		position: absolute;
-		top: 1rem;
-		right: 1rem;
+		top: 2rem;
+		right: 2rem;
 		z-index: var(--z-top);
 	}
 
