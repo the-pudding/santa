@@ -1,6 +1,6 @@
 <h1>
 	<span class="sr-only">Dear Santa</span>
-	<span aria-hidden="true"><img src="assets/custom/hat.png" alt="" /></span>
+	<span aria-hidden="true"><img class="hat" src="assets/custom/hat.png" alt="" /></span>
 	<span aria-hidden="true"
 		><img src="assets/custom/dearsanta1.png" alt="" /></span
 	>
@@ -48,4 +48,31 @@
 	.byline p.date{
 		margin-bottom: 3rem;
 	}
+
+	.hat {
+		display: inline-block; 
+		transform-origin: bottom center; 
+		animation: hat-rock 3.2s ease-in-out infinite;
+	}
+	@keyframes hat-rock{
+		0%, 100% {
+			transform: rotate(-4deg) translateY(0);
+		}
+		25% {
+			transform: rotate(0deg) translateY(-2px); /* Slight lift at the center */
+		}
+		50% {
+			transform: rotate(5deg) translateY(0);
+		}
+		75% {
+			transform: rotate(0deg) translateY(-2px);
+		}
+	}
+	/* Accessibility prefs for users */
+	@media (prefers-reduced-motion: reduce) {
+		.hat {
+			animation: none;
+		}
+	}
+
 </style>
