@@ -33,7 +33,7 @@
 </figure>
 
 <style>
-	figure{
+	figure {
 		margin: 2rem 0;
 	}
 
@@ -42,7 +42,7 @@
 		line-height: 1.125;
 		font-weight: bold;
 	}
-	
+
 	.chart {
 		display: flex;
 		flex-wrap: wrap;
@@ -78,6 +78,6 @@
 		/* background: #eee; */
 		/* padding: 0.25rem; */
 		font-size: var(--12px);
+		color: var(--color-focus);
 	}
-
 </style>

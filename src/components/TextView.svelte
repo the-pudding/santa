@@ -80,12 +80,12 @@
 	});
 
 	// @HUMAN: [Copy] move these to the Google Doc / copy.json once wording is final.
-	const TOGGLE_LABEL = "Show transcriptions";
+	const TOGGLE_LABEL = "Show captions";
 	const TOGGLE_NOTE =
 		"Shows captions on the letter images. The same text is in each section's Read transcriptions list.";
 	// "Read transcription" for one letter, "Read transcriptions" for several
 	const transcriptsSummary = (count) =>
-		`Read transcription${count === 1 ? "" : "s"}`;
+		count === 1 ? "Read letter" : "Read all quotes";
 
 	// one shared toggle for every section's on-image captions. Visual only: screen
 	// readers get the transcriptions from the <details> list in the text panel.
@@ -360,7 +360,7 @@
 		display: block;
 		width: auto;
 		height: auto;
-		max-width: min(100%, 40rem);
+		max-width: min(90%, 40rem);
 		max-height: 85svh;
 		/* flex items stretch to the row's height by default, which distorted the letter on
 		   tall screens; flex-start keeps height: auto, so the aspect ratio holds */

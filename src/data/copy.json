@@ -15,7 +15,7 @@
             },
             {
               "type": "text",
-              "value": "For over 100 years, <a href=https://www.uspsoperationsanta.com/ target=_blank rel=’noreferrer noopener’>USPS Operation Santa</a> has connected strangers through letters to the North Pole. Today, anyone can go online and adopt a letter and fulfill a wish list."
+              "value": "For over 100 years, <a href=https://www.uspsoperationsanta.com/ target=_blank rel=’noreferrer noopener’>USPS Operation Santa</a> has enlisted the public to answer letters to the North Pole. Today, anyone can go online and adopt a letter and fulfill a wish list."
             },
             {
               "type": "text",
@@ -133,7 +133,7 @@
           "text": [
             {
               "type": "text",
-              "value": "Disclosure of naughtiness was expected. Some pre-filled templates had checkboxes for naughty or nice self-review. Across 2,180 letters, 87% (1,888) checked <strong>nice</strong>, 6% (133) checked <strong>naughty</strong>, and 7% (159) checked a bit of both."
+              "value": "Disclosure of naughtiness was expected. Some pre-filled templates had checkboxes for naughty or nice self-review. Across 2,180 letters, 87% checked <strong>nice</strong>, 6% checked <strong>naughty</strong>, and 7% checked both."
             },
             {
               "type": "text",
@@ -183,7 +183,7 @@
           "text": [
             {
               "type": "text",
-              "value": "Among specific brands, Legos dominate the toy requests, appearing in nearly 6% of all letters. For non-toy items, Crocs edge out Nike/Air Jordan footwear for the top spot."
+              "value": "Among specific brands, LEGOS dominate the toy requests, appearing in nearly 6% of all letters. For non-toy items, Crocs edge out Nike/Air Jordan footwear for the top spot."
             }
           ],
           "id": "brands"
@@ -329,7 +329,15 @@
             },
             {
               "type": "text",
-              "value": "52,109 letters were captured, but might not represent every single one that was posted in 2025."
+              "value": "The letters came from USPS Operation Santa, which published scans of letters with personal details redacted so the public could adopt them. 52,109 letters were captured, but might not represent every single one that was posted in 2025."
+            },
+            {
+              "type": "text",
+              "value": "Each scan was transcribed by Google’s Gemini 3.1 Flash-Lite in order to get both raw and corrected text. I used the corrected version for search and analysis. I reviewed every clipping and misspelling by hand. I redacted additional personal details in the letters shown here."
+            },
+            {
+              "type": "text",
+              "value": "Ages are what the letter states (if present) or using the average school age if only a grade was provided. About 73% of letters included an age. For what kids asked for and how they asked, I analyzed about 18,000 letters from writers 6+, leaving out letters that were likely written by an adult or that listed wishes for multiple kids. Gender was counted only when a letter explicitly mentioned it (nearly 5,000 letters), not inferred from names."
             }
           ]
         }
