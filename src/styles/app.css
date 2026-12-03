@@ -32,6 +32,7 @@
 	
 	--color-bg: var(--color-cream);
 	--color-bg-red: var(--color-xmas-red-light);
+	--color-bg-red-shadow: #cf948e;
 	/* --color-bg-red-dark: var(--color-xmas-red-light); */
 	--color-bg-red-dark: #b84747;
 	--color-bg-green: var(--color-xmas-red-light);

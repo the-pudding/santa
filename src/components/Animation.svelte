@@ -103,6 +103,7 @@
 		height: 100%;
 		min-height: 20rem;
 		overflow: hidden;
+		z-index: 4;
 	}
 
 	/* mountain strip tiled across the full width, near the top */
