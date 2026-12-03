@@ -290,16 +290,15 @@
 	.controls :global(.bits-switch) {
 		padding: 0.5rem 1rem;
 	}
-
 	/* @HUMAN: [Design] first-pass styling for the transcript list */
 	.transcripts {
 		flex: 1;
-		margin: 2rem 0;
+		margin: 1rem 0;
 	}
 
 	details {
 		font-family: var(--font-form);
-		font-size: var(--14px);
+		font-size: var(--12px);
 		overflow-y: auto;
 	}
 
@@ -330,6 +329,13 @@
 		margin: 0;
 		padding-left: 1rem;
 		border-left: 0.25rem solid var(--color-primary);
+	}
+	.text{
+		padding: 1rem 12px;
+	}
+
+	#anatomy .text{
+		padding-top: 4rem;
 	}
 
 	/* plain unblurred letter ("regular" in letters.csv), centered in its view */
@@ -585,6 +591,13 @@
 		.text p {
 			margin-top: 0;
 			margin-inline: 0;
+		}
+
+		details{
+			font-size: var(--14px);
+		}
+		.transcripts {
+			margin: 2rem 0;
 		}
 
 		.view {
