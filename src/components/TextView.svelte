@@ -258,7 +258,9 @@
 				{:else if sectionWall}
 					<Wall {id} alt={viewAlt}></Wall>
 				{:else if view === "Doodles"}
+					<div class="extra-paper doodles top"></div>
 					<Doodles alt={viewAlt}></Doodles>
+					<div class="extra-paper doodles bottom"></div>
 				{:else if text[0].type === "h1"}
 					<Animation></Animation>
 					<div class="extra-paper"></div>
@@ -583,6 +585,11 @@
 			overflow-x: clip;
 			overflow-y: visible;
 		}
+		.section:nth-last-child(2) .view{
+			background: var(--color-bg-red);
+			overflow-x: clip;
+			overflow-y: visible;
+		}
 		.section:first-child .view::before{
 			pointer-events: none;
 			z-index: 5;
@@ -590,14 +597,12 @@
 			position: absolute;
 			height: 2rem;
 			width: 100%;
-			top: auto;
 			bottom: -1rem;
-			left: 0;
-			right: 0;
 			background: var(--color-bg-red);
 			transform: rotate(1.5deg);
 			box-shadow: 0 4px 4px rgba(0,0,0,0.5);
 		}
+
 		.text {
 			z-index: 3;
 			display: flex;
@@ -665,6 +670,24 @@
 			margin-top: 2rem;
 			box-shadow: 0 4px 4px rgba(0,0,0,0.5);
 		}
+		.extra-paper.doodles{
+			transform: rotate(-1deg);			
+			z-index: 0;
+		}
+		.extra-paper.doodles.top{
+			margin-top: -1rem;
+			box-shadow:
+			0 -4px 4px rgba(0,0,0,0.3),
+			inset 0px -4px 4px rgba(0, 0, 0, 0.5);
+		}
+		.extra-paper.doodles.bottom{
+			margin-top: 0;
+			margin-bottom: -1rem;
+			z-index: 2;
+			box-shadow:
+			0 4px 4px rgba(0,0,0,0.3),
+			inset 0px 4px 4px rgba(0, 0, 0, 0.5);
+		}
 		.grain {
 			pointer-events: none;
 			position: absolute;
@@ -681,37 +704,9 @@
 			background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.5' intercept='-.75'/%3E%3CfeFuncG type='linear' slope='2.5' intercept='-.75'/%3E%3CfeFuncB type='linear' slope='2.5' intercept='-.75'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 			background-repeat: repeat;
 			background-size: 150px;
-			/* animation: 1s step-end infinite animate-grain; */
 			position: absolute;
 			inset: -150px;
 		}
-		@keyframes animate-grain {
-			0% {
-				transform: translate(0);
-			}
-			12.5% {
-				transform: translate(-37px, 23px);
-			}
-			25% {
-				transform: translate(61px, -89px);
-			}
-			37.5% {
-				transform: translate(-113px, 47px);
-			}
-			50% {
-				transform: translate(17px, 131px);
-			}
-			62.5% {
-				transform: translate(97px, -11px);
-			}
-			75% {
-				transform: translate(-71px, -127px);
-			}
-			87.5% {
-				transform: translate(143px, 79px);
-			}
-		}
-
 		#anatomy .text,
 		#anatomy .view {
 			padding-top: 4rem;
