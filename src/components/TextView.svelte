@@ -261,6 +261,7 @@
 					<Doodles alt={viewAlt}></Doodles>
 				{:else if text[0].type === "h1"}
 					<Animation></Animation>
+					<div class="extra-paper"></div>
 				{:else}
 					<mark>{view}</mark>
 				{/if}
@@ -573,10 +574,29 @@
 
 		.section {
 			flex-direction: row;
+			z-index: 3;
 		}
-
 		.section:first-child .view {
 			order: 0;
+			background: var(--color-bg-red);
+			padding-bottom: 2rem;
+			overflow-x: clip;
+			overflow-y: visible;
+		}
+		.section:first-child .view::before{
+			pointer-events: none;
+			z-index: 5;
+			content:'';
+			position: absolute;
+			height: 2rem;
+			width: 100%;
+			top: auto;
+			bottom: -1rem;
+			left: 0;
+			right: 0;
+			background: var(--color-bg-red);
+			transform: rotate(1.5deg);
+			box-shadow: 0 4px 4px rgba(0,0,0,0.5);
 		}
 		.text {
 			z-index: 3;
@@ -635,7 +655,16 @@
 		.stage {
 			min-height: 100svh;
 		}
-
+		.extra-paper{
+			pointer-events: none;
+			z-index: 1;
+			position: relative;
+			background: var(--color-bg-red-shadow);
+			width: 100%;
+			height: 2rem;
+			margin-top: 2rem;
+			box-shadow: 0 4px 4px rgba(0,0,0,0.5);
+		}
 		.grain {
 			pointer-events: none;
 			position: absolute;
