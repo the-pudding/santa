@@ -28,7 +28,7 @@
 <style>
 	h1 {
 		line-height: 1;
-		margin: 3rem auto 1.5rem auto;
+		margin: 0.5rem auto 1rem auto;
 		max-width: 30rem;
 	}
 
@@ -46,7 +46,7 @@
 		margin-bottom: 0.5rem;
 	}
 	.byline p.date{
-		margin-bottom: 3rem;
+		margin-bottom: 1.5rem;
 	}
 
 	.hat {
@@ -72,6 +72,16 @@
 	@media (prefers-reduced-motion: reduce) {
 		.hat {
 			animation: none;
+		}
+	}
+
+	@media screen and (min-width: 1024px) {
+		h1{
+			margin-top: 3rem;
+			margin-bottom: 1.5rem;
+		}
+		.byline p.date{
+			margin-bottom: 3rem;
 		}
 	}
 

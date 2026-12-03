@@ -290,6 +290,15 @@
 	.controls :global(.bits-switch) {
 		padding: 0.5rem 1rem;
 	}
+	.section{
+		display: flex;
+		flex-direction: column;
+	}
+	/* Mobile: Move illo above h1 */
+	.section:first-child .view {
+		order: -1;
+	}
+
 	/* @HUMAN: [Design] first-pass styling for the transcript list */
 	.transcripts {
 		flex: 1;
@@ -563,10 +572,13 @@
 			padding: var(--text-pad);
 		}
 
-		.section {
-			display: flex;
+		.section{
+			flex-direction: row;
 		}
 
+		.section:first-child .view {
+			order: 0;
+		}
 		.text {
 			z-index: 3;
 			display: flex;
