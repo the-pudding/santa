@@ -512,7 +512,7 @@
 		border-top: 1px solid var(--color-primary);
 	}
 
-	@media screen and (min-width: 1024px) {
+	@media screen and (min-width: 1000px) {
 		/* Shared layout numbers: the text column's width/padding also position the stripe below. */
 		/* @HUMAN: [Design] Tweak --stripe-size (band thickness) / --stripe-width (border width). */
 		.c {

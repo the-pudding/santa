@@ -71,6 +71,7 @@
 
 	.c.smaller {
 		column-count: 1;
+		--gap: 2rem;
 	}
 
 	img {
@@ -78,20 +79,33 @@
 		width: 100%;
 		/* keeps the aspect ratio from the width/height attributes when width is 100% */
 		height: auto;
-		margin-bottom: calc(var(--gap) / 4);
+		margin-bottom: calc(var(--gap) / 2);
 		break-inside: avoid;
 		filter: drop-shadow(0.15rem 0.15rem 0.2rem rgba(0, 0, 0, 0.5));
-		/* shift left by up to one gap, and up by up to a quarter gap */
+		/* centered jitter: up to half a gap left/right, and an eighth of a gap up/down */
 		transform: rotate(var(--r))
 			translate(
-				calc((var(--jitter-x) - 1) * var(--gap)),
-				calc((var(--jitter-y) - 1) * var(--gap) / 4)
+				calc((var(--jitter-x) - 0.5) * var(--gap)),
+				calc((var(--jitter-y) - 0.5) * var(--gap) / 4)
 			);
+	}
+
+	@media screen and (min-width: 500px) {
+		.c.smaller {
+			column-count: 2;
+		}
 	}
 
 	@media screen and (min-width: 800px) {
 		.c {
-			--gap: 4rem;
+			--gap: 2rem;
+			column-count: 4;
+		}
+	}
+
+	@media screen and (min-width: 1000px) {
+		.c {
+			--gap: 2rem;
 			column-count: 3;
 		}
 
@@ -100,19 +114,19 @@
 		}
 	}
 
-	@media screen and (min-width: 1000px) {
+	@media screen and (min-width: 1250px) {
 		.c {
 			column-count: 4;
 		}
 	}
 
-	@media screen and (min-width: 1300px) {
+	@media screen and (min-width: 1500px) {
 		.c {
 			column-count: 5;
 		}
 	}
 
-	@media screen and (min-width: 1600px) {
+	@media screen and (min-width: 1750px) {
 		.c {
 			column-count: 6;
 		}
@@ -122,7 +136,7 @@
 		}
 	}
 
-	@media screen and (min-width: 1900px) {
+	@media screen and (min-width: 2000px) {
 		.c {
 			column-count: 7;
 		}
