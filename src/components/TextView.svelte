@@ -389,53 +389,6 @@
 		transform: translateX(-50%);
 	}
 
-	.grain{
-		pointer-events: none;
-		position: absolute;
-		overflow: clip;
-		width: 100%;
-		height: 100%;
-		top: 0;
-		left: 0;
-	}
-	.grain:before{
-		content: "";
-		mix-blend-mode: overlay;
-		opacity: .35;
-		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.5' intercept='-.75'/%3E%3CfeFuncG type='linear' slope='2.5' intercept='-.75'/%3E%3CfeFuncB type='linear' slope='2.5' intercept='-.75'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-		background-repeat: repeat;
-		background-size: 200px;
-		animation: 1s step-end infinite animate-grain;
-		position: absolute;
-		inset: -200px;
-	}
-	@keyframes animate-grain {
-		0% {
-			transform:translate(0)
-		}
-		12.5% {
-			transform:translate(-37px,23px)
-		}
-		25% {
-			transform:translate(61px,-89px)
-		}
-		37.5% {
-			transform:translate(-113px,47px)
-		}
-		50% {
-			transform:translate(17px,131px)
-		}
-		62.5% {
-			transform:translate(97px,-11px)
-		}
-		75% {
-			transform:translate(-71px,-127px)
-		}
-		87.5% {
-			transform:translate(143px,79px)
-		}
-	}
-
 	.letter {
 		/* explicit width so margin-left can't shrink it (auto width = container − margins) */
 		/* --letter-scale comes from LETTER_SCALE in the script (shared with the stage-height math) */
@@ -535,7 +488,7 @@
 	/* @HUMAN: [Design] caption type is a first pass — overrides the global uppercase figcaption. */
 	.crop figcaption {
 		margin: 0;
-		padding: 0.25rem 0.5rem;
+		padding: 0.5rem;
 		font-family: var(--font-form);
 		font-size: var(--14px);
 		line-height: 1.125;
@@ -574,6 +527,31 @@
 			);
 			pointer-events: none;
 		}
+		.c::before {
+			content: "";
+			position: absolute;
+			top: 0;
+			bottom: 0;
+			left: var(--text-w);
+			width: var(--stripe-width);
+			z-index: 1;
+			pointer-events: none;
+
+			/* 1. Gentle horizontal lighting */
+			background: linear-gradient(
+			90deg,
+			rgba(255, 255, 255, 0.2) 0%,
+			rgba(255, 255, 255, 0.05) 35%,
+			rgba(0, 0, 0, 0) 65%,
+			rgba(0, 0, 0, 0.12) 100%
+			);
+
+			/* 2. Softened edge bevels */
+			box-shadow: 
+			inset 1px 0 1px rgba(255, 255, 255, 0.25),
+			inset -1px 0 1px rgba(0, 0, 0, 0.15);
+		}
+
 
 		.controls :global(.bits-switch) {
 			padding: var(--text-pad);
@@ -617,6 +595,7 @@
 			background: var(--color-bg-green) padding-box;
 			overflow: hidden;
 			position: relative;
+			/* box-shadow: -4px 0 4px -4px rgba(0, 0, 0, 0.3); */
 		}
 		.view:after{
 			content: "";
@@ -629,6 +608,53 @@
 
 		.stage {
 			min-height: 100svh;
+		}
+
+		.grain{
+			pointer-events: none;
+			position: absolute;
+			overflow: clip;
+			width: 100%;
+			height: 100%;
+			top: 0;
+			left: 0;
+		}
+		.grain:before{
+			content: "";
+			mix-blend-mode: overlay;
+			opacity: .35;
+			background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.5' intercept='-.75'/%3E%3CfeFuncG type='linear' slope='2.5' intercept='-.75'/%3E%3CfeFuncB type='linear' slope='2.5' intercept='-.75'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+			background-repeat: repeat;
+			background-size: 200px;
+			animation: 1s step-end infinite animate-grain;
+			position: absolute;
+			inset: -200px;
+		}
+		@keyframes animate-grain {
+			0% {
+				transform:translate(0)
+			}
+			12.5% {
+				transform:translate(-37px,23px)
+			}
+			25% {
+				transform:translate(61px,-89px)
+			}
+			37.5% {
+				transform:translate(-113px,47px)
+			}
+			50% {
+				transform:translate(17px,131px)
+			}
+			62.5% {
+				transform:translate(97px,-11px)
+			}
+			75% {
+				transform:translate(-71px,-127px)
+			}
+			87.5% {
+				transform:translate(143px,79px)
+			}
 		}
 
 		#anatomy .text,
