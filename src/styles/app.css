@@ -143,6 +143,7 @@ main p {
 	--bg: var(--color-xmas-red);
 	border: 2px solid #FFF;
 	padding: 0.375rem 0.5rem;
+	opacity: 0.8;
 }
 .paused .bits-button[data-button-root][data-variant="secondary"]{
 	--bg: var(--color-xmas-green);
