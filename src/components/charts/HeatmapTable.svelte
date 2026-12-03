@@ -188,7 +188,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.25rem;
-		margin-bottom: 0.5rem;
+		margin-bottom: 1rem;
 		font-size: var(--14px);
 		line-height: 1.125;
 	}
@@ -199,8 +199,9 @@
 
 	/* @HUMAN: [Design] description styling matches BarChart's */
 	.description {
-		font-size: var(--12px);
+		/* font-size: var(--12px); */
 		opacity: 0.8;
+		text-transform: none;
 	}
 
 	/* on narrow screens the grid scrolls sideways instead of shrinking cells below a readable size */

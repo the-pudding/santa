@@ -86,7 +86,8 @@
 
 	/* @HUMAN: [Design] description styling is a starting point */
 	.description {
-		font-size: var(--12px);
+		/* font-size: var(--12px); */
+		text-transform: none;
 		opacity: 0.8;
 	}
 
