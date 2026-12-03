@@ -51,7 +51,7 @@
 
 	.item {
 		margin-right: 0.25rem;
-		/* width: calc(25% */
+		line-height: 1;
 	}
 
 	/* small dot separating each misspelling from the next */
@@ -79,5 +79,11 @@
 		/* padding: 0.25rem; */
 		font-size: var(--12px);
 		color: var(--color-focus);
+	}
+
+	@media only screen and (max-width: 1000px) {
+		.item {
+			line-height: 1.125;
+		}
 	}
 </style>

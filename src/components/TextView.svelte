@@ -11,11 +11,11 @@
 	import ItemsByGender from "$components/charts/ItemsByGender.svelte";
 	import HedgesByAge from "$components/charts/HedgesByAge.svelte";
 	import Switch from "$components/ui/Switch.svelte";
+	import Button from "$components/ui/Button.svelte";
+	import emblaCarouselSvelte from "embla-carousel-svelte";
 	import { getContext } from "svelte";
-	import { group } from "d3";
-	import arrangeCrops from "$actions/arrangeCrops.js";
+	import { group, max } from "d3";
 	import getStageRatio from "$utils/getStageRatio.js";
-	import useWindowDimensions from "$runes/useWindowDimensions.svelte.js";
 
 	const { content } = $props();
 
@@ -47,9 +47,13 @@
 			.map((d) => [d.section, d])
 	);
 
-	const windowDimensions = new useWindowDimensions();
-
 	const LETTER_SCALE = 0.5;
+
+	// Mobile carousel only: letters taller than this (height ÷ width) are cut off at the
+	// bottom so one very narrow letter doesn't make the whole carousel huge. Desktop is uncut.
+	// Every crop sits within the top 1.15 widths of its letter, so 1.5 never hides a crop.
+	// @HUMAN: [Mobile] 1.5 currently trims 2 letters (…148003030 at 2.03, …2026 at 1.71).
+	const MOBILE_MAX_ASPECT = 1.33;
 
 	// each section's stage height as a fraction of its width, sized to fit its lowest letter
 	// (see $utils/getStageRatio.js for the geometry); recomputed when letterScale changes
@@ -62,22 +66,17 @@
 		)
 	);
 
-	// @HUMAN: [Design] crops render at this fraction of their natural pixel width
-	// (capped at 90% of the view's width so they never overflow on mobile / zoom).
-	// Scales crops fluidly with viewport width: 0.25× at ≤1200px up to 0.45× at ≥2000px,
-	// linear in between (matches the old 1600/1800 breakpoints exactly, minus the jumps).
-	// @HUMAN: [Design] Tweak the min/max scale or width range to taste.
-	const CROP_SCALE_MIN = 0.5;
-	const CROP_SCALE_MAX = 1;
-	const CROP_WIDTH_MIN = 1200;
-	const CROP_WIDTH_MAX = 2000;
-	let cropScale = $derived.by(() => {
-		const progress =
-			(windowDimensions.width - CROP_WIDTH_MIN) /
-			(CROP_WIDTH_MAX - CROP_WIDTH_MIN);
-		const clampedProgress = Math.min(1, Math.max(0, progress));
-		return CROP_SCALE_MIN + clampedProgress * (CROP_SCALE_MAX - CROP_SCALE_MIN);
-	});
+	// mobile carousel: the tallest letter's height ÷ width in each section. Every slide
+	// is the same width, so this sets the carousel's height, and lets each caption
+	// line up at the same spot at the bottom (just above the prev/next buttons).
+	const tallestAspectBySection = new Map(
+		[...lettersBySection].map(([section, sectionLetters]) => [
+			section,
+			max(sectionLetters, (d) =>
+				Math.min(d.letterH / d.letterW, MOBILE_MAX_ASPECT)
+			)
+		])
+	);
 
 	// @HUMAN: [Copy] move these to the Google Doc / copy.json once wording is final.
 	const TOGGLE_LABEL = "Show captions";
@@ -90,16 +89,54 @@
 	// one shared toggle for every section's on-image captions. Visual only: screen
 	// readers get the transcriptions from the <details> list in the text panel.
 	// @HUMAN: [Design] on by default since kids' handwriting is hard for many readers; flip if it's too busy.
-	let showTranscripts = $state(true);
+	let showTranscripts = $state(false);
 
 	// measured height of each section's text panel (by section index); fed to CSS as
 	// --text-h so a panel taller than the viewport sticks by its bottom edge instead of its top
 	let textHeights = $state([]);
 
 	// position/rotation/size of a letter in the view, plus its aspect ratio so the
-	// box has the right height before (or without) the image loading
-	function letterStyle({ x, y, r, s, letterW, letterH }) {
-		return `--x: ${x}%; --y: ${y}%; --r: ${r}deg; --s: ${s}%; --aspect: ${letterW} / ${letterH};`;
+	// box has the right height before (or without) the image loading.
+	// --slide is the letter's carousel column on mobile (1-based, for grid-column).
+	// --aspect-mobile is the same box with very tall letters cut off (see MOBILE_MAX_ASPECT).
+	function letterStyle({ x, y, r, s, letterW, letterH }, index) {
+		const mobileH = Math.min(letterH, letterW * MOBILE_MAX_ASPECT);
+		return `--x: ${x}%; --y: ${y}%; --r: ${r}deg; --s: ${s}%; --aspect: ${letterW} / ${letterH}; --aspect-mobile: ${letterW} / ${mobileH}; --slide: ${index + 1};`;
+	}
+
+	// Mobile carousel: below this width each section's letters become a one-at-a-time
+	// swipeable carousel. On desktop embla stays inactive and the free-form layout is untouched.
+	// Mobile-first like the CSS: the carousel is on by default and switches off at desktop width.
+	// @HUMAN: [Mobile] matches the 1000px desktop breakpoint in the CSS; keep the two in sync.
+	const DESKTOP_QUERY = "(min-width: 1000px)";
+	const carouselOptions = {
+		active: true,
+		breakpoints: { [DESKTOP_QUERY]: { active: false } },
+		// .track holds BOTH layers, so blurred letters and crops slide together;
+		// the crop-layer letters are the slides embla measures and snaps to
+		container: ".track",
+		slides: ".crops .letter",
+		align: "center",
+		// without this, embla nudges the last slide off-center (to avoid empty space at the end)
+		containScroll: false
+	};
+
+	// @HUMAN: [Copy] move these to the Google Doc / copy.json once wording is final.
+	const PREV_LABEL = "Previous letter";
+	const NEXT_LABEL = "Next letter";
+
+	// one embla instance per section (keyed by section id), plus the current slide
+	// for the prev/next buttons and the "2 / 5" counter
+	const carouselApis = {};
+	let carouselIndex = $state({});
+
+	function onCarouselInit(section, event) {
+		const emblaApi = event.detail;
+		carouselApis[section] = emblaApi;
+		const updateIndex = () =>
+			(carouselIndex[section] = emblaApi.selectedScrollSnap());
+		updateIndex();
+		emblaApi.on("select", updateIndex).on("reInit", updateIndex);
 	}
 </script>
 
@@ -114,67 +151,122 @@
 	share the same --x/--y/--aspect boxes so the crops line up with their letters.
 -->
 {#snippet letters(sectionLetters)}
-	<!-- showTranscripts is passed so toggling (which changes crop heights) re-runs the layout -->
 	<!-- the global Switch must stay OUTSIDE this aria-hidden box (focusable controls can't be aria-hidden) -->
+	{@const section = sectionLetters[0].section}
+	{@const activeIndex = carouselIndex[section] ?? 0}
+	<!-- .stage is the carousel viewport and .track the part that slides (mobile only) -->
 	<div
 		class="stage"
 		style="--stage-ratio: {stageRatioBySection.get(
-			sectionLetters[0].section
-		)}; --letter-scale: {LETTER_SCALE};"
+			section
+		)}; --letter-scale: {LETTER_SCALE}; --tallest-aspect: {tallestAspectBySection.get(
+			section
+		)};"
 		aria-hidden="true"
-		use:arrangeCrops={{ selector: ".crop", showTranscripts }}
+		use:emblaCarouselSvelte={{ options: carouselOptions, plugins: [] }}
+		onemblaInit={(event) => onCarouselInit(section, event)}
 	>
-		<div class="layer">
-			<div class="layer-inner">
-				{#each sectionLetters as letter (letter.id)}
-					<div class="letter tinted" style={letterStyle(letter)}>
-						<img
-							class="blurred"
-							src="assets/images/faves/blurred/{letter.id}.jpg"
-							alt=""
-							width={letter.letterW}
-							height={letter.letterH}
-							loading="lazy"
-							decoding="async"
-						/>
-					</div>
-				{/each}
-			</div>
-		</div>
-
-		<!-- plain divs, not ul/li: this whole stage is aria-hidden, so list semantics
-		     would do nothing (the <details> list in the text panel is the accessible version) -->
-		<div class="layer">
-			<div class="layer-inner">
-				{#each sectionLetters as letter (letter.id)}
-					{@const { id, r, nx, ny, cx, cy, cw, ch, cropW, cropH, text } =
-						letter}
-					{@const cropCenter = `--cx: ${cx + cw / 2}%; --cy: ${cy + ch / 2}%;`}
-					<div class="letter" style={letterStyle(letter)}>
-						<div class="leader" style={cropCenter}></div>
-						<figure
-							class="crop"
-							style="{cropCenter} --crop-w: {cropW * cropScale}px;"
-							data-r={r}
-							data-nx={nx}
-							data-ny={ny}
-						>
+		<div class="track">
+			<div class="layer">
+				<div class="layer-inner">
+					{#each sectionLetters as letter, index (letter.id)}
+						<div class="letter" style={letterStyle(letter, index)}>
 							<img
-								src="assets/images/faves/cropped/{id}.jpg"
+								class="blurred"
+								src="assets/images/faves/blurred/{letter.id}.jpg"
 								alt=""
-								width={cropW}
-								height={cropH}
+								width={letter.letterW}
+								height={letter.letterH}
 								loading="lazy"
 								decoding="async"
 							/>
-							{#if showTranscripts}
-								<figcaption>{@html text}</figcaption>
-							{/if}
-						</figure>
-					</div>
-				{/each}
+						</div>
+					{/each}
+				</div>
+			</div>
+
+			<!-- plain divs, not ul/li: this whole stage is aria-hidden, so list semantics
+		     would do nothing (the <details> list in the text panel is the accessible version) -->
+			<div class="layer crops">
+				<div class="layer-inner">
+					{#each sectionLetters as letter, index (letter.id)}
+						{@const { id, cx, cy, cw, cropW, cropH, text } = letter}
+						<!-- the crop sits exactly over its spot on the letter: same box, rotation
+					     and scale as the blurred letter below, positioned by the crop's
+					     top-left corner + width as % of the letter (faves.csv) -->
+						<div class="letter" style={letterStyle(letter, index)}>
+							<figure
+								class="crop"
+								style="--cx: {cx}%; --cy: {cy}%; --cw: {cw}%; --cy-w: {(cy *
+									letter.letterH) /
+									letter.letterW}cqw;"
+							>
+								<img
+									src="assets/images/faves/cropped/{id}.jpg"
+									alt=""
+									width={cropW}
+									height={cropH}
+									loading="lazy"
+									decoding="async"
+								/>
+								<!-- always rendered: mobile always shows it (below the letter);
+								     desktop hides it unless the captions toggle is on -->
+								<figcaption class:toggled-off={!showTranscripts}>
+									{@html text}
+								</figcaption>
+							</figure>
+						</div>
+					{/each}
+				</div>
 			</div>
 		</div>
+	</div>
+
+	<!-- tap alternative to swiping (WCAG 2.5.7); hidden on desktop where there's no carousel.
+	     The letters are aria-hidden, so these are visual-only: screen readers get the
+	     same text from the transcript list in the text panel. -->
+	<div class="carousel-nav">
+		<!-- same look as the hero's pause/play button (Animation.svelte): secondary + sm,
+		     a filled 25px icon, and an sr-only text label -->
+		<Button
+			variant="secondary"
+			size="sm"
+			disabled={activeIndex === 0}
+			onclick={() => carouselApis[section]?.scrollPrev()}
+		>
+			<svg
+				viewBox="0 0 24 24"
+				width="25"
+				height="25"
+				fill="currentColor"
+				aria-hidden="true"
+			>
+				<!-- the play triangle, mirrored to point left -->
+				<path d="M16 5v14L5 12z" />
+			</svg>
+			<span class="sr-only">{PREV_LABEL}</span>
+		</Button>
+		<span class="carousel-count"
+			>{activeIndex + 1} of {sectionLetters.length}</span
+		>
+		<Button
+			variant="secondary"
+			size="sm"
+			disabled={activeIndex === sectionLetters.length - 1}
+			onclick={() => carouselApis[section]?.scrollNext()}
+		>
+			<svg
+				viewBox="0 0 24 24"
+				width="25"
+				height="25"
+				fill="currentColor"
+				aria-hidden="true"
+			>
+				<!-- same triangle as the play icon -->
+				<path d="M8 5v14l11-7z" />
+			</svg>
+			<span class="sr-only">{NEXT_LABEL}</span>
+		</Button>
 	</div>
 {/snippet}
 
@@ -272,9 +364,9 @@
 		</div>
 
 		<!-- @HUMAN: [Design] assumes the hero is the first section in copy.json -->
-		{#if sectionIndex === 0}
+		<!-- {#if sectionIndex === 0}
 			{@render controls()}
-		{/if}
+		{/if} -->
 	{/each}
 </div>
 
@@ -373,51 +465,52 @@
 		filter: drop-shadow(0.25rem 0.25rem 0.375rem rgba(0, 0, 0, 0.5));
 	}
 
+	/* Mobile-first: by default the letters are a carousel, one letter at a time, still
+	   rotated, with its crop sitting on top. The two layers flatten (display: contents)
+	   so every letter becomes a grid item of .track; a blurred letter and its crop share
+	   one column (--slide), and the crop comes later in the DOM so it paints on top.
+	   Embla slides .track sideways. Desktop's free-form layout is in the media query below. */
 	.stage {
 		z-index: 2;
-		overflow: hidden;
 		position: relative;
-		/* top offset of the letter layers (see .layer-inner) */
-		--stage-top: 2rem;
-		/* @HUMAN: [Design] extra room below the lowest letter for crops + captions,
-		   which are fixed px (not width-based) so they can't be part of --stage-ratio. */
-		--stage-buffer: 4rem;
-		/* --stage-ratio is computed per section from letters.csv (getStageRatio.js).
-		   min(100%, var(--max-view-width)) mirrors .layer-inner's max-width, since letters size against that. */
-		padding-bottom: calc(
-			min(100%, var(--max-view-width)) * var(--stage-ratio, 2) +
-				var(--stage-top) + var(--stage-buffer)
-		);
-		/* lets crops size against this box with cqw units */
-		container-type: inline-size;
-		/* @HUMAN: [Perf] browser skips rendering off-screen sections. Height comes from
-		   padding, so nothing collapses. Remove if crops ever look misplaced on first scroll. */
-		content-visibility: auto;
+		/* clip sideways (hides the other slides) but let long captions hang below */
+		overflow-x: clip;
+		overflow-y: visible;
 	}
 
-	/* both layers' inners are positioned against .stage with the same top offset,
-	   so the crops layer lines up exactly with the blurred layer below it */
+	.track {
+		/* letters' offsetParent, so embla measures them relative to the track */
+		position: relative;
+		display: grid;
+		grid-auto-columns: 100%;
+		align-items: start;
+		/* fixed room under the letters for the caption, so the stage height never changes
+		   between slides. @HUMAN: [Mobile] 9rem fits the longest caption (~250 chars) at 14px. */
+		--caption-space: 7rem;
+		padding-block: 2rem calc(var(--caption-space) + 1rem);
+		touch-action: pan-y pinch-zoom;
+		cursor: grab;
+	}
+
+	.layer,
 	.layer-inner {
-		max-width: var(--max-view-width);
-		position: absolute;
-		width: 100%;
-		top: var(--stage-top);
-		bottom: 0;
-		left: 50%;
-		transform: translateX(-50%);
+		display: contents;
 	}
 
 	.letter {
-		/* explicit width so margin-left can't shrink it (auto width = container − margins) */
-		/* --letter-scale comes from LETTER_SCALE in the script (shared with the stage-height math) */
-		width: calc(var(--s) * var(--letter-scale));
-		/* reserves the letter's height before its image loads (sizes read at build time) */
-		aspect-ratio: var(--aspect);
-		position: absolute;
-		transform: rotate(var(--r)) translateX(-50%);
+		grid-row: 1;
+		grid-column: var(--slide);
+		justify-self: center;
+		position: relative;
+		/* @HUMAN: [Mobile] every letter gets the same width here (desktop uses each letter's --s) */
+		width: min(85%, 30rem);
+		/* reserves the letter's height before its image loads (sizes read at build time);
+		   very tall letters are cut off at the bottom (MOBILE_MAX_ASPECT in the script) */
+		aspect-ratio: var(--aspect-mobile);
+		transform: rotate(var(--r));
 		transform-origin: 50% 50%;
-		margin-top: var(--y);
-		margin-left: var(--x);
+		/* lets the caption measure the letter's height (cqh) to un-rotate around its center */
+		container-type: size;
 	}
 
 	.blurred {
@@ -426,93 +519,179 @@
 		/* paper-colored placeholder: fills the letter's exact box (via .letter's aspect-ratio)
 		   and casts the drop-shadow before the image loads, then the image paints over it */
 		/* @HUMAN: [Design] placeholder color; pick something close to the average paper tone */
-		background: var(--color-gray-50);
+		background: var(--color-xmas-cream);
+		/* when the box is shorter than the letter (cut-off tall letters on mobile), keep the
+		   top and crop away the bottom; a no-op when box and image share an aspect ratio */
+		object-fit: cover;
+		object-position: top;
 		/* @HUMAN: [Perf] testing drop-shadow vs. the old box-shadow: 0 0 1rem rgba(0, 0, 0, 0.5) */
 		filter: drop-shadow(0.25rem 0.25rem 0.375rem rgba(0, 0, 0, 0.5));
 	}
 
-	/* red tint over the blurred letter: a brand-red layer multiplied onto the image,
-	   so whites become light red and the ink stays dark. .letter's transform makes it
-	   its own stacking context, so the blend only touches this letter (not the page). */
-	.letter.tinted::after {
-		content: "";
-		position: absolute;
-		inset: 0;
-		/* @HUMAN: [Design] tint color + strength; raise opacity for a stronger red */
-		background: var(--color-xmas-red-light);
-		opacity: 0.75;
-		mix-blend-mode: multiply;
-		pointer-events: none;
-		display: none;
-	}
-
-	/* line from the crop's original spot on the letter to where arrangeCrops moved it.
-	   --dx/--dy live on .letter (local, rotated space) so no rotation math is needed */
-	.leader {
-		--line: 0.125rem;
-		--dot: 0.5rem;
-		position: absolute;
-		top: var(--cy);
-		left: var(--cx);
-		width: hypot(var(--dx, 0px), var(--dy, 0px));
-		height: var(--line);
-		background: var(--color-primary);
-		transform-origin: 0 50%;
-		transform: translateY(-50%) rotate(atan2(var(--dy, 0px), var(--dx, 0px)));
-		pointer-events: none;
-	}
-
-	.leader::before {
-		content: "";
-		position: absolute;
-		/* centered on the line's start */
-		left: calc(var(--dot) / -2);
-		top: calc((var(--line) - var(--dot)) / 2);
-		width: var(--dot);
-		height: var(--dot);
-		border-radius: 50%;
-		background: inherit;
-	}
-
+	/* the figure's box disappears so the crop and caption position against .letter:
+	   the crop on its spot on the letter (top/left/width are % of the letter box, so it
+	   scales and rotates with it), the caption hanging below the whole letter */
 	.crop {
-		position: absolute;
-		top: var(--cy);
-		left: var(--cx);
-		/* natural size × cropScale, but never wider than the view (reflow at 320px / 400% zoom) */
-		width: min(var(--crop-w), 90cqw);
-		margin: 0;
-		overflow: hidden;
-		background: var(--color-bg);
-		border: 0.25rem solid var(--color-primary);
-		border-radius: var(--radius-sm);
-		/* box-shadow, not filter: drop-shadow — a filter on a transformed, overflow:hidden box
-		   rasterizes it as one layer that browsers (esp. Safari) don't always repaint when the
-		   caption text changes, leaving captions clipped or blank. The box is a plain rectangle,
-		   so box-shadow looks the same. */
-		box-shadow: 0 0 1rem rgba(0, 0, 0, 0.5);
-		/* gives each crop its own GPU layer (the perf win the filter was providing as a
-		   side effect), so the blurred shadow isn't repainted on every scroll/re-arrange.
-		   @HUMAN: [Perf] check with DevTools → Rendering → Paint flashing; if captions look
-		   soft/blurry in Safari, remove this line. */
-		will-change: transform;
-		/* --dx/--dy set by arrangeCrops (keeps crops on screen + not overlapping) */
-		transform: translate(-50%, -50%) translate(var(--dx, 0px), var(--dy, 0px));
+		display: contents;
 	}
 
 	.crop img {
-		width: 100%;
+		display: block;
+		position: absolute;
+		/* --cy is % of the FULL letter's height, but a cut-off letter's box is shorter, so
+		   use the same distance expressed in letter widths (cqw), which cutting doesn't change */
+		top: var(--cy-w);
+		left: var(--cx);
+		width: var(--cw);
+		/* aspect ratio from the width/height attributes, so it covers exactly cw × ch */
+		height: auto;
+		border: 0.125rem solid var(--color-primary);
+		border-radius: var(--radius-sm);
+		box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.5);
 	}
 
 	/* @HUMAN: [Design] caption type is a first pass — overrides the global uppercase figcaption. */
 	.crop figcaption {
+		position: absolute;
+		/* bottom-aligned across slides: the caption's bottom edge sits at the bottom of the
+		   caption space, measured from the top of this letter. The tallest letter is
+		   --tallest-aspect × the slide width tall (100cqw = this letter's width; all slides
+		   share it), so every caption lands at the same spot, right above the buttons. */
+		--caption-bottom: calc(
+			var(--tallest-aspect) * 100cqw + var(--caption-space)
+		);
+		top: var(--caption-bottom);
+		left: 0;
+		right: 0;
+		/* undo the letter's tilt around the LETTER's center (50cqh down from its top), not the
+		   caption's own, which cancels the rotation exactly: the caption sits straight and
+		   centered under the letter. translateY(-100%) then lifts it so its bottom is at the line. */
+		transform-origin: 50% calc(50cqh - var(--caption-bottom));
+		transform: rotate(calc(var(--r) * -1)) translateY(-100%);
 		margin: 0;
 		padding: 0.5rem;
 		font-family: var(--font-form);
-		font-size: var(--14px);
+		font-size: var(--12px);
 		line-height: 1.125;
 		text-transform: none;
-		color: var(--color-fg);
-		border-top: 1px solid var(--color-primary);
+		/* background: var(--color-xmas-red); */
+		/* color: var(--color-bg); */
+		border-radius: var(--radius-sm);
+		border: 0.125rem solid var(--color-primary);
+	}
+
+	/* prev/next + counter under the carousel */
+	.carousel-nav {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		gap: 1rem;
+		padding-bottom: 1rem;
+		font-family: var(--font-form);
+		font-size: var(--14px);
+		font-variant-numeric: tabular-nums;
+	}
+
+	/* Desktop: no carousel. Letters are laid out free-form at their letters.csv positions,
+	   stacked in two absolutely-positioned layers (blurred below, crops above). */
+	@media screen and (min-width: 1000px) {
+		.stage {
+			overflow: hidden;
+			/* top offset of the letter layers (see .layer-inner) */
+			--stage-top: 2rem;
+			/* @HUMAN: [Design] extra room below the lowest letter for crops + captions,
+			   which are fixed px (not width-based) so they can't be part of --stage-ratio. */
+			--stage-buffer: 4rem;
+			/* --stage-ratio is computed per section from letters.csv (getStageRatio.js).
+			   min(100%, var(--max-view-width)) mirrors .layer-inner's max-width, since letters size against that. */
+			padding-bottom: calc(
+				min(100%, var(--max-view-width)) * var(--stage-ratio, 2) +
+					var(--stage-top) + var(--stage-buffer)
+			);
+			/* lets crops size against this box with cqw units */
+			container-type: inline-size;
+			/* @HUMAN: [Perf] browser skips rendering off-screen sections. Height comes from
+			   padding, so nothing collapses. Remove if crops ever look misplaced on first scroll. */
+			content-visibility: auto;
+		}
+
+		/* plain wrapper; static so the layers position against .stage */
+		.track {
+			position: static;
+			display: block;
+			padding: 0;
+			cursor: auto;
+		}
+
+		.layer {
+			display: block;
+		}
+
+		/* both layers' inners are positioned against .stage with the same top offset,
+		   so the crops layer lines up exactly with the blurred layer below it */
+		.layer-inner {
+			display: block;
+			max-width: var(--max-view-width);
+			position: absolute;
+			width: 100%;
+			top: var(--stage-top);
+			bottom: 0;
+			left: 50%;
+			transform: translateX(-50%);
+		}
+
+		.letter {
+			/* explicit width so margin-left can't shrink it (auto width = container − margins) */
+			/* --letter-scale comes from LETTER_SCALE in the script (shared with the stage-height math) */
+			width: calc(var(--s) * var(--letter-scale));
+			position: absolute;
+			transform: rotate(var(--r)) translateX(-50%);
+			margin-top: var(--y);
+			margin-left: var(--x);
+			/* full, uncut letter on desktop */
+			aspect-ratio: var(--aspect);
+			container-type: normal;
+		}
+
+		/* the crop is a real box again, sitting on its spot with the caption under the image */
+		.crop {
+			display: block;
+			position: absolute;
+			top: var(--cy);
+			left: var(--cx);
+			width: var(--cw);
+			margin: 0;
+			background: var(--color-bg);
+			/* box-shadow, not filter: drop-shadow — a filter on a transformed box rasterizes it as
+			   one layer that browsers (esp. Safari) don't always repaint when the caption changes. */
+			box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.5);
+			border: 0.25rem solid var(--color-primary);
+			border-radius: var(--radius-sm);
+		}
+
+		.crop img {
+			position: static;
+			width: 100%;
+			border: 0;
+			border-radius: 0;
+			box-shadow: none;
+		}
+
+		.crop figcaption {
+			position: static;
+			transform: none;
+			margin-top: 1rem;
+			border-top: 4px solid var(--color-primary);
+		}
+
+		/* captions follow the "Show captions" toggle */
+		.crop figcaption.toggled-off {
+			display: none;
+		}
+
+		.carousel-nav {
+			display: none;
+		}
 	}
 
 	@media screen and (min-width: 1000px) {
