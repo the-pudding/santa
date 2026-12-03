@@ -6,8 +6,7 @@
 	>
 </h1>
 <div class="byline">
-	<p>December 2026</p>
-	<p>
+	<p class="author">
 		By <a
 			href="https://pudding.cool/author/russell-samora"
 			target="_blank"
@@ -22,12 +21,14 @@
 			>Shelly Tan<span class="sr-only"> (opens in new tab)</span></a
 		>
 	</p>
+	<p class="date">December 2026</p>
+
 </div>
 
 <style>
 	h1 {
 		line-height: 1;
-		margin: 4rem auto;
+		margin: 3rem auto 1.5rem auto;
 		max-width: 30rem;
 	}
 
@@ -39,5 +40,12 @@
 	.byline p {
 		font-family: var(--font-form);
 		font-size: var(--14px);
+		text-align: center;
+	}
+	.byline p.author{
+		margin-bottom: 0.5rem;
+	}
+	.byline p.date{
+		margin-bottom: 3rem;
 	}
 </style>
