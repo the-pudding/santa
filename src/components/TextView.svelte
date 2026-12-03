@@ -764,22 +764,22 @@
 			overflow-x: clip;
 			overflow-y: visible;
 		}
-		.section:nth-last-child(2) .view{
+		.section:nth-last-child(2) .view {
 			background: var(--color-bg-red);
 			overflow-x: clip;
 			overflow-y: visible;
 		}
-		.section:first-child .view::before{
+		.section:first-child .view::before {
 			pointer-events: none;
 			z-index: 5;
-			content:'';
+			content: "";
 			position: absolute;
-			height: 2rem;
+			height: 4rem;
 			width: 100%;
 			bottom: -1rem;
 			background: var(--color-bg-red);
-			transform: rotate(1.5deg);
-			box-shadow: 0 4px 4px rgba(0,0,0,0.5);
+			transform: rotate(1deg);
+			box-shadow: 0 4px 4px rgba(0, 0, 0, 0.5);
 		}
 
 		.text {
@@ -839,7 +839,7 @@
 		.stage {
 			min-height: 100svh;
 		}
-		.extra-paper{
+		.extra-paper {
 			pointer-events: none;
 			z-index: 1;
 			position: relative;
@@ -847,25 +847,25 @@
 			width: 100%;
 			height: 2rem;
 			margin-top: 2rem;
-			box-shadow: 0 4px 4px rgba(0,0,0,0.5);
+			box-shadow: 0 4px 4px rgba(0, 0, 0, 0.5);
 		}
-		.extra-paper.doodles{
-			transform: rotate(-1deg);			
+		.extra-paper.doodles {
+			transform: rotate(-1deg);
 			z-index: 0;
 		}
-		.extra-paper.doodles.top{
+		.extra-paper.doodles.top {
 			margin-top: -1rem;
 			box-shadow:
-			0 -4px 4px rgba(0,0,0,0.3),
-			inset 0px -4px 4px rgba(0, 0, 0, 0.5);
+				0 -4px 4px rgba(0, 0, 0, 0.3),
+				inset 0px -4px 4px rgba(0, 0, 0, 0.5);
 		}
-		.extra-paper.doodles.bottom{
+		.extra-paper.doodles.bottom {
 			margin-top: 0;
 			margin-bottom: -1rem;
 			z-index: 2;
 			box-shadow:
-			0 4px 4px rgba(0,0,0,0.3),
-			inset 0px 4px 4px rgba(0, 0, 0, 0.5);
+				0 4px 4px rgba(0, 0, 0, 0.3),
+				inset 0px 4px 4px rgba(0, 0, 0, 0.5);
 		}
 		.grain {
 			pointer-events: none;
@@ -888,7 +888,7 @@
 		}
 		#anatomy .text,
 		#anatomy .view {
-			padding-top: 4rem;
+			padding-top: 6rem;
 		}
 	}
 </style>
