@@ -340,7 +340,7 @@
 		border-left: 0.25rem solid var(--color-primary);
 	}
 	.text {
-		padding: 1rem 12px;
+		padding: 1rem;
 	}
 
 	#anatomy .text {
