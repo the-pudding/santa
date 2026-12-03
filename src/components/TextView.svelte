@@ -367,7 +367,7 @@
 		align-self: flex-start;
 		/* backstop: if both caps ever bind, letterbox instead of squishing */
 		object-fit: contain;
-		filter: drop-shadow(0.25rem 0.25rem 0.375rem rgba(0, 0, 0, 0.25));
+		filter: drop-shadow(0.25rem 0.25rem 0.375rem rgba(0, 0, 0, 0.5));
 	}
 
 	.stage {
@@ -425,7 +425,7 @@
 		/* @HUMAN: [Design] placeholder color; pick something close to the average paper tone */
 		background: var(--color-gray-50);
 		/* @HUMAN: [Perf] testing drop-shadow vs. the old box-shadow: 0 0 1rem rgba(0, 0, 0, 0.5) */
-		filter: drop-shadow(0.25rem 0.25rem 0.375rem rgba(0, 0, 0, 0.25));
+		filter: drop-shadow(0.25rem 0.25rem 0.375rem rgba(0, 0, 0, 0.5));
 	}
 
 	/* red tint over the blurred letter: a brand-red layer multiplied onto the image,
