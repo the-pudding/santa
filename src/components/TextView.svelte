@@ -306,6 +306,7 @@
 		cursor: pointer;
 		/* comfortable hit area (WCAG 2.5.8) */
 		padding: 0.5rem 0;
+		color: var(--color-focus);
 	}
 
 	/* reset.css only styles focus on buttons/links/inputs */
