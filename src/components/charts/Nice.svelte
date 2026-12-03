@@ -6,6 +6,7 @@
 	const CAPTION = `Self-reported nice vs. naughty data from ${rawData.length} letters`;
 	const NICE_LABEL = "Nice %";
 	const NAUGHTY_LABEL = "Naughty %";
+	const NOTE = "Note: Some percents add up to over 100 because math is hard!";
 
 	const data = rawData.map((d) => ({ nice: +d.nice, naughty: +d.naughty }));
 	data.sort((a, b) => descending(a.nice, b.nice));
@@ -57,6 +58,8 @@
 			</li>
 		{/each}
 	</ol>
+
+	<p class="note">{NOTE}</p>
 </figure>
 
 <style>
@@ -122,6 +125,12 @@
 
 	.value {
 		font-size: var(--12px);
+	}
+
+	.note {
+		margin: 1rem 0 0;
+		font-size: var(--12px);
+		font-style: italic;
 	}
 
 	.value:first-child {

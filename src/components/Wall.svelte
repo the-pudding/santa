@@ -12,7 +12,6 @@
 		belief: beliefData
 	};
 
-	const NUDGE = 64;
 	let data = $derived(dataMap[id]);
 	let smaller = $derived(["percent", "others", "belief"].includes(id));
 	// let maxScale = $derived(["percent", "others"].includes(id) ? 0.25 : 0.25);
@@ -32,21 +31,24 @@
 	role={alt ? "img" : undefined}
 	aria-label={alt || undefined}
 	aria-hidden={alt ? undefined : "true"}
-	style="--gap: {NUDGE}px;"
 >
 	{#each data as item}
 		{@const src = `assets/images/${id}/${item.id}.jpg`}
-		<!-- 3 consts for random x,y,r nudging -->
-		{@const nx = Math.random() * NUDGE - NUDGE}
-		{@const ny = (Math.random() * NUDGE) / 4 - NUDGE / 4}
-		{@const r = Math.random() * 6 - 3}
-		{@const s = 0.75 + Math.random() * maxScale}
+		<!-- random x,y,r nudging; the 0–1 jitter values are seeded in +page.server.js
+		     so server and browser render identical positions (no jump on hydration).
+		     The x/y jitter is scaled by --gap in CSS, so the nudge shrinks with the gap on mobile. -->
+		{@const r = item.jitterRotate * 6 - 3}
+		{@const s = 0.75 + item.jitterScale * maxScale}
+		<!-- width/height (read at build time) let the browser reserve each clipping's
+		     space before it lazy-loads, so the columns don't re-flow while scrolling -->
 		<img
 			{src}
+			width={item.w}
+			height={item.h}
 			alt=""
 			loading="lazy"
 			decoding="async"
-			style="--r: {r}deg; --nx: {nx}px; --ny: {ny}px; --s: {s}"
+			style="--r: {r}deg; --jitter-x: {item.jitterX}; --jitter-y: {item.jitterY}; --s: {s}"
 		/>
 	{/each}
 </div>
@@ -57,7 +59,10 @@
 	   Note: columns fill top-to-bottom, so source order reads DOWN column 1, then column 2… */
 	/* @HUMAN: [Mobile] 2 columns on phones, 3 on tablets, 5 on desktop; adjust breakpoints to taste. */
 	.c {
-		column-count: 2;
+		/* column gap AND the max random nudge distance for each clipping.
+		   @HUMAN: [Mobile] smaller on phones so the narrow columns don't get crowded. */
+		--gap: 1rem;
+		column-count: 3;
 		column-gap: var(--gap);
 		padding: 2rem var(--gap) 4rem;
 		max-width: var(--max-view-width);
@@ -71,14 +76,22 @@
 	img {
 		display: block;
 		width: 100%;
+		/* keeps the aspect ratio from the width/height attributes when width is 100% */
+		height: auto;
 		margin-bottom: calc(var(--gap) / 4);
 		break-inside: avoid;
 		filter: drop-shadow(0.15rem 0.15rem 0.2rem rgba(0, 0, 0, 0.5));
-		transform: rotate(var(--r)) translate(var(--nx), var(--ny));
+		/* shift left by up to one gap, and up by up to a quarter gap */
+		transform: rotate(var(--r))
+			translate(
+				calc((var(--jitter-x) - 1) * var(--gap)),
+				calc((var(--jitter-y) - 1) * var(--gap) / 4)
+			);
 	}
 
-	@media screen and (min-width: 700px) {
+	@media screen and (min-width: 800px) {
 		.c {
+			--gap: 4rem;
 			column-count: 3;
 		}
 

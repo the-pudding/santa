@@ -225,8 +225,8 @@ ol, ul {
 	white-space: nowrap; 
 	width: 1px;
 }
-
-/* .text-outline {
+/* 
+.text-outline {
 	--stroke-width: 1px;
 	--stroke-width-n: calc(var(--stroke-width) * -1);
 	text-shadow: var(--stroke-width-n) var(--stroke-width-n) 0 var(--color-text-outline, #fff),
@@ -239,9 +239,9 @@ ol, ul {
 		var(--stroke-width-n) 0 0 var(--color-text-outline, #fff); 
 } */
 .text-outline{
-	-webkit-text-stroke: 5px #FFF;
-	paint-order: stroke fill; /* Pushes the stroke behind the text for a clean outer outline */
-
+	-webkit-text-stroke: 5px var(--color-bg);
+	paint-order: stroke fill;
+	font-weight: bold;
 }
 
 /* desktop (mouse-enabled device) */

@@ -47,11 +47,23 @@
 	<div class="pause">
 		<Button variant="secondary" size="sm" onclick={() => (paused = !paused)}>
 			{#if paused}
-				<svg viewBox="0 0 24 24" width="25" height="25" fill="currentColor" aria-hidden="true">
+				<svg
+					viewBox="0 0 24 24"
+					width="25"
+					height="25"
+					fill="currentColor"
+					aria-hidden="true"
+				>
 					<path d="M8 5v14l11-7z" />
 				</svg>
 			{:else}
-				<svg viewBox="0 0 24 24" width="25" height="25" fill="currentColor" aria-hidden="true">
+				<svg
+					viewBox="0 0 24 24"
+					width="25"
+					height="25"
+					fill="currentColor"
+					aria-hidden="true"
+				>
 					<path d="M7 5h3v14H7zM14 5h3v14h-3z" />
 				</svg>
 			{/if}
@@ -126,7 +138,7 @@
 
 	.sleigh {
 		display: block;
-		width: 50%;
+		width: 33%;
 		max-width: 30rem;
 		/* start fully off-screen left (its own width to the left of the track) */
 		translate: -100% 0;
@@ -142,8 +154,8 @@
 	/* above the front trees (later in the DOM) */
 	.pause {
 		position: absolute;
-		top: 2rem;
-		right: 2rem;
+		top: 1rem;
+		right: 1rem;
 		z-index: var(--z-top);
 	}
 
@@ -180,6 +192,12 @@
 		.sleigh {
 			translate: none;
 			margin-inline: auto;
+		}
+	}
+
+	@media (min-width: 960px) {
+		.sleigh {
+			width: 50%;
 		}
 	}
 </style>

@@ -16,7 +16,7 @@
 		<Switch.Thumb />
 	</Switch.Root>
 	{#if labelText}
-		<Label.Root for={id} class="">{labelText}</Label.Root>
+		<Label.Root for={id} class="text-outline">{labelText}</Label.Root>
 	{/if}
 </div>
 

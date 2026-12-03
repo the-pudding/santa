@@ -147,7 +147,7 @@
 					{/each}
 				</tr>
 			</thead>
-			{#each groups as group (group.title)}
+			{#each groups as group, groupIndex (group.title)}
 				<tbody>
 					{#if group.title}
 						<tr>
@@ -156,18 +156,21 @@
 							</th>
 						</tr>
 					{/if}
-					{#each group.rows as row (row.label)}
+					{#each group.rows as row, rowIndex (row.label)}
 						<tr>
 							<th scope="row" class="row">{row.label}</th>
 							{#each row.values as value, i}
 								{@const column = columns[i]}
 								{@const fill = cellColor(value, column)}
+								<!-- only the very first cell shows its unit visibly ("12%"), so readers
+								     learn the unit once without cluttering every cell -->
+								{@const showUnit = groupIndex === 0 && rowIndex === 0 && i === 0}
 								<td
 									style:background-color={fill}
 									class:light-text={needsLightText(fill)}
 								>
 									{column.format ? column.format(value) : Math.round(value)}<span
-										class="sr-only">{column.unit ?? "%"}</span
+										class:sr-only={!showUnit}>{column.unit ?? "%"}</span
 									>
 								</td>
 							{/each}
