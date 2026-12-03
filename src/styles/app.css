@@ -119,9 +119,16 @@ main p {
 .live {
 	display: block;
 	border-left: 4px solid var(--color-primary);
+	font-family: var(--font-form);
 	color: var(--color-primary);
 	line-height: 1.125;
 	padding-left: 0.5em;
+	margin: 1rem auto;
+}
+.live a{
+	color: var(--color-primary);
+	text-decoration-color: var(--color-primary);
+	font-weight: bold;
 }
 
 @media screen and (min-width: 1000px) {
