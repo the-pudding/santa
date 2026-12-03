@@ -617,7 +617,9 @@
 			min-height: 100svh;
 			/* transparent gap that the page-long stripe (.c::before) shows through */
 			border-left: var(--stripe-width) solid transparent;
-			background: var(--color-bg-green) padding-box;
+			/* background: var(--color-bg-green) padding-box; */
+			background: var(--color-bg-red-dark) padding-box;
+
 			overflow: hidden;
 			position: relative;
 			/* box-shadow: -4px 0 4px -4px rgba(0, 0, 0, 0.3); */
@@ -647,13 +649,13 @@
 		.grain:before{
 			content: "";
 			mix-blend-mode: overlay;
-			opacity: .35;
+			opacity: .2;
 			background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.5' intercept='-.75'/%3E%3CfeFuncG type='linear' slope='2.5' intercept='-.75'/%3E%3CfeFuncB type='linear' slope='2.5' intercept='-.75'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 			background-repeat: repeat;
-			background-size: 200px;
-			animation: 1s step-end infinite animate-grain;
+			background-size: 150px;
+			/* animation: 1s step-end infinite animate-grain; */
 			position: absolute;
-			inset: -200px;
+			inset: -150px;
 		}
 		@keyframes animate-grain {
 			0% {
