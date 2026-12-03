@@ -67,8 +67,8 @@
 	// Scales crops fluidly with viewport width: 0.25× at ≤1200px up to 0.45× at ≥2000px,
 	// linear in between (matches the old 1600/1800 breakpoints exactly, minus the jumps).
 	// @HUMAN: [Design] Tweak the min/max scale or width range to taste.
-	const CROP_SCALE_MIN = 0.25;
-	const CROP_SCALE_MAX = 0.5;
+	const CROP_SCALE_MIN = 0.5;
+	const CROP_SCALE_MAX = 1;
 	const CROP_WIDTH_MIN = 1200;
 	const CROP_WIDTH_MAX = 2000;
 	let cropScale = $derived.by(() => {
@@ -290,7 +290,7 @@
 	.controls :global(.bits-switch) {
 		padding: 0.5rem 1rem;
 	}
-	.section{
+	.section {
 		display: flex;
 		flex-direction: column;
 	}
@@ -339,11 +339,11 @@
 		padding-left: 1rem;
 		border-left: 0.25rem solid var(--color-primary);
 	}
-	.text{
+	.text {
 		padding: 1rem 12px;
 	}
 
-	#anatomy .text{
+	#anatomy .text {
 		padding-top: 4rem;
 	}
 
@@ -554,25 +554,24 @@
 
 			/* 1. Gentle horizontal lighting */
 			background: linear-gradient(
-			90deg,
-			rgba(255, 255, 255, 0.2) 0%,
-			rgba(255, 255, 255, 0.05) 35%,
-			rgba(0, 0, 0, 0) 65%,
-			rgba(0, 0, 0, 0.12) 100%
+				90deg,
+				rgba(255, 255, 255, 0.2) 0%,
+				rgba(255, 255, 255, 0.05) 35%,
+				rgba(0, 0, 0, 0) 65%,
+				rgba(0, 0, 0, 0.12) 100%
 			);
 
 			/* 2. Softened edge bevels */
-			box-shadow: 
-			inset 1px 0 1px rgba(255, 255, 255, 0.25),
-			inset -1px 0 1px rgba(0, 0, 0, 0.15);
+			box-shadow:
+				inset 1px 0 1px rgba(255, 255, 255, 0.25),
+				inset -1px 0 1px rgba(0, 0, 0, 0.15);
 		}
-
 
 		.controls :global(.bits-switch) {
 			padding: var(--text-pad);
 		}
 
-		.section{
+		.section {
 			flex-direction: row;
 		}
 
@@ -605,7 +604,7 @@
 			margin-inline: 0;
 		}
 
-		details{
+		details {
 			font-size: var(--14px);
 		}
 		.transcripts {
@@ -624,7 +623,7 @@
 			position: relative;
 			/* box-shadow: -4px 0 4px -4px rgba(0, 0, 0, 0.3); */
 		}
-		.view:after{
+		.view:after {
 			content: "";
 			position: absolute;
 			inset: 0; /* Stretches the overlay to match the parent's exact dimensions */
@@ -637,7 +636,7 @@
 			min-height: 100svh;
 		}
 
-		.grain{
+		.grain {
 			pointer-events: none;
 			position: absolute;
 			overflow: clip;
@@ -646,10 +645,10 @@
 			top: 0;
 			left: 0;
 		}
-		.grain:before{
+		.grain:before {
 			content: "";
 			mix-blend-mode: overlay;
-			opacity: .2;
+			opacity: 0.2;
 			background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.5' intercept='-.75'/%3E%3CfeFuncG type='linear' slope='2.5' intercept='-.75'/%3E%3CfeFuncB type='linear' slope='2.5' intercept='-.75'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 			background-repeat: repeat;
 			background-size: 150px;
@@ -659,33 +658,33 @@
 		}
 		@keyframes animate-grain {
 			0% {
-				transform:translate(0)
+				transform: translate(0);
 			}
 			12.5% {
-				transform:translate(-37px,23px)
+				transform: translate(-37px, 23px);
 			}
 			25% {
-				transform:translate(61px,-89px)
+				transform: translate(61px, -89px);
 			}
 			37.5% {
-				transform:translate(-113px,47px)
+				transform: translate(-113px, 47px);
 			}
 			50% {
-				transform:translate(17px,131px)
+				transform: translate(17px, 131px);
 			}
 			62.5% {
-				transform:translate(97px,-11px)
+				transform: translate(97px, -11px);
 			}
 			75% {
-				transform:translate(-71px,-127px)
+				transform: translate(-71px, -127px);
 			}
 			87.5% {
-				transform:translate(143px,79px)
+				transform: translate(143px, 79px);
 			}
 		}
 
 		#anatomy .text,
-		#anatomy .view{
+		#anatomy .view {
 			padding-top: 4rem;
 		}
 	}
