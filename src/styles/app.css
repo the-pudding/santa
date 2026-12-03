@@ -32,6 +32,8 @@
 	
 	--color-bg: var(--color-cream);
 	--color-bg-red: var(--color-xmas-red-light);
+	/* --color-bg-red-dark: var(--color-xmas-red-light); */
+	--color-bg-red-dark: #b84747;
 	--color-bg-green: var(--color-xmas-red-light);
 	--color-fg: var(--color-gray-1000);
 	--color-fg-light: var(--color-gray-600);
@@ -112,22 +114,41 @@ figcaption {
 }
 
 main p {
-	font-size: var(--16px);
+	font-size: var(--18px);
 	margin: 0 auto 1em auto;
 }
 
 .live {
 	display: block;
 	border-left: 4px solid var(--color-primary);
+	font-family: var(--font-form);
 	color: var(--color-primary);
 	line-height: 1.125;
 	padding-left: 0.5em;
+	margin: 1rem auto;
+}
+.live a{
+	color: var(--color-primary);
+	text-decoration-color: var(--color-primary);
+	font-weight: bold;
 }
 
-@media screen and (min-width: 1000px) {
-	main p {
-		font-size: var(--18px);
-	}
+.bits-switch [data-switch-root]{
+	background: var(--color-xmas-red);
+	border: 2px solid #FFF;
+	padding: 4px 2px;
+}
+.bits-switch [data-switch-root][data-state="checked"]{
+	background: var(--color-xmas-green);
+}
+.bits-button[data-button-root][data-variant="secondary"]{
+	--bg: var(--color-xmas-red);
+	border: 3px solid #FFF;
+	padding: 0.375rem 0.5rem;
+	opacity: 0.8;
+}
+.paused .bits-button[data-button-root][data-variant="secondary"]{
+	--bg: var(--color-xmas-green);
 }
 
 @media screen and (min-width: 1400px) {

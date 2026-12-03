@@ -264,6 +264,7 @@
 				{:else}
 					<mark>{view}</mark>
 				{/if}
+				<div class="grain"></div>
 			</div>
 		</div>
 
@@ -289,16 +290,24 @@
 	.controls :global(.bits-switch) {
 		padding: 0.5rem 1rem;
 	}
+	.section{
+		display: flex;
+		flex-direction: column;
+	}
+	/* Mobile: Move illo above h1 */
+	.section:first-child .view {
+		order: -1;
+	}
 
 	/* @HUMAN: [Design] first-pass styling for the transcript list */
 	.transcripts {
 		flex: 1;
-		margin: 2rem 0;
+		margin: 1rem 0;
 	}
 
 	details {
 		font-family: var(--font-form);
-		font-size: var(--14px);
+		font-size: var(--12px);
 		overflow-y: auto;
 	}
 
@@ -306,6 +315,7 @@
 		cursor: pointer;
 		/* comfortable hit area (WCAG 2.5.8) */
 		padding: 0.5rem 0;
+		color: var(--color-focus);
 	}
 
 	/* reset.css only styles focus on buttons/links/inputs */
@@ -329,6 +339,13 @@
 		padding-left: 1rem;
 		border-left: 0.25rem solid var(--color-primary);
 	}
+	.text{
+		padding: 1rem 12px;
+	}
+
+	#anatomy .text{
+		padding-top: 4rem;
+	}
 
 	/* plain unblurred letter ("regular" in letters.csv), centered in its view */
 	.view.centered {
@@ -350,10 +367,11 @@
 		align-self: flex-start;
 		/* backstop: if both caps ever bind, letterbox instead of squishing */
 		object-fit: contain;
-		filter: drop-shadow(0.25rem 0.25rem 0.375rem rgba(0, 0, 0, 0.25));
+		filter: drop-shadow(0.25rem 0.25rem 0.375rem rgba(0, 0, 0, 0.5));
 	}
 
 	.stage {
+		z-index: 2;
 		overflow: hidden;
 		position: relative;
 		/* top offset of the letter layers (see .layer-inner) */
@@ -407,7 +425,7 @@
 		/* @HUMAN: [Design] placeholder color; pick something close to the average paper tone */
 		background: var(--color-gray-50);
 		/* @HUMAN: [Perf] testing drop-shadow vs. the old box-shadow: 0 0 1rem rgba(0, 0, 0, 0.5) */
-		filter: drop-shadow(0.25rem 0.25rem 0.375rem rgba(0, 0, 0, 0.25));
+		filter: drop-shadow(0.25rem 0.25rem 0.375rem rgba(0, 0, 0, 0.5));
 	}
 
 	/* red tint over the blurred letter: a brand-red layer multiplied onto the image,
@@ -485,7 +503,7 @@
 	/* @HUMAN: [Design] caption type is a first pass — overrides the global uppercase figcaption. */
 	.crop figcaption {
 		margin: 0;
-		padding: 0.25rem 0.5rem;
+		padding: 0.5rem;
 		font-family: var(--font-form);
 		font-size: var(--14px);
 		line-height: 1.125;
@@ -524,12 +542,45 @@
 			);
 			pointer-events: none;
 		}
+		.c::before {
+			content: "";
+			position: absolute;
+			top: 0;
+			bottom: 0;
+			left: var(--text-w);
+			width: var(--stripe-width);
+			z-index: 1;
+			pointer-events: none;
 
-		.section {
-			display: flex;
+			/* 1. Gentle horizontal lighting */
+			background: linear-gradient(
+			90deg,
+			rgba(255, 255, 255, 0.2) 0%,
+			rgba(255, 255, 255, 0.05) 35%,
+			rgba(0, 0, 0, 0) 65%,
+			rgba(0, 0, 0, 0.12) 100%
+			);
+
+			/* 2. Softened edge bevels */
+			box-shadow: 
+			inset 1px 0 1px rgba(255, 255, 255, 0.25),
+			inset -1px 0 1px rgba(0, 0, 0, 0.15);
 		}
 
+
+		.controls :global(.bits-switch) {
+			padding: var(--text-pad);
+		}
+
+		.section{
+			flex-direction: row;
+		}
+
+		.section:first-child .view {
+			order: 0;
+		}
 		.text {
+			z-index: 3;
 			display: flex;
 			flex-direction: column;
 			width: var(--text-w);
@@ -554,17 +605,88 @@
 			margin-inline: 0;
 		}
 
+		details{
+			font-size: var(--14px);
+		}
+		.transcripts {
+			margin: 2rem 0;
+		}
+
 		.view {
 			flex: 1;
 			min-height: 100svh;
 			/* transparent gap that the page-long stripe (.c::before) shows through */
 			border-left: var(--stripe-width) solid transparent;
-			background: var(--color-bg-green) padding-box;
+			/* background: var(--color-bg-green) padding-box; */
+			background: var(--color-bg-red-dark) padding-box;
+
 			overflow: hidden;
+			position: relative;
+			/* box-shadow: -4px 0 4px -4px rgba(0, 0, 0, 0.3); */
+		}
+		.view:after{
+			content: "";
+			position: absolute;
+			inset: 0; /* Stretches the overlay to match the parent's exact dimensions */
+			box-shadow: inset 10px 0 8px -8px rgba(0, 0, 0, 0.5);
+			pointer-events: none; /* Crucial: allows users to click/select elements underneath */
+			z-index: 10; /* Ensures it sits above child elements */
 		}
 
 		.stage {
 			min-height: 100svh;
+		}
+
+		.grain{
+			pointer-events: none;
+			position: absolute;
+			overflow: clip;
+			width: 100%;
+			height: 100%;
+			top: 0;
+			left: 0;
+		}
+		.grain:before{
+			content: "";
+			mix-blend-mode: overlay;
+			opacity: .2;
+			background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.5' intercept='-.75'/%3E%3CfeFuncG type='linear' slope='2.5' intercept='-.75'/%3E%3CfeFuncB type='linear' slope='2.5' intercept='-.75'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+			background-repeat: repeat;
+			background-size: 150px;
+			/* animation: 1s step-end infinite animate-grain; */
+			position: absolute;
+			inset: -150px;
+		}
+		@keyframes animate-grain {
+			0% {
+				transform:translate(0)
+			}
+			12.5% {
+				transform:translate(-37px,23px)
+			}
+			25% {
+				transform:translate(61px,-89px)
+			}
+			37.5% {
+				transform:translate(-113px,47px)
+			}
+			50% {
+				transform:translate(17px,131px)
+			}
+			62.5% {
+				transform:translate(97px,-11px)
+			}
+			75% {
+				transform:translate(-71px,-127px)
+			}
+			87.5% {
+				transform:translate(143px,79px)
+			}
+		}
+
+		#anatomy .text,
+		#anatomy .view{
+			padding-top: 4rem;
 		}
 	}
 </style>

@@ -73,7 +73,7 @@
 		width: 100%;
 		margin-bottom: calc(var(--gap) / 4);
 		break-inside: avoid;
-		filter: drop-shadow(0 0 0.25rem rgba(0, 0, 0, 0.25));
+		filter: drop-shadow(0.15rem 0.15rem 0.2rem rgba(0, 0, 0, 0.5));
 		transform: rotate(var(--r)) translate(var(--nx), var(--ny));
 	}
 

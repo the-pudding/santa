@@ -33,6 +33,16 @@
 </figure>
 
 <style>
+	figure{
+		margin: 2rem 0;
+	}
+
+	figcaption {
+		font-size: var(--14px);
+		line-height: 1.125;
+		font-weight: bold;
+	}
+	
 	.chart {
 		display: flex;
 		flex-wrap: wrap;
@@ -69,4 +79,5 @@
 		/* padding: 0.25rem; */
 		font-size: var(--12px);
 	}
+
 </style>
