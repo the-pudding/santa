@@ -525,6 +525,10 @@
 			pointer-events: none;
 		}
 
+		.controls :global(.bits-switch) {
+			padding: var(--text-pad);
+		}
+
 		.section {
 			display: flex;
 		}
