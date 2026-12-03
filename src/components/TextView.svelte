@@ -664,7 +664,7 @@
 			background: var(--color-bg);
 			/* box-shadow, not filter: drop-shadow — a filter on a transformed box rasterizes it as
 			   one layer that browsers (esp. Safari) don't always repaint when the caption changes. */
-			box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.5);
+			box-shadow: 0 0 1rem 1rem rgba(255, 255, 255, 1);
 			border: 0.25rem solid var(--color-primary);
 			border-radius: var(--radius-sm);
 		}
