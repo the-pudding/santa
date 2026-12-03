@@ -131,6 +131,16 @@ main p {
 	font-weight: bold;
 }
 
+.bits-switch [data-switch-root]{
+	background: var(--color-xmas-red);
+	border: 2px solid #FFF;
+	padding: 4px 2px;
+}
+.bits-switch [data-switch-root][data-state="checked"]{
+	background: var(--color-xmas-green);
+}
+
+
 @media screen and (min-width: 1000px) {
 	main p {
 		font-size: var(--18px);
