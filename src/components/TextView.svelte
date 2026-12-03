@@ -570,5 +570,10 @@
 		.stage {
 			min-height: 100svh;
 		}
+
+		#anatomy .text,
+		#anatomy .view{
+			padding-top: 4rem;
+		}
 	}
 </style>
