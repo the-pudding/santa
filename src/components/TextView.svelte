@@ -547,7 +547,7 @@
 		height: auto;
 		border: 0.125rem solid var(--color-primary);
 		border-radius: var(--radius-sm);
-		box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.5);
+		/* box-shadow: 0 0 0.5rem rgba(255, 255, 255, 0.5); */
 	}
 
 	/* @HUMAN: [Design] caption type is a first pass — overrides the global uppercase figcaption. */
@@ -648,6 +648,9 @@
 			transform: rotate(var(--r)) translateX(-50%);
 			margin-top: var(--y);
 			margin-left: var(--x);
+			/* undo the carousel's justify-self: center. Browsers also apply it to absolutely
+			   positioned boxes, which would pull every letter toward the middle of the layer */
+			justify-self: auto;
 			/* full, uncut letter on desktop */
 			aspect-ratio: var(--aspect);
 			container-type: normal;
@@ -664,7 +667,7 @@
 			background: var(--color-bg);
 			/* box-shadow, not filter: drop-shadow — a filter on a transformed box rasterizes it as
 			   one layer that browsers (esp. Safari) don't always repaint when the caption changes. */
-			box-shadow: 0 0 1rem 1rem rgba(255, 255, 255, 1);
+			box-shadow: 0 0 0.5rem 0.5rem rgba(255, 255, 255, 1);
 			border: 0.25rem solid var(--color-primary);
 			border-radius: var(--radius-sm);
 		}
