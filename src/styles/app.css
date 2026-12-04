@@ -135,6 +135,14 @@ main p {
 	font-weight: bold;
 }
 
+#method p {
+	font-size: var(--14px);
+}
+
+#method .text, #method .view {
+	min-height: 67svh !important;
+}
+
 .bits-switch [data-switch-root]{
 	background: var(--color-xmas-red);
 	border: 2px solid #FFF;
@@ -156,6 +164,10 @@ main p {
 @media screen and (min-width: 1400px) {
 	main p {
 		font-size: var(--20px);
+	}
+
+	#method p {
+		font-size: var(--16px);
 	}
 }
 

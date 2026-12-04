@@ -7,6 +7,7 @@
 	import Nice from "$components/charts/Nice.svelte";
 	import Wall from "$components/Wall.svelte";
 	import Doodles from "$components/Doodles.svelte";
+	import Method from "$components/Method.svelte";
 	import ItemsByAge from "$components/charts/ItemsByAge.svelte";
 	import ItemsByGender from "$components/charts/ItemsByGender.svelte";
 	import HedgesByAge from "$components/charts/HedgesByAge.svelte";
@@ -380,7 +381,11 @@
 				{/if}
 			</div>
 
-			<div class="view" class:centered={regularLetter}>
+			<div
+				class="view"
+				class:centered={regularLetter}
+				class:bottom={view === "Method"}
+			>
 				{#if sectionLetters}
 					{@render letters(sectionLetters)}
 				{:else if regularLetter}
@@ -403,6 +408,8 @@
 				{:else if text[0].type === "h1"}
 					<Animation></Animation>
 					<div class="extra-paper"></div>
+				{:else if view === "Method"}
+					<Method alt={viewAlt}></Method>
 				{/if}
 				<div class="grain"></div>
 			</div>
@@ -502,6 +509,15 @@
 		/* align-items: center; */
 		justify-content: center;
 		padding: 2rem 1rem;
+	}
+
+	/* view content pinned to the bottom and centered (e.g. Method's chimney);
+	   .grain is absolutely positioned, so the flex layout ignores it */
+	.view.bottom {
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		align-items: center;
 	}
 
 	/* @HUMAN: [Design] size cap for the plain letter; tweak to taste */

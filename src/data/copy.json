@@ -319,7 +319,9 @@
               "value": "P.S. There were doodles. Lots and lots of doodles."
             }
           ],
-          "view": "Doodles"
+          "view": "Doodles",
+          "viewAlt": "A collection of doodles from the letters containing Christmas trees, Santas, and snowmen arranged in a collage.",
+          "id": "doodle"
         },
         {
           "text": [
@@ -339,7 +341,10 @@
               "type": "text",
               "value": "Ages are what the letter states (if present) or using the average school age if only a grade was provided. About 73% of letters included an age. For what kids asked for and how they asked, I analyzed about 18,000 letters from writers 6+, leaving out letters that were likely written by an adult or that listed wishes for multiple kids. Gender was counted only when a letter explicitly mentioned it (nearly 5,000 letters), not inferred from names."
             }
-          ]
+          ],
+          "id": "method",
+          "view": "Method",
+          "viewAlt": "Tk"
         }
       ]
     }
