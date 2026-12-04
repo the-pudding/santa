@@ -245,6 +245,8 @@
 									loading="lazy"
 									decoding="async"
 								/>
+								<!-- matches the same number in the text panel's quote list -->
+								<span class="crop-number">{index + 1}</span>
 								<!-- always rendered: mobile always shows it (below the letter);
 								     desktop hides it unless the captions toggle is on -->
 								<figcaption class:toggled-off={!showTranscripts}>
@@ -358,12 +360,21 @@
 					<div class="transcripts">
 						<details>
 							<summary>{transcriptsSummary(transcriptLetters.length)}</summary>
-							<ul>
-								{#each transcriptLetters as letter (letter.id)}
+							<!-- numbered to match the badge on each crop (crop sections only; a single
+							     plain letter has no crop to match). The badge text is the number screen
+							     readers hear; role="list" because Safari drops list semantics when
+							     list-style is none. -->
+							<ol role="list">
+								{#each transcriptLetters as letter, index (letter.id)}
 									<!-- @HUMAN: [Copy] consider adding the writer's age (letter.age) here and on the caption. -->
-									<li><blockquote>{@html letter.text}</blockquote></li>
+									<li>
+										{#if sectionLetters}
+											<span class="crop-number">{index + 1}</span>
+										{/if}
+										<blockquote>{@html letter.text}</blockquote>
+									</li>
 								{/each}
-							</ul>
+							</ol>
 						</details>
 					</div>
 				{/if}
@@ -392,8 +403,6 @@
 				{:else if text[0].type === "h1"}
 					<Animation></Animation>
 					<div class="extra-paper"></div>
-				{:else}
-					<mark>{view}</mark>
 				{/if}
 				<div class="grain"></div>
 			</div>
@@ -455,10 +464,17 @@
 		outline-offset: 2px;
 	}
 
-	details ul {
+	details ol {
 		list-style: none;
 		padding: 0;
 		margin: 0.5rem 0 0;
+	}
+
+	/* badge (when there is one) beside the quote, top-aligned */
+	details li {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.5rem;
 	}
 
 	details li + li {
@@ -466,6 +482,7 @@
 	}
 
 	details blockquote {
+		flex: 1;
 		margin: 0;
 		padding: 0.5em 1em;
 		background: var(--color-xmas-cream);
@@ -589,6 +606,34 @@
 		/* box-shadow: 0 0 0.5rem rgba(255, 255, 255, 0.5); */
 	}
 
+	/* Small number badge: on each crop's top-left corner, and beside the matching quote
+	   in the text panel's list. @HUMAN: [Design] badge size/colors are a first pass. */
+	.crop-number {
+		display: inline-flex;
+		display: none;
+		justify-content: center;
+		align-items: center;
+		flex-shrink: 0;
+		min-width: 1.5em;
+		height: 1.5em;
+		padding-inline: 0.25em;
+		font-family: var(--font-form);
+		font-size: var(--12px);
+		font-variant-numeric: tabular-nums;
+		line-height: 1;
+		background: var(--color-primary);
+		color: var(--color-bg);
+	}
+
+	/* on the crop: pinned to its top-left corner (same top/left as the crop image on
+	   mobile, where the figure's box is flattened; desktop resets this below) */
+	.crop .crop-number {
+		position: absolute;
+		top: var(--cy-w);
+		left: var(--cx);
+		z-index: 1;
+	}
+
 	/* @HUMAN: [Design] caption type is a first pass — overrides the global uppercase figcaption. */
 	.crop figcaption {
 		position: absolute;
@@ -709,6 +754,12 @@
 			box-shadow: 0 0 0.5rem 0.5rem rgba(255, 255, 255, 1);
 			border: 0.25rem solid var(--color-primary);
 			/* border-radius: var(--radius-sm); */
+		}
+
+		/* .crop is a real positioned box here, so the badge sits in its own corner */
+		.crop .crop-number {
+			top: 0;
+			left: 0;
 		}
 
 		.crop img {
@@ -835,7 +886,7 @@
 			overflow-y: visible;
 		}
 		.section:nth-last-child(2) .view {
-			background: var(--color-bg-red);
+			background: var(--color-white);
 			overflow-x: clip;
 			overflow-y: visible;
 		}
@@ -920,7 +971,7 @@
 			box-shadow: 0 4px 4px rgba(0, 0, 0, 0.5);
 		}
 		.extra-paper.doodles {
-			transform: rotate(-1deg);
+			transform: rotate(-0.5deg);
 			z-index: 0;
 		}
 		.extra-paper.doodles.top {
