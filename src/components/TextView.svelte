@@ -467,8 +467,9 @@
 
 	details blockquote {
 		margin: 0;
-		padding-left: 1rem;
-		border-left: 0.25rem solid var(--color-primary);
+		padding: 0.5em 1em;
+		background: var(--color-xmas-cream);
+		/* border-left: 0.25rem solid var(--color-primary); */
 	}
 	.text {
 		padding: 1rem;
@@ -582,7 +583,7 @@
 		/* aspect ratio from the width/height attributes, so it covers exactly cw × ch */
 		height: auto;
 		border: 0.125rem solid var(--color-primary);
-		border-radius: var(--radius-sm);
+		/* border-radius: var(--radius-sm); */
 		/* box-shadow: 0 0 0.5rem rgba(255, 255, 255, 0.5); */
 	}
 
@@ -612,7 +613,7 @@
 		text-transform: none;
 		/* background: var(--color-xmas-red); */
 		/* color: var(--color-bg); */
-		border-radius: var(--radius-sm);
+		/* border-radius: var(--radius-sm); */
 		border: 0.125rem solid var(--color-primary);
 	}
 
@@ -705,7 +706,7 @@
 			   one layer that browsers (esp. Safari) don't always repaint when the caption changes. */
 			box-shadow: 0 0 0.5rem 0.5rem rgba(255, 255, 255, 1);
 			border: 0.25rem solid var(--color-primary);
-			border-radius: var(--radius-sm);
+			/* border-radius: var(--radius-sm); */
 		}
 
 		.crop img {
@@ -745,7 +746,7 @@
 
 		.crop:hover {
 			scale: var(--crop-hover-scale);
-			transition-delay: 50ms;
+			transition-delay: 150ms;
 		}
 
 		/* each letter is its own stacking context, so lift the whole hovered letter above
