@@ -7,8 +7,6 @@
 	const copy = getContext("copy");
 	const { body } = copy;
 	const content = body.find((d) => d.section === "story")?.content;
-	const introContent = body.find((d) => d.section === "intro")?.content;
-	// const data = getContext("data");
 </script>
 
 <section id="story">
@@ -16,5 +14,5 @@
 </section>
 
 <svelte:boundary onerror={(e) => console.error(e)}>
-	<!-- <Footer recirc={true} /> -->
+	<Footer recirc={true} />
 </svelte:boundary>

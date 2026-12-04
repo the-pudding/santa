@@ -163,13 +163,15 @@
 
 <style>
 	footer {
-		margin-top: 100px;
+		padding-top: 4rem;
+		background: var(--color-xmas-cream);
+		padding-bottom: 4rem;
 	}
 
 	.c {
 		max-width: calc(var(--width-column-wide, 1280px) - var(--margin, 16px) * 2);
 		padding: 16px;
-		margin: 32px auto 100px auto;
+		margin: 32px auto 0 auto;
 		font-family: var(--font-sans);
 	}
 
