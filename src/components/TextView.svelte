@@ -499,7 +499,8 @@
 		align-self: flex-start;
 		/* backstop: if both caps ever bind, letterbox instead of squishing */
 		object-fit: contain;
-		filter: drop-shadow(0.25rem 0.25rem 0.375rem rgba(0, 0, 0, 0.5));
+		/* filter: drop-shadow(0.25rem 0.25rem 0.375rem rgba(0, 0, 0, 0.5)); */
+		box-shadow: 0.25rem 0.25rem 0.375rem rgba(0, 0, 0, 0.5);
 	}
 
 	/* Mobile-first: by default the letters are a carousel, one letter at a time, still
@@ -562,7 +563,8 @@
 		object-fit: cover;
 		object-position: top;
 		/* @HUMAN: [Perf] testing drop-shadow vs. the old box-shadow: 0 0 1rem rgba(0, 0, 0, 0.5) */
-		filter: drop-shadow(0.25rem 0.25rem 0.375rem rgba(0, 0, 0, 0.5));
+		/* filter: drop-shadow(0.25rem 0.25rem 0.375rem rgba(0, 0, 0, 0.5)); */
+		box-shadow: 0.25rem 0.25rem 0.375rem rgba(0, 0, 0, 0.5);
 	}
 
 	/* the figure's box disappears so the crop and caption position against .letter:

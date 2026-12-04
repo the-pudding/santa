@@ -9,7 +9,7 @@
 	font-size: inherit;
 	outline: none;
 	text-decoration: none;
-	border-radius: var(--radius-md);
+	border-radius: 0;
 	font-family: var(--font-form);
 	transition: transform 0.25s ease, background 0.25s ease;
 }
