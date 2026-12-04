@@ -55,6 +55,39 @@
 	// @HUMAN: [Mobile] 1.5 currently trims 2 letters (…148003030 at 2.03, …2026 at 1.71).
 	const MOBILE_MAX_ASPECT = 1.33;
 
+	// EXPERIMENTAL desktop hover zoom on crops (see the matching CSS block).
+	// @HUMAN: [Design] zoom amount; also feeds the keep-on-screen math below.
+	const CROP_HOVER_SCALE = 1.5;
+
+	// Picks which edge a crop zooms FROM so the enlarged crop stays inside the stage.
+	// A crop normally grows from its center; if that would push it past the left/right
+	// (or top/bottom) edge, it grows from that edge instead, i.e. away from it.
+	// Works in desktop layer units, % of the layer width (margin-top % is width-based too),
+	// and ignores each letter's small tilt (±4°), so corner crops may still clip a few px.
+	function cropZoomOrigin(letter, stageRatio) {
+		const { x, y, s, cx, cy, cw, ch, letterW, letterH } = letter;
+		const letterWidth = s * LETTER_SCALE;
+		const letterHeight = (letterWidth * letterH) / letterW;
+		const cropLeft = x - letterWidth / 2 + (cx / 100) * letterWidth;
+		const cropWidth = (cw / 100) * letterWidth;
+		const cropTop = y + (cy / 100) * letterHeight;
+		const cropHeight = (ch / 100) * letterHeight;
+		// how far each side grows when scaling from the center
+		const growX = ((CROP_HOVER_SCALE - 1) * cropWidth) / 2;
+		const growY = ((CROP_HOVER_SCALE - 1) * cropHeight) / 2;
+
+		let originX = "center";
+		if (cropLeft - growX < 0) originX = "left";
+		else if (cropLeft + cropWidth + growX > 100) originX = "right";
+
+		let originY = "center";
+		if (cropTop - growY < 0) originY = "top";
+		else if (cropTop + cropHeight + growY > stageRatio * 100)
+			originY = "bottom";
+
+		return `${originX} ${originY}`;
+	}
+
 	// each section's stage height as a fraction of its width, sized to fit its lowest letter
 	// (see $utils/getStageRatio.js for the geometry); recomputed when letterScale changes
 	const stageRatioBySection = $derived(
@@ -159,7 +192,7 @@
 		class="stage"
 		style="--stage-ratio: {stageRatioBySection.get(
 			section
-		)}; --letter-scale: {LETTER_SCALE}; --tallest-aspect: {tallestAspectBySection.get(
+		)}; --letter-scale: {LETTER_SCALE}; --crop-hover-scale: {CROP_HOVER_SCALE}; --tallest-aspect: {tallestAspectBySection.get(
 			section
 		)};"
 		aria-hidden="true"
@@ -199,7 +232,10 @@
 								class="crop"
 								style="--cx: {cx}%; --cy: {cy}%; --cw: {cw}%; --cy-w: {(cy *
 									letter.letterH) /
-									letter.letterW}cqw;"
+									letter.letterW}cqw; --zoom-origin: {cropZoomOrigin(
+									letter,
+									stageRatioBySection.get(section)
+								)};"
 							>
 								<img
 									src="assets/images/faves/cropped/{id}.jpg"
@@ -694,6 +730,34 @@
 
 		.carousel-nav {
 			display: none;
+		}
+	}
+
+	/* @HUMAN: [Design] EXPERIMENTAL: hovering a crop scales it up. Desktop + mouse only
+	   (touch screens have no real hover). Delete this whole block to remove it. */
+	@media screen and (min-width: 1000px) and (hover: hover) {
+		.crop {
+			/* --crop-hover-scale (on .stage) and --zoom-origin (per crop) come from the script,
+			   so crops near an edge grow away from it instead of getting cut off */
+			transform-origin: var(--zoom-origin, center);
+			transition: scale 0.2s ease;
+		}
+
+		.crop:hover {
+			scale: var(--crop-hover-scale);
+			transition-delay: 50ms;
+		}
+
+		/* each letter is its own stacking context, so lift the whole hovered letter above
+		   its siblings; otherwise letters later in the layer would cover the enlarged crop */
+		.crops .letter:has(.crop:hover) {
+			z-index: 1;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.crop {
+			transition: none;
 		}
 	}
 
