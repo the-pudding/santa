@@ -557,7 +557,7 @@
 		/* paper-colored placeholder: fills the letter's exact box (via .letter's aspect-ratio)
 		   and casts the drop-shadow before the image loads, then the image paints over it */
 		/* @HUMAN: [Design] placeholder color; pick something close to the average paper tone */
-		background: var(--color-xmas-cream);
+		background: var(--color-white);
 		/* when the box is shorter than the letter (cut-off tall letters on mobile), keep the
 		   top and crop away the bottom; a no-op when box and image share an aspect ratio */
 		object-fit: cover;
