@@ -205,7 +205,7 @@
 
 	/* @HUMAN: [Design] description styling matches BarChart's */
 	.description {
-		/* font-size: var(--12px); */
+		font-size: var(--12px);
 		opacity: 0.8;
 		text-transform: none;
 	}

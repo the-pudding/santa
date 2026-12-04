@@ -196,9 +196,9 @@
 		}
 	}
 
-	@media (min-width: 960px) {
+	@media (min-width: 1000px) {
 		.sleigh {
-			width: 50%;
+			width: 45%;
 		}
 	}
 </style>

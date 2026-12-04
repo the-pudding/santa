@@ -151,6 +151,10 @@
 		container: ".track",
 		slides: ".crops .letter",
 		align: "center",
+		// slide speed for prev/next and snapping after a swipe. Not milliseconds: lower is
+		// faster; embla's default is 25 and it suggests staying within 20–60.
+		// @HUMAN: [Design] nudge to taste.
+		duration: 20,
 		// without this, embla nudges the last slide off-center (to avoid empty space at the end)
 		containScroll: false
 	};
@@ -490,13 +494,16 @@
 
 	details blockquote {
 		flex: 1;
-		margin: 0;
+		max-width: 35rem;
+		margin: 0 auto;
 		padding: 0.5em 1em;
 		background: var(--color-xmas-cream);
-		/* border-left: 0.25rem solid var(--color-primary); */
 	}
+
 	.text {
 		padding: 1rem;
+		max-width: 35rem;
+		margin: 0 auto;
 	}
 
 	#anatomy .text {
@@ -518,6 +525,7 @@
 		flex-direction: column;
 		justify-content: flex-end;
 		align-items: center;
+		overflow: hidden;
 	}
 
 	/* @HUMAN: [Design] size cap for the plain letter; tweak to taste */

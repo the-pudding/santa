@@ -54,7 +54,10 @@
 						aria-hidden="true"
 						style:width={toPercent(bar.value / maxValue)}
 					></span>
-					<span class="count" class:sr-only={!showAllValues && bar.value !== maxValue}>
+					<span
+						class="count"
+						class:sr-only={!showAllValues && bar.value !== maxValue}
+					>
 						{formatValue(bar.value)}{#if unit}<span class="sr-only">
 								{unit}</span
 							>{/if}
@@ -86,7 +89,7 @@
 
 	/* @HUMAN: [Design] description styling is a starting point */
 	.description {
-		/* font-size: var(--12px); */
+		font-size: var(--12px);
 		text-transform: none;
 		opacity: 0.8;
 	}
